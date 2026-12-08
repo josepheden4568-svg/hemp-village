@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #top-right button{padding:6px 12px;border-radius:999px}
 #top-right button:hover{background:rgba(74,58,40,.08)}
 #top-right button.on{background:var(--leaf);color:#fff}
-#intro small{display:block;margin-top:14px;color:var(--soft);font-size:11px;line-height:1.6}
+#intro small{display:block;margin-top:8px;text-align:left;color:var(--soft);font-size:11px;line-height:1.6}
 #bag{top:64px;right:14px;border-radius:16px;display:grid;grid-template-columns:auto auto;gap:4px 14px;font-size:13px}
 #bag i{font-style:normal;color:var(--soft)}
 #bag b{text-align:right;font-variant-numeric:tabular-nums}
@@ -78,11 +78,21 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #worry button{padding:10px 18px;border-radius:999px;font-size:14px}
 #worry-send{background:var(--leaf);color:#fff}
 #worry-cancel{background:rgba(74,58,40,.08)}
-#intro .card{max-width:420px;text-align:center}
-#intro h1{font-size:34px;letter-spacing:.2em;margin:0 0 6px;font-weight:600}
-#intro p{color:var(--soft);line-height:1.7;font-size:15px;margin:8px 0}
-#intro ul{list-style:none;padding:0;margin:16px 0;font-size:13px;color:var(--ink);line-height:1.9}
-#intro button{margin-top:8px;background:var(--leaf);color:#fff;padding:12px 28px;border-radius:999px;font-size:16px}
+#intro .card{max-width:600px;width:100%;text-align:left;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border-radius:20px;padding:26px 28px 0;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+#intro h1{font-size:34px;letter-spacing:.2em;margin:0 0 6px;font-weight:600;text-align:center}
+#intro p{color:var(--soft);line-height:1.7;font-size:15px;margin:8px 0 18px;text-align:center}
+#intro section{border-top:1px solid rgba(0,0,0,.09);padding:14px 0 6px}
+#intro h3{margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)}
+#intro dl{display:grid;grid-template-columns:84px 1fr;gap:6px 12px;margin:0;font-size:14px;line-height:1.6}
+#intro dt{font-weight:700;color:var(--leaf)}
+#intro dd{margin:0;color:var(--ink);word-break:keep-all}
+#intro li{margin:0 0 7px;word-break:keep-all}
+#intro li b{color:var(--leaf);margin-right:4px}
+#intro .enter{position:sticky;bottom:0;background:linear-gradient(rgba(245,236,217,0),var(--paper) 30%);padding:18px 0 14px;text-align:center}
+#intro details{padding:0 0 18px;text-align:center}
+#intro summary{cursor:pointer;font-size:12px;color:var(--soft)}
+#intro ul{list-style:none;padding:0;margin:0;font-size:14px;color:var(--ink);line-height:1.65}
+#intro button{margin-top:0;background:var(--leaf);color:#fff;padding:12px 28px;border-radius:999px;font-size:16px}
 @media (max-width:560px){
   #bar{width:calc(100vw - 20px);gap:0;padding:5px}
   #bar button{min-width:0;flex:1;padding:7px 2px;font-size:11px;white-space:nowrap}
@@ -175,28 +185,50 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <div id="intro">
   <div class="card">
     <h1>헴프마을</h1>
-    <p>헴프밭에서 대마를 베고, 도리깨로 씨앗을 털고,<br>깨끗이 골라 헴프씨드를 담으며 천천히 쉬어 가는 마을.</p>
-    <ul>
-      <li>바닥 클릭 · WASD · 방향키로 걷기</li>
-      <li>드래그로 둘러보기 · 휠로 확대/축소</li>
-      <li>1 인사 · 2 밭일 · 3 도리깨질 · 4 씨앗 고르기 · 5 쉬기 · 6 종이배 띄우기 · 7 대나무숲에 소리치기</li>
-      <li>🙏 8 108배/예배 · 9 헌금 버튼은 절·교회·성당에 가면 나타나요</li>
-      <li>🪙 헌금·시주: 직접 농사지은 헴프씨드 한 자루를 절 불전함, 교회 헌금함, 성당 봉헌함에 올려요 (실제 돈은 쓰지 않아요)</li>
-      <li>오른쪽 가기 버튼: 절 · 성당 · 교회 · 정자 · 우물가 · 찜질방 · 학교 · 휴양림 · 명상정원 · 강까지 길을 따라 저절로 걸어가요</li>
-      <li>왼쪽 위 미니맵: 마을 전체와 내 위치(빨간 화살표) · 누르면 크게</li>
-      <li>찜질방 안에서는 쉬기 버튼이 눕기로 바뀌어요</li>
-      <li>🙏 절 법당에서는 108배, 교회·성당에서는 의자에 앉아 예배, 성모 동굴에서는 초 봉헌</li>
-      <li>종이배: 강 나루터에서 고민을 적어 떠나보내기</li>
-      <li>🌱 씨드: 수확 → 도리깨질 → 씨앗 고르기까지 마친 헴프씨드 자루를 📦 집하장에 납품하면 1자루에 50 씨드 (1시간 최대 3,000 씨드 · 1 씨드 = 1원 가치)</li>
-      <li>🏫 헴프 학교: 교실에 들어가면 헴프 수업(헴프란 · 영양 · 농사 · 쓰임 · 회사 연구)을 볼 수 있어요</li>
-      <li>🛍 헴프 상점: 아직 준비 중이에요</li>
-      <li>밭일: 밭 갈기 → 씨 뿌리기 → 물 주기 → 다 자라면 베기</li>
-      <li>쉬기: 가까운 자리에 앉기 (헴프 학교 책상에 앉으면 수업을 들어요) — 큰 정자 · 쉼터 · 우물가 · 강가 · 교회와 성당 의자 · 법당 방석 · 찜질방 · 평상 (건물은 안으로 들어갈 수 있어요)</li>
-      <li>노란 화살표: 벤 대마는 타작마당으로, 턴 씨앗은 선별장으로</li>
-      <li>위쪽 버튼: 🔇 소리 · ☔ 비 · ☾ 밤</li>
-    </ul>
-    <button id="btn-enter">마을 들어가기</button>
-    <small>장소마다 이든이의 타임머신 수면 ASMR 2~11편 소리가 흘러나옵니다. 소리는 모두 실제 녹음입니다. 새소리 J. Sardin (CC0) · 시냇물 jackthemurray (CC0) · 물소리 stephan (PD) · 장작불 J. Sardin, BigSoundBank (CC0) · 빗소리 cori (PD) · 싱잉볼 Kevin28710, Wikimedia Commons (CC BY-SA 4.0) · 피아노 사티 짐노페디 1번, Michael Laucke (PD) · 학교 교실 rcrossley (PD) · 분필 Tomproberts (CC0) · 운동장 stephan (PD) · 학교 종 ezwa (PD) · 건물 질감 사진 Poly Haven (CC0) · 불상 모델 Peter Edwards (Cool3DModel), CC BY 4.0 · 콜라텍·체육관 음악은 AI로 만든 곡 (Suno V6)</small>
+    <p class="lead">헴프 농사를 짓고, 마음에 드는 자리에서<br>ASMR을 들으며 천천히 쉬어 가는 마을</p>
+
+    <section>
+      <h3>🎮 사용법</h3>
+      <dl>
+        <dt>걷기</dt><dd>바닥을 클릭하거나 WASD · 방향키</dd>
+        <dt>둘러보기</dt><dd>드래그로 돌리고, 휠로 확대 · 축소</dd>
+        <dt>아래 버튼</dt><dd>1 인사 · 2 밭일 · 3 도리깨질 · 4 씨앗 고르기 · 5 쉬기 · 6 종이배 띄우기 · 7 대나무숲에 소리치기</dd>
+        <dt>빠른 이동</dt><dd>오른쪽 목록에서 장소를 누르면 길을 따라 저절로 걸어가요</dd>
+        <dt>지도</dt><dd>왼쪽 위 미니맵에 내 위치가 빨간 화살표로 보여요. 누르면 커져요</dd>
+        <dt>위쪽 버튼</dt><dd>🔊 소리 · ☔ 비 · ☾ 밤</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h3>🍵 쉬어 가기</h3>
+      <ul>
+        <li><b>ASMR 들으며 휴식</b> 정자, 우물가, 강가, 찜질방, 명상정원, 휴양림마다 다른 ASMR이 흘러요. 가까운 자리에서 <b>5 쉬기</b>를 누르면 앉거나 누워서 쉴 수 있어요. 먼저 위쪽 🔊 소리를 켜 주세요</li>
+        <li><b>⛵ 종이배 띄우기</b> 강 나루터에서 고민을 적어 종이배에 실어 떠나보내요</li>
+        <li><b>🎋 대나무숲에 소리치기</b> 대나무숲에 들어가 답답한 마음을 크게 외쳐요</li>
+        <li><b>🙏 기도와 예배</b> 절에서는 108배, 교회와 성당에서는 예배, 성모 동굴에서는 초 봉헌을 할 수 있어요</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>🌾 헴프 농사</h3>
+      <ul>
+        <li><b>순서</b> 밭 갈기 → 씨 뿌리기 → 물 주기 → 베기 → 도리깨질 → 씨앗 고르기 → 집하장 납품</li>
+        <li><b>노란 화살표</b> 벤 대마는 타작마당으로, 턴 씨앗은 선별장으로 가져가요</li>
+        <li><b>🌱 씨드</b> 헴프씨드 한 자루를 집하장에 납품하면 50 씨드를 받아요 (1시간에 최대 3,000 씨드)</li>
+        <li><b>🪙 헌금 · 시주</b> 직접 거둔 헴프씨드 자루를 절, 교회, 성당에 올려요. 실제 돈은 쓰지 않아요</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>🏘 마을 둘러보기</h3>
+      <ul>
+        <li><b>🏫 헴프 학교</b> 교실 책상에 앉으면 헴프 수업을 볼 수 있어요</li>
+        <li><b>🏢 주민센터</b> 1층 체육관에서 운동과 탁구를, 2층 콜라텍에서 춤을 즐겨요</li>
+      </ul>
+    </section>
+
+    <div class="enter"><button id="btn-enter">마을 들어가기</button></div>
+    <details><summary>소리 · 자료 출처</summary><small>장소마다 이든이의 타임머신 수면 ASMR 2~11편 소리가 흘러나옵니다. 소리는 모두 실제 녹음입니다. 새소리 J. Sardin (CC0) · 시냇물 jackthemurray (CC0) · 물소리 stephan (PD) · 장작불 J. Sardin, BigSoundBank (CC0) · 빗소리 cori (PD) · 싱잉볼 Kevin28710, Wikimedia Commons (CC BY-SA 4.0) · 피아노 사티 짐노페디 1번, Michael Laucke (PD) · 학교 교실 rcrossley (PD) · 분필 Tomproberts (CC0) · 운동장 stephan (PD) · 학교 종 ezwa (PD) · 건물 질감 사진 Poly Haven (CC0) · 불상 모델 Peter Edwards (Cool3DModel), CC BY 4.0 · 콜라텍·체육관 음악은 AI로 만든 곡 (Suno V6)</small></details>
   </div>
 </div>
 
