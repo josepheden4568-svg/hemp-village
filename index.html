@@ -2069,9 +2069,11 @@ async function cloudPull() {
 async function cloudInit() {
   let cfg = null; try { cfg = await fetch('cloud.json').then(r => r.ok ? r.json() : null); } catch (e) {}
   if (!cfg || !cfg.url || !cfg.anonKey) return;
-  const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
-  sb = createClient(cfg.url, cfg.anonKey);
   $('#btn-login').style.display = ''; $('#intro-login').style.display = ''; $('#intro-login-msg').style.display = '';
+  let createClient;
+  try { ({ createClient } = await import('https://esm.sh/@supabase/supabase-js@2')); }
+  catch (e) { ({ createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')); }
+  sb = createClient(cfg.url, cfg.anonKey);
   fetch(cfg.url + '/auth/v1/settings', { headers: { apikey: cfg.anonKey } }).then(r => r.json()).then(s => {
     document.querySelectorAll('.accbtn').forEach(b => { if (s.external && s.external[b.dataset.p] === false) b.style.display = 'none'; });
   }).catch(() => {});
@@ -2084,6 +2086,7 @@ async function cloudInit() {
 }
 $('#btn-login').addEventListener('click', () => { showAccount(); $('#account').style.display = 'flex'; });
 $('#intro-login').addEventListener('click', () => { showAccount(); $('#account').style.display = 'flex'; });
+document.querySelectorAll('.accbtn').forEach(b => b.addEventListener('click', () => { if (!sb) toast('로그인 준비 중이에요. 잠시 뒤에 다시 눌러 주세요'); }));
 $('#acc-close').addEventListener('click', () => { $('#account').style.display = 'none'; });
 $('#acc-logout').addEventListener('click', async () => { await cloudPush(true); await sb.auth.signOut(); toast('로그아웃했어요. 이 기기의 기록은 그대로 있어요'); });
 document.querySelectorAll('.accbtn').forEach(b => b.addEventListener('click', async e => {
