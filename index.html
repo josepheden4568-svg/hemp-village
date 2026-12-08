@@ -12,19 +12,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe3f2;color:var(--in
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .pill{position:fixed;background:rgba(245,236,217,.9);border:1px solid var(--line);border-radius:999px;
   padding:8px 14px;font-size:14px;backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.08)}
-#top-left{top:14px;left:14px;display:flex;gap:10px;align-items:center}
+#top-left{display:none}
 #top-left b{font-size:16px;letter-spacing:.08em}
 #top-left span{color:var(--soft);font-variant-numeric:tabular-nums}
-#top-right{top:14px;right:14px;display:flex;gap:6px;padding:5px}
+#top-right{bottom:16px;left:14px;display:flex;gap:6px;padding:5px}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #top-right button{padding:6px 12px;border-radius:999px}
 #top-right button:hover{background:rgba(74,58,40,.08)}
 #top-right button.on{background:var(--leaf);color:#fff}
 #intro small{display:block;margin-top:8px;text-align:left;color:var(--soft);font-size:11px;line-height:1.6}
-#bag{top:64px;right:14px;border-radius:16px;display:grid;grid-template-columns:auto auto;gap:4px 14px;font-size:13px}
+#bag{bottom:16px;right:14px;border-radius:16px;display:grid;grid-template-columns:auto auto;gap:4px 14px;font-size:13px}
 #bag i{font-style:normal;color:var(--soft)}
 #bag b{text-align:right;font-variant-numeric:tabular-nums}
-#hint{top:64px;left:50%;transform:translateX(-50%);font-size:13px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55);
+#hint{top:16px;left:50%;transform:translateX(-50%);font-size:13px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55);
   position:fixed;white-space:nowrap;pointer-events:none}
 #bar{bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:22px;max-width:calc(100vw - 32px)}
 #bar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 8px;border-radius:16px;min-width:52px;font-size:12px;white-space:nowrap}
@@ -33,20 +33,30 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #bar button em{font-style:normal;font-size:20px;line-height:1}
 #bar button kbd{font:inherit;font-size:10px;color:var(--soft)}
 #bar button.on kbd{color:#e8f0dc}
-#now{top:236px;left:14px;font-size:13px;padding:6px 12px;max-width:calc(100vw - 190px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(58,46,32,.82);color:#fff}
+#now{top:44px!important;left:50%;transform:translateX(-50%);font-size:13px;padding:6px 12px;max-width:calc(100vw - 40px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(58,46,32,.82);color:#fff}
 #bowbig{position:fixed;left:calc(50% + 110px);top:38%;z-index:6;display:none;pointer-events:none;text-align:center;background:rgba(58,46,32,.82);color:#ffe9b0;border-radius:18px;padding:8px 18px;font-variant-numeric:tabular-nums;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 #bowbig b{display:block;font-size:46px;line-height:1.05}
 #bowbig span{font-size:14px;opacity:.85}
 @media (max-width:560px){#bowbig{left:auto;right:12px;top:26%}#bowbig b{font-size:36px}}
 #pray{bottom:112px;left:50%;transform:translateX(-50%);font-size:15px;padding:8px 18px;background:rgba(58,46,32,.86);color:#ffe9b0;display:none;max-width:calc(100vw - 32px);text-align:center;border-radius:18px;font-variant-numeric:tabular-nums}
-#mini{inset:auto;top:62px;left:14px;width:164px;height:164px;border-radius:50%;box-shadow:0 3px 14px rgba(0,0,0,.28);cursor:pointer;touch-action:auto;z-index:2}
-#go{top:186px;right:14px;display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:5px;border-radius:16px;font-size:13px}
-#go button{padding:6px 11px;border-radius:11px;text-align:left;white-space:nowrap}
-#go .cat{grid-column:1/3;font-size:11px;font-weight:700;opacity:.6;padding:6px 9px 1px}
+#mini{display:none!important;inset:auto;top:62px;left:14px;width:164px;height:164px;border-radius:50%;box-shadow:0 3px 14px rgba(0,0,0,.28);cursor:pointer;touch-action:auto;z-index:2}
+.gopanel{padding:5px;border-radius:16px;font-size:13px;max-height:calc(100vh - 200px);overflow:auto;z-index:2}
+#go{top:14px;left:14px}
+#go2{top:14px;right:14px}
+.gohead{display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;border-radius:11px;font-weight:700;white-space:nowrap}
+.gohead .arr{font-style:normal;color:#e02020;font-weight:900;font-size:13px;margin-left:auto;display:flex;align-items:center;gap:3px;animation:arrbob 1s ease-in-out infinite}
+.gohead .arr::before{content:'열기'}
+.gohead .arr::after{content:'▼';font-size:20px;line-height:1}
+.gopanel.open .gohead .arr::before{content:'닫기'}
+.gopanel.open .gohead .arr::after{content:'▲'}
+@keyframes arrbob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.gobody{display:none;grid-template-columns:1fr 1fr;gap:1px;margin-top:3px}
+.gopanel.open .gobody{display:grid}
+.gobody button{padding:6px 11px;border-radius:11px;text-align:left;white-space:nowrap}
+.gobody .cat{grid-column:1/3;font-size:11px;font-weight:700;opacity:.6;padding:6px 9px 1px}
 #shout{position:fixed;display:none;transform:translate(-50%,-50%);pointer-events:none;z-index:6;max-width:80vw;text-align:center;font-weight:900;color:#fff;-webkit-text-stroke:1.5px #3a2e20;paint-order:stroke fill;text-shadow:0 3px 0 rgba(58,46,32,.35);white-space:pre-wrap;word-break:keep-all}
-#go button:hover{background:rgba(74,58,40,.1)}
-#go button.on{background:var(--leaf);color:#fff}
-@media (max-width:560px){#go{font-size:11px;padding:3px}#go button{padding:4px 7px}}
+.gopanel button:hover{background:rgba(74,58,40,.1)}
+.gobody button.on{background:var(--leaf);color:#fff}
 #labels.indoor .label:not(.me){display:none!important}
 #prompt{bottom:206px;left:50%;transform:translateX(-50%);background:var(--leaf);color:#fff;font-size:16px;padding:11px 22px;border-color:transparent;display:none;white-space:nowrap;z-index:3}
 .modal{position:fixed;inset:0;background:rgba(28,40,52,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:6}
@@ -94,9 +104,15 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #intro ul{list-style:none;padding:0;margin:0;font-size:14px;color:var(--ink);line-height:1.65}
 #intro button{margin-top:0;background:var(--leaf);color:#fff;padding:12px 28px;border-radius:999px;font-size:16px}
 #bar .s{display:none}
-#btn-go{display:none}
-body.hideui #go,body.hideui #bag,body.hideui #mini,body.hideui #now,body.hideui #bar,body.hideui #top-left,body.hideui #hint,body.hideui #btn-go,body.hideui #btn-sound,body.hideui #btn-rain,body.hideui #btn-night,body.hideui #btn-help{display:none!important}
+body.hideui .gopanel,body.hideui #bag,body.hideui #now,body.hideui #bar,body.hideui #hint,body.hideui #btn-sound,body.hideui #btn-rain,body.hideui #btn-night,body.hideui #btn-help{display:none!important}
 body.hideui #top-right{opacity:.75}
+@media (max-width:1150px){
+  #top-right,#bag{bottom:92px}
+  #prompt{bottom:250px}
+  #toast{bottom:206px}
+  #pray{bottom:206px}
+  #hint{display:none}
+}
 @media (max-width:560px){
   #bar{width:calc(100vw - 12px);gap:0;padding:4px;bottom:8px;border-radius:16px;justify-content:space-between}
   #bar button{min-width:0;flex:1 1 0;padding:5px 0;font-size:10px;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;border-radius:10px;gap:1px}
@@ -104,21 +120,21 @@ body.hideui #top-right{opacity:.75}
   #bar button kbd{display:none}
   #bar .l{display:none}
   #bar .s{display:inline}
-  #hint{display:none}
-  #top-left{display:none}
-  #top-right{top:8px;right:8px;gap:0;padding:3px}
+  #top-right{bottom:66px;left:6px;gap:0;padding:3px}
   #top-right button{padding:5px 7px;font-size:12px}
-  #btn-go{display:inline-block}
-  #mini{top:8px;left:8px}
-  #bag{top:50px;right:8px;gap:1px 8px;font-size:10px;padding:5px 9px;border-radius:12px}
-  #go{display:none;top:140px;right:8px;font-size:11px;padding:3px;max-height:calc(100vh - 220px);overflow:auto}
-  body.goopen #go{display:grid}
-  #go button{padding:5px 7px}
-  #go .cat{font-size:10px;padding:4px 7px 0}
-  #now{left:8px;font-size:11px;padding:4px 9px;max-width:calc(100vw - 150px)}
-  #prompt{bottom:96px;font-size:14px;padding:9px 16px}
-  #toast{bottom:68px;font-size:12px}
-  #pray{bottom:140px;font-size:13px}
+  #bag{bottom:66px;right:6px;gap:1px 8px;font-size:10px;padding:5px 9px;border-radius:12px}
+  .gopanel{font-size:11px;padding:3px;max-height:calc(100vh - 230px);border-radius:13px}
+  #go{top:8px;left:6px}
+  #go2{top:8px;right:6px}
+  .gohead{padding:5px 7px;gap:5px;font-size:12px}
+  .gohead .arr{font-size:11px}
+  .gohead .arr::after{font-size:17px}
+  .gobody button{padding:5px 6px}
+  .gobody .cat{font-size:10px;padding:4px 7px 0}
+  #now{top:46px!important;font-size:11px;padding:4px 9px}
+  #pray{bottom:146px;font-size:13px}
+  #toast{bottom:190px;font-size:12px}
+  #prompt{bottom:232px;font-size:14px;padding:9px 16px}
   .label{font-size:10px;padding:2px 6px}
   .label.work{font-size:12px!important;padding:3px 9px}
   .label.place{font-size:11px}
@@ -136,7 +152,6 @@ body.hideui #top-right{opacity:.75}
   <button id="btn-rain" title="비 내리기/그치기">☔ 비</button>
   <button id="btn-night" title="낮/밤">☾ 밤</button>
   <button id="btn-help" title="도움말">?</button>
-  <button id="btn-go" title="장소 목록 열기/닫기">📍</button>
   <button id="btn-ui" title="화면 버튼 숨기기/보이기">👁</button>
 </div>
 <div id="bag" class="pill">
@@ -145,7 +160,8 @@ body.hideui #top-right{opacity:.75}
   <i>헴프씨드</i><b id="n-cloth">0</b>
   <i title="집하장에 헴프씨드 1자루 납품 = 50 씨드 · 1 씨드 = 1원 가치">🌱 씨드</i><b id="n-seed">0</b>
 </div>
-<div id="go" class="pill"></div>
+<div id="go" class="pill gopanel"><button class="gohead" title="눌러서 열기/닫기"><span>🌾 마을 · 농사</span><i class="arr"></i></button><div class="gobody"></div></div>
+<div id="go2" class="pill gopanel"><button class="gohead" title="눌러서 열기/닫기"><span>🛕 종교 · 휴양</span><i class="arr"></i></button><div class="gobody"></div></div>
 <div id="hint">바닥 클릭으로 걷기 · 드래그로 둘러보기 · 휠로 확대/축소</div>
 <canvas id="mini" title="미니맵 · 누르면 크게"></canvas>
 <div id="now" class="pill" style="display:none"></div>
@@ -214,16 +230,16 @@ body.hideui #top-right{opacity:.75}
         <dt>걷기</dt><dd>바닥을 클릭하거나 WASD · 방향키</dd>
         <dt>둘러보기</dt><dd>드래그로 돌리고, 휠로 확대 · 축소</dd>
         <dt>아래 버튼</dt><dd>1 인사 · 2 밭일 · 3 도리깨질 · 4 씨앗 고르기 · 5 쉬기 · 6 종이배 띄우기 · 7 대나무숲에 소리치기</dd>
-        <dt>빠른 이동</dt><dd>오른쪽 목록에서 장소를 누르면 길을 따라 저절로 걸어가요</dd>
-        <dt>지도</dt><dd>왼쪽 위 미니맵에 내 위치가 빨간 화살표로 보여요. 누르면 커져요</dd>
-        <dt>위쪽 버튼</dt><dd>🔊 소리 · ☔ 비 · ☾ 밤</dd>
+        <dt>빠른 이동</dt><dd>위쪽 <b>마을 · 농사</b>, <b>종교 · 휴양</b> 목록에서 장소를 누르면 길을 따라 저절로 걸어가요. 빨간 화살표(열기 ▼ · 닫기 ▲)를 누르면 목록이 펴지고 접혀요</dd>
+        <dt>화면 비우기</dt><dd>왼쪽 아래 👁 를 누르면 버튼과 목록이 모두 사라져요. 다시 누르면 나타나요</dd>
+        <dt>왼쪽 아래</dt><dd>🔊 소리 · ☔ 비 · ☾ 밤</dd>
       </dl>
     </section>
 
     <section>
       <h3>🍵 쉬어 가기</h3>
       <ul>
-        <li><b>ASMR 들으며 휴식</b> 정자, 우물가, 강가, 찜질방, 명상정원, 휴양림마다 다른 ASMR이 흘러요. 가까운 자리에서 <b>5 쉬기</b>를 누르면 앉거나 누워서 쉴 수 있어요. 먼저 위쪽 🔊 소리를 켜 주세요</li>
+        <li><b>ASMR 들으며 휴식</b> 정자, 우물가, 강가, 찜질방, 명상정원, 휴양림마다 다른 ASMR이 흘러요. 가까운 자리에서 <b>5 쉬기</b>를 누르면 앉거나 누워서 쉴 수 있어요. 먼저 왼쪽 아래 🔊 소리를 켜 주세요</li>
         <li><b>⛵ 종이배 띄우기</b> 강 나루터에서 고민을 적어 종이배에 실어 떠나보내요</li>
         <li><b>🎋 대나무숲에 소리치기</b> 대나무숲에 들어가 답답한 마음을 크게 외쳐요</li>
         <li><b>🙏 기도와 예배</b> 절에서는 108배, 교회와 성당에서는 예배, 성모 동굴에서는 초 봉헌을 할 수 있어요</li>
@@ -1923,7 +1939,7 @@ const PLACES = [
   { label: '🌱 큰밭', node: 'O', end: [-10.2, 0] }, { label: '🌱 윗밭', node: 'N1', end: [-36, -40.5] }, { label: '🌱 냇가밭', node: 'D', end: [40, -4.6] }, { label: '🌱 언덕밭', node: 'HB', end: [-44, 26.6] }, { label: '🌱 학교 윗밭', node: 'SE2', end: [-52.6, -21] }, { label: '🌱 학교 큰밭', node: 'SW', end: [-82.8, 4] }, { label: '🌱 강변밭', node: 'E2', end: [51.5, 25] }, { label: '🌱 남쪽밭', node: 'CC', end: [1.9, 38] }, { label: '🌱 아랫밭', node: 'CC', end: [-3.9, 43] }, { label: '🏢 주민센터', node: 'CC', end: [-2.4, 25] }, { label: '🎋 대나무숲', node: 'BC', end: [49, 58] }, { label: '⛵ 강', node: 'R', end: [BOAT_STAND.x, BOAT_STAND.z] },
 ];
 let travel = null;
-function endTravel() { if (!travel) return; travel = null; player.speed = 4.2; document.querySelectorAll('#go button').forEach(b => b.classList.remove('on')); }
+function endTravel() { if (!travel) return; travel = null; player.speed = 4.2; document.querySelectorAll('.gobody button').forEach(b => b.classList.remove('on')); }
 function nextLeg() {
   if (!travel) return;
   if (!travel.pts.length) { const n = travel.p.label, f = travel.then; endTravel(); toast(n + ' 도착했어요'); if (f) f(); return; }
@@ -1943,7 +1959,8 @@ function goPlace(p, btn, then) {
   }
   travel = { p, pts, then }; player.speed = 9; btn.classList.add('on'); nextLeg(); toast(p.label + ' 가는 중 · 움직이면 멈춰요');
 }
-for (const [cat, names] of [['마을 · 농사', ['타작마당', '선별장', '집하장', '상점', '마을', '주민센터', '학교', '남쪽밭', '강변밭', '학교 큰밭', '학교 윗밭']], ['종교', ['절', '성당', '교회']], ['휴양', ['찜질방', '휴양림', '명상정원', '대나무숲', '낮잠 정자', '정자', '우물가', '강']]]) { const h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; $('#go').append(h); for (const n of names) { const p = PLACES.find(q => q.label.endsWith(' ' + n)); if (!p) continue; const b = document.createElement('button'); p.btn = b; b.textContent = p.label; b.title = p.label + ' 가기'; b.addEventListener('click', e => { if (started && e.isTrusted) goPlace(p, b); }); $('#go').append(b); } }
+for (const [cat, names] of [['마을 · 농사', ['타작마당', '선별장', '집하장', '상점', '마을', '주민센터', '학교', '남쪽밭', '강변밭', '학교 큰밭', '학교 윗밭']], ['종교', ['절', '성당', '교회']], ['휴양', ['찜질방', '휴양림', '명상정원', '대나무숲', '낮잠 정자', '정자', '우물가', '강']]]) { const box = $(cat.startsWith('마을') ? '#go .gobody' : '#go2 .gobody'); if (!cat.startsWith('마을')) { const h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; box.append(h); } for (const n of names) { const p = PLACES.find(q => q.label.endsWith(' ' + n)); if (!p) continue; const b = document.createElement('button'); p.btn = b; b.textContent = p.label; b.title = p.label + ' 가기'; b.addEventListener('click', e => { if (started && e.isTrusted) { goPlace(p, b); if (innerWidth < 900) b.closest('.gopanel').classList.remove('open'); } }); box.append(b); } }
+document.querySelectorAll('.gopanel').forEach(g => { if (innerWidth >= 900) g.classList.add('open'); g.querySelector('.gohead').addEventListener('click', () => g.classList.toggle('open')); });
 
 /* ---------- input ---------- */
 const keys = new Set();
@@ -1992,8 +2009,6 @@ $('#worry-send').addEventListener('click', () => {
   });
 });
 $('#btn-help').addEventListener('click', () => { $('#intro').style.display = 'flex'; });
-$('#btn-go').addEventListener('click', () => { $('#btn-go').classList.toggle('on', document.body.classList.toggle('goopen')); });
-$('#go').addEventListener('click', e => { if (e.target.closest('button')) { document.body.classList.remove('goopen'); $('#btn-go').classList.remove('on'); } });
 const setHideUi = on => { document.body.classList.toggle('hideui', on); $('#btn-ui').classList.toggle('on', on); try { localStorage.setItem('hemp-hideui', on ? '1' : ''); } catch (e) {} };
 $('#btn-ui').addEventListener('click', () => { const on = !document.body.classList.contains('hideui'); setHideUi(on); toast(on ? '화면 버튼을 숨겼어요. 👁 을 다시 누르면 나타나요' : '화면 버튼을 다시 보여요'); });
 try { if (localStorage.getItem('hemp-hideui')) setHideUi(true); } catch (e) {}
