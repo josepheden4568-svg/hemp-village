@@ -1555,8 +1555,13 @@ function makeEntity(opts, x, z, name, me = false) {
   return { ...v, pos: new THREE.Vector3(x, 0, z), face: 0, rot: 0, speed: me ? 4.2 : 1.5, target: null, onArrive: null, moving: false, phase: 0, anim: null, el, name, stuck: 0, wait: rnd(1, 4) };
 }
 const A = ['포근한', '느긋한', '부지런한', '맑은', '수수한', '다정한'], B = ['베틀', '물레', '삼잎', '들바람', '실타래', '초가'];
-const myName = A[Math.floor(rnd(0, A.length))] + ' ' + B[Math.floor(rnd(0, B.length))];
+let myName = ''; try { myName = String(localStorage.getItem('hemp-name') || '').slice(0, 20); } catch (e) {}
+if (!myName) { myName = A[Math.floor(rnd(0, A.length))] + ' ' + B[Math.floor(rnd(0, B.length))]; try { localStorage.setItem('hemp-name', myName); } catch (e) {} }
 const player = makeEntity({}, 0, 6, myName, true);
+let savedPos = null; try { savedPos = JSON.parse(localStorage.getItem('hemp-pos') || 'null'); } catch (e) {}
+if (savedPos && [savedPos.x, savedPos.z].every(v => Number.isFinite(v) && Math.abs(v) < 135)) { player.pos.set(savedPos.x, 0, savedPos.z); if (Number.isFinite(savedPos.gy)) { player.gy = savedPos.gy; } if (Number.isFinite(savedPos.f)) player.face = player.rot = savedPos.f; } else savedPos = null;
+function savePos() { if (!started || player.anim || typeof pp !== 'undefined' && pp) return; try { localStorage.setItem('hemp-pos', JSON.stringify({ x: +player.pos.x.toFixed(2), z: +player.pos.z.toFixed(2), gy: +(player.gy || 0).toFixed(2), f: +player.face.toFixed(2), yaw: +camYaw.toFixed(2) })); } catch (e) {} }
+addEventListener('pagehide', savePos); document.addEventListener('visibilitychange', () => { if (document.hidden) savePos(); });
 player.face = player.rot = Math.PI;
 const WAY = [[20, 58], [1.5, -78], [82, 4], [56, 16], [-58, 12], [2.5, 8], [-13, -20], [0, 24], [0, 0], [4, 7], [-9, 2], [9, -3.5], [9, 10.5], [1.5, -11], [-5, 12.5], [15, 2], [2, 13], [-10, -4], [-10, 0], [0, 30], [0, -40], [30, 0]];
 const npcs = [
@@ -1969,7 +1974,7 @@ addEventListener('keydown', e => { if (e.target.closest && e.target.closest('tex
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 
-let camYaw = 0, camPitch = .42, camDist = 10, drag = null, started = false;
+let camYaw = savedPos && Number.isFinite(savedPos.yaw) ? savedPos.yaw : 0, camPitch = .42, camDist = 10, drag = null, started = false;
 const marker = mesh(new THREE.RingGeometry(.28, .4, 28), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }), 0, .06, 0);
 marker.rotation.x = -Math.PI / 2; marker.castShadow = marker.receiveShadow = false;
 function showMarker(x, z) { marker.position.set(x, .06, z); marker.material.opacity = .9; }
@@ -2139,7 +2144,7 @@ function tick(dt) {
     if (pl.w > 0) { pl.w -= dt; if (pl.w <= 0) { pl.w = 0; refreshPlot(i); } }
     if (Math.abs(pl.g - pl._g) > .008 || (pl.g >= 1 && pl._g < 1)) refreshPlot(i);
   }
-  if (farmTick > 5) { farmTick = 0; saveFarm(); }
+  if (farmTick > 5) { farmTick = 0; saveFarm(); savePos(); }
   updateFarmUI();
   for (const c of dryCloths) c.pivot.rotation.x = Math.sin(time * 1.3 + c.ph) * .12;
   marker.material.opacity = Math.max(0, marker.material.opacity - dt * .9);
