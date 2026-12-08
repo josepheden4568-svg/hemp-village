@@ -93,16 +93,35 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #intro summary{cursor:pointer;font-size:12px;color:var(--soft)}
 #intro ul{list-style:none;padding:0;margin:0;font-size:14px;color:var(--ink);line-height:1.65}
 #intro button{margin-top:0;background:var(--leaf);color:#fff;padding:12px 28px;border-radius:999px;font-size:16px}
+#bar .s{display:none}
+#btn-go{display:none}
+body.hideui #go,body.hideui #bag,body.hideui #mini,body.hideui #now,body.hideui #bar,body.hideui #top-left,body.hideui #hint,body.hideui #btn-go,body.hideui #btn-sound,body.hideui #btn-rain,body.hideui #btn-night,body.hideui #btn-help{display:none!important}
+body.hideui #top-right{opacity:.75}
 @media (max-width:560px){
-  #bar{width:calc(100vw - 20px);gap:0;padding:5px}
-  #bar button{min-width:0;flex:1;padding:7px 2px;font-size:11px;white-space:nowrap}
+  #bar{width:calc(100vw - 12px);gap:0;padding:4px;bottom:8px;border-radius:16px;justify-content:space-between}
+  #bar button{min-width:0;flex:1 1 0;padding:5px 0;font-size:10px;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;border-radius:10px;gap:1px}
+  #bar button em{font-size:17px}
   #bar button kbd{display:none}
+  #bar .l{display:none}
+  #bar .s{display:inline}
   #hint{display:none}
-  #top-left span{display:none}
-  #top-left{padding:6px 10px}
-  #top-left b{font-size:14px}
-  #top-right{gap:0}
-  #top-right button{padding:6px 6px;font-size:12px}
+  #top-left{display:none}
+  #top-right{top:8px;right:8px;gap:0;padding:3px}
+  #top-right button{padding:5px 7px;font-size:12px}
+  #btn-go{display:inline-block}
+  #mini{top:8px;left:8px}
+  #bag{top:50px;right:8px;gap:1px 8px;font-size:10px;padding:5px 9px;border-radius:12px}
+  #go{display:none;top:140px;right:8px;font-size:11px;padding:3px;max-height:calc(100vh - 220px);overflow:auto}
+  body.goopen #go{display:grid}
+  #go button{padding:5px 7px}
+  #go .cat{font-size:10px;padding:4px 7px 0}
+  #now{left:8px;font-size:11px;padding:4px 9px;max-width:calc(100vw - 150px)}
+  #prompt{bottom:96px;font-size:14px;padding:9px 16px}
+  #toast{bottom:68px;font-size:12px}
+  #pray{bottom:140px;font-size:13px}
+  .label{font-size:10px;padding:2px 6px}
+  .label.work{font-size:12px!important;padding:3px 9px}
+  .label.place{font-size:11px}
 }
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
@@ -117,6 +136,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   <button id="btn-rain" title="비 내리기/그치기">☔ 비</button>
   <button id="btn-night" title="낮/밤">☾ 밤</button>
   <button id="btn-help" title="도움말">?</button>
+  <button id="btn-go" title="장소 목록 열기/닫기">📍</button>
+  <button id="btn-ui" title="화면 버튼 숨기기/보이기">👁</button>
 </div>
 <div id="bag" class="pill">
   <i>벤 대마</i><b id="n-stalk">0</b>
@@ -135,11 +156,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <div id="bar" class="pill">
   <button data-act="greet"><em>🙇</em>인사<kbd>1</kbd></button>
   <button data-act="harvest"><em>🌿</em><span id="farm-label">밭일</span><kbd>2</kbd></button>
-  <button data-act="spin"><em>🌾</em>도리깨질<kbd>3</kbd></button>
-  <button data-act="weave"><em>🫘</em>씨앗 고르기<kbd>4</kbd></button>
+  <button data-act="spin"><em>🌾</em><span class="l">도리깨질</span><span class="s">도리깨</span><kbd>3</kbd></button>
+  <button data-act="weave"><em>🫘</em><span class="l">씨앗 고르기</span><span class="s">고르기</span><kbd>4</kbd></button>
   <button data-act="rest"><em>🍵</em><span id="rest-label">쉬기</span><kbd>5</kbd></button>
-  <button data-act="boat"><em>⛵</em>종이배 띄우기<kbd>6</kbd></button>
-  <button data-act="shout"><em>🎋</em>대나무숲에 소리치기<kbd>7</kbd></button>
+  <button data-act="boat"><em>⛵</em><span class="l">종이배 띄우기</span><span class="s">종이배</span><kbd>6</kbd></button>
+  <button data-act="shout"><em>🎋</em><span class="l">대나무숲에 소리치기</span><span class="s">소리치기</span><kbd>7</kbd></button>
   <button data-act="bow"><em>🙏</em><span id="bow-label">108배</span><kbd>8</kbd></button>
   <button data-act="offer"><em>🪙</em><span id="offer-label">헌금</span><kbd>9</kbd></button>
 </div>
@@ -1971,6 +1992,11 @@ $('#worry-send').addEventListener('click', () => {
   });
 });
 $('#btn-help').addEventListener('click', () => { $('#intro').style.display = 'flex'; });
+$('#btn-go').addEventListener('click', () => { $('#btn-go').classList.toggle('on', document.body.classList.toggle('goopen')); });
+$('#go').addEventListener('click', e => { if (e.target.closest('button')) { document.body.classList.remove('goopen'); $('#btn-go').classList.remove('on'); } });
+const setHideUi = on => { document.body.classList.toggle('hideui', on); $('#btn-ui').classList.toggle('on', on); try { localStorage.setItem('hemp-hideui', on ? '1' : ''); } catch (e) {} };
+$('#btn-ui').addEventListener('click', () => { const on = !document.body.classList.contains('hideui'); setHideUi(on); toast(on ? '화면 버튼을 숨겼어요. 👁 을 다시 누르면 나타나요' : '화면 버튼을 다시 보여요'); });
+try { if (localStorage.getItem('hemp-hideui')) setHideUi(true); } catch (e) {}
 $('#btn-enter').addEventListener('click', () => { $('#intro').style.display = 'none'; if (!started) { started = true; setSound(true); $('#btn-sound').textContent = '🔊 소리'; toast(`${myName} 님, 헴프마을에 오신 걸 환영해요`); } });
 
 /* ---------- labels ---------- */
@@ -1990,10 +2016,10 @@ function putLabel(el, x, y, z, maxDist) {
 /* ---------- minimap: whole village, north (temple) up ---------- */
 const mini = $('#mini'), mctx = mini.getContext('2d'), miniBase = document.createElement('canvas');
 let miniBig = false, miniT = 9, miniK = 1;
-const miniSize = () => miniBig ? Math.min(340, innerWidth - 28, innerHeight - 190) : innerWidth < 560 ? 124 : 164;
+const miniSize = () => miniBig ? Math.min(340, innerWidth - 28, innerHeight - 190) : innerWidth < 560 ? 92 : 164;
 function drawMiniBase() {
   const css = miniSize(), S = css * 2, k = miniK = S / 264, X = x => (x + 132) * k, Z = z => (z + 132) * k;
-  mini.width = mini.height = miniBase.width = miniBase.height = S; mini.style.width = mini.style.height = css + 'px'; $('#now').style.top = 62 + css + 10 + 'px';
+  mini.width = mini.height = miniBase.width = miniBase.height = S; mini.style.width = mini.style.height = css + 'px'; $('#now').style.top = (innerWidth < 560 && !miniBig ? 8 : 62) + css + 8 + 'px';
   const g = miniBase.getContext('2d');
   g.save(); g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 3, 0, 7); g.clip();
   g.fillStyle = '#bccb8d'; g.fillRect(0, 0, S, S);
