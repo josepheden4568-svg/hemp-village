@@ -288,14 +288,14 @@ body.hideui #top-right{opacity:.75}
     <div class="enter"><button id="btn-enter">마을 들어가기</button>
       <button id="intro-login" style="margin-top:8px;background:#fff;color:#333;border:1px solid #cdbf9c;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer">👤 로그인하고 기록 저장하기</button>
       <div id="intro-login-msg" style="font-size:13px;color:#b3261e;font-weight:700;margin-top:8px">⚠ 로그인하지 않으면 밭·씨드 기록이 초기화될 수 있어요. 로그인하면 서버에 저장돼요.</div></div>
-    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.08-10</div>
+    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.08-11</div>
     <details><summary>소리 · 자료 출처</summary><small>장소마다 이든이의 타임머신 수면 ASMR 2~11편 소리가 흘러나옵니다. 소리는 모두 실제 녹음입니다. 새소리 J. Sardin (CC0) · 시냇물 jackthemurray (CC0) · 물소리 stephan (PD) · 장작불 J. Sardin, BigSoundBank (CC0) · 빗소리 cori (PD) · 싱잉볼 Kevin28710, Wikimedia Commons (CC BY-SA 4.0) · 피아노 사티 짐노페디 1번, Michael Laucke (PD) · 학교 교실 rcrossley (PD) · 분필 Tomproberts (CC0) · 운동장 stephan (PD) · 학교 종 ezwa (PD) · 건물 질감 사진 Poly Haven (CC0) · 불상 모델 Peter Edwards (Cool3DModel), CC BY 4.0 · 콜라텍·체육관 음악은 AI로 만든 곡 (Suno V6)</small></details>
   </div>
 </div>
 
 <script>
 // Reload once when a newer page is on the server (browsers keep old copies for a while).
-(function(){ var V='12.08-10';
+(function(){ var V='12.08-11';
   fetch('index.html?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/var V='([^']+)'/); if(m&&m[1]!==V&&!/access_token|error=|code=/.test(location.hash+location.search)&&location.search.indexOf('v='+encodeURIComponent(m[1]))<0) location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
   }).catch(function(){});
