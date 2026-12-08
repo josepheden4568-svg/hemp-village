@@ -104,6 +104,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #intro ul{list-style:none;padding:0;margin:0;font-size:14px;color:var(--ink);line-height:1.65}
 #intro button{margin-top:0;background:var(--leaf);color:#fff;padding:12px 28px;border-radius:999px;font-size:16px}
 #bar .s{display:none}
+.accbtn{display:block;width:100%;padding:12px;border-radius:12px;font-size:15px;font-weight:700;margin:8px 0}
+#btn-login.on{background:var(--leaf);color:#fff}
+body.hideui #btn-login{display:none!important}
 body.hideui .gopanel,body.hideui #bag,body.hideui #now,body.hideui #bar,body.hideui #hint,body.hideui #btn-sound,body.hideui #btn-rain,body.hideui #btn-night,body.hideui #btn-help{display:none!important}
 body.hideui #top-right{opacity:.75}
 @media (max-width:1150px){
@@ -152,6 +155,7 @@ body.hideui #top-right{opacity:.75}
   <button id="btn-rain" title="비 내리기/그치기">☔ 비</button>
   <button id="btn-night" title="낮/밤">☾ 밤</button>
   <button id="btn-help" title="도움말">?</button>
+  <button id="btn-login" title="로그인 · 이어서 하기" style="display:none">👤</button>
   <button id="btn-ui" title="화면 버튼 숨기기/보이기">👁</button>
 </div>
 <div id="bag" class="pill">
@@ -218,6 +222,18 @@ body.hideui #top-right{opacity:.75}
     <div class="row"><button id="worry-cancel">그만두기</button><button id="worry-send">⛵ 띄워 보내기</button></div>
   </div>
 </div>
+
+<div id="account" class="modal"><div class="card" style="max-width:360px">
+  <h2>👤 로그인</h2>
+  <p id="acc-msg">로그인하면 밭과 씨드가 서버에 저장돼서, 다른 기기에서도 이어서 할 수 있어요.</p>
+  <div id="acc-out">
+    <button class="accbtn" data-p="google" style="background:#fff;border:1px solid var(--line)">구글로 로그인</button>
+    <button class="accbtn" data-p="kakao" style="background:#fee500;color:#191600">카카오로 로그인</button>
+  </div>
+  <div id="acc-in" style="display:none"><button class="close" id="acc-logout">로그아웃</button></div>
+  <p style="font-size:12px;margin:10px 0 4px"><a href="privacy.html" target="_blank" style="color:#2f6b3a">개인정보처리방침</a></p>
+  <button class="close" id="acc-close">닫기</button>
+</div></div>
 
 <div id="intro">
   <div class="card">
@@ -1431,7 +1447,8 @@ if (!Array.isArray(plots) || plots.length !== PLOT_N) {
   let away = 0; try { away = Math.min(3600, Math.max(0, (Date.now() - Number(localStorage.getItem('hemp-farm2-t') || Date.now())) / 1000)); } catch (e) {}
   for (const p of plots) { if (p.s === 2) p.g = Math.min(1, p.g + away / GROW_DRY); p.w = Math.max(0, (p.w || 0) - away); }
 }
-function saveFarm() { try { localStorage.setItem('hemp-farm2', JSON.stringify(plots.map(p => ({ s: p.s, g: p.g, w: p.w })))); localStorage.setItem('hemp-farm2-t', String(Date.now())); } catch (e) {} }
+let cloudFrozen = false;
+function saveFarm() { if (cloudFrozen) return; try { localStorage.setItem('hemp-farm2', JSON.stringify(plots.map(p => ({ s: p.s, g: p.g, w: p.w })))); localStorage.setItem('hemp-farm2-t', String(Date.now())); } catch (e) {} }
 
 const plotView = [], slots = [];
 const dummy = new THREE.Object3D(), tint = new THREE.Color();
@@ -1560,7 +1577,7 @@ if (!myName) { myName = A[Math.floor(rnd(0, A.length))] + ' ' + B[Math.floor(rnd
 const player = makeEntity({}, 0, 6, myName, true);
 let savedPos = null; try { savedPos = JSON.parse(localStorage.getItem('hemp-pos') || 'null'); } catch (e) {}
 if (savedPos && [savedPos.x, savedPos.z].every(v => Number.isFinite(v) && Math.abs(v) < 135)) { player.pos.set(savedPos.x, 0, savedPos.z); if (Number.isFinite(savedPos.gy)) { player.gy = savedPos.gy; } if (Number.isFinite(savedPos.f)) player.face = player.rot = savedPos.f; } else savedPos = null;
-function savePos() { if (!started || player.anim || typeof pp !== 'undefined' && pp) return; try { localStorage.setItem('hemp-pos', JSON.stringify({ x: +player.pos.x.toFixed(2), z: +player.pos.z.toFixed(2), gy: +(player.gy || 0).toFixed(2), f: +player.face.toFixed(2), yaw: +camYaw.toFixed(2) })); } catch (e) {} }
+function savePos() { if (cloudFrozen || !started || player.anim || typeof pp !== 'undefined' && pp) return; try { localStorage.setItem('hemp-pos', JSON.stringify({ x: +player.pos.x.toFixed(2), z: +player.pos.z.toFixed(2), gy: +(player.gy || 0).toFixed(2), f: +player.face.toFixed(2), yaw: +camYaw.toFixed(2) })); } catch (e) {} }
 addEventListener('pagehide', savePos); document.addEventListener('visibilitychange', () => { if (document.hidden) savePos(); });
 player.face = player.rot = Math.PI;
 const WAY = [[20, 58], [1.5, -78], [82, 4], [56, 16], [-58, 12], [2.5, 8], [-13, -20], [0, 24], [0, 0], [4, 7], [-9, 2], [9, -3.5], [9, 10.5], [1.5, -11], [-5, 12.5], [15, 2], [2, 13], [-10, -4], [-10, 0], [0, 30], [0, -40], [30, 0]];
@@ -2017,6 +2034,61 @@ $('#btn-help').addEventListener('click', () => { $('#intro').style.display = 'fl
 const setHideUi = on => { document.body.classList.toggle('hideui', on); $('#btn-ui').classList.toggle('on', on); try { localStorage.setItem('hemp-hideui', on ? '1' : ''); } catch (e) {} };
 $('#btn-ui').addEventListener('click', () => { const on = !document.body.classList.contains('hideui'); setHideUi(on); toast(on ? '화면 버튼을 숨겼어요. 👁 을 다시 누르면 나타나요' : '화면 버튼을 다시 보여요'); });
 try { if (localStorage.getItem('hemp-hideui')) setHideUi(true); } catch (e) {}
+
+// cloud save (optional): turned on when cloud.json has a Supabase url + anonKey. Progress lives in localStorage; the server keeps one copy per login.
+const CLOUD_KEYS = ['hemp-farm2', 'hemp-farm2-t', 'hemp-village', 'hemp-seed', 'hemp-bows', 'hemp-offer', 'hemp-boats', 'hemp-name', 'hemp-pos'];
+let sb = null, cloudUser = null, cloudLast = '';
+const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} } };
+function showAccount() {
+  const name = cloudUser ? (cloudUser.user_metadata && (cloudUser.user_metadata.name || cloudUser.user_metadata.full_name) || cloudUser.email || '로그인됨') : '';
+  $('#btn-login').classList.toggle('on', !!cloudUser);
+  $('#acc-out').style.display = cloudUser ? 'none' : ''; $('#acc-in').style.display = cloudUser ? '' : 'none';
+  $('#acc-msg').textContent = cloudUser ? name + ' 님으로 로그인했어요. 밭과 씨드가 서버에 저장되고 있어요.' : '로그인하면 밭과 씨드가 서버에 저장돼서, 다른 기기에서도 이어서 할 수 있어요.';
+}
+async function cloudPush(force) {
+  if (!sb || !cloudUser || cloudFrozen) return;
+  saveFarm(); savePos();
+  const data = {}; for (const k of CLOUD_KEYS) { const v = LS.get(k); if (v !== null) data[k] = v; }
+  const js = JSON.stringify(data); if (!force && js === cloudLast) return;
+  const t = Date.now(), { error } = await sb.from('saves').upsert({ user_id: cloudUser.id, data, t });
+  if (!error) { cloudLast = js; LS.set('hemp-sync-t', String(t)); }
+}
+async function cloudPull() {
+  const { data, error } = await sb.from('saves').select('data,t').eq('user_id', cloudUser.id).maybeSingle();
+  if (error) return toast('저장 서버에 연결하지 못했어요. 이 기기에는 계속 저장돼요');
+  if (data && data.data && (Number(data.t) > Number(LS.get('hemp-sync-t') || 0) || LS.get('hemp-sync-u') !== cloudUser.id)) {
+    cloudFrozen = true;
+    for (const k of CLOUD_KEYS) { if (k in data.data) LS.set(k, String(data.data[k])); else LS.del(k); }
+    LS.set('hemp-sync-t', String(data.t)); LS.set('hemp-sync-u', cloudUser.id); location.reload(); return;
+  }
+  LS.set('hemp-sync-u', cloudUser.id); await cloudPush(true);
+}
+async function cloudInit() {
+  let cfg = null; try { cfg = await fetch('cloud.json').then(r => r.ok ? r.json() : null); } catch (e) {}
+  if (!cfg || !cfg.url || !cfg.anonKey) return;
+  const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+  sb = createClient(cfg.url, cfg.anonKey);
+  $('#btn-login').style.display = '';
+  fetch(cfg.url + '/auth/v1/settings', { headers: { apikey: cfg.anonKey } }).then(r => r.json()).then(s => {
+    document.querySelectorAll('.accbtn').forEach(b => { if (s.external && s.external[b.dataset.p] === false) b.style.display = 'none'; });
+  }).catch(() => {});
+  const { data: { session } } = await sb.auth.getSession();
+  cloudUser = session ? session.user : null; showAccount();
+  if (cloudUser) await cloudPull();
+  sb.auth.onAuthStateChange((ev, se) => { const was = cloudUser; cloudUser = se ? se.user : null; showAccount(); if (cloudUser && !was) cloudPull(); });
+  setInterval(() => cloudPush(), 30000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cloudPush(); });
+}
+$('#btn-login').addEventListener('click', () => { showAccount(); $('#account').style.display = 'flex'; });
+$('#acc-close').addEventListener('click', () => { $('#account').style.display = 'none'; });
+$('#acc-logout').addEventListener('click', async () => { await cloudPush(true); await sb.auth.signOut(); toast('로그아웃했어요. 이 기기의 기록은 그대로 있어요'); });
+document.querySelectorAll('.accbtn').forEach(b => b.addEventListener('click', async e => {
+  if (!sb || !e.isTrusted) return;
+  if (b.dataset.p === 'google' && /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent)) return toast('구글 로그인은 카카오톡·네이버 앱 안에서는 막혀 있어요. 크롬이나 삼성 인터넷으로 열어 주세요');
+  savePos(); const { error } = await sb.auth.signInWithOAuth({ provider: b.dataset.p, options: { redirectTo: location.origin + location.pathname } });
+  if (error) toast('로그인 창을 열지 못했어요');
+}));
+cloudInit().catch(() => {});
 $('#btn-enter').addEventListener('click', () => { $('#intro').style.display = 'none'; if (!started) { started = true; setSound(true); $('#btn-sound').textContent = '🔊 소리'; toast(`${myName} 님, 헴프마을에 오신 걸 환영해요`); } });
 
 /* ---------- labels ---------- */

@@ -1,0 +1,5 @@
+{
+  "_help": "Supabase project URL and publishable (public) key. Leave empty to turn login off.",
+  "url": "https://rosarwhleqhegkiiyuom.supabase.co",
+  "anonKey": "sb_publishable_xv5KQTu8WwSu7Enk9bCwfg_1RxhUxCQ"
+}
