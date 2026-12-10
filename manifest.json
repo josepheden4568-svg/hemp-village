@@ -1,0 +1,19 @@
+{
+  "name": "헴프마을",
+  "short_name": "헴프마을",
+  "description": "헴프씨드를 거두며 쉬어가는 3D 마을",
+  "id": "/hemp-village/",
+  "start_url": "/hemp-village/",
+  "scope": "/hemp-village/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "lang": "ko",
+  "background_color": "#f5ecdb",
+  "theme_color": "#6b8f4e",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
