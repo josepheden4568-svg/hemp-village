@@ -257,6 +257,7 @@ body.hideui #top-right{opacity:.75}
         <dt>걷기</dt><dd>바닥을 클릭하거나 WASD · 방향키</dd>
         <dt>둘러보기</dt><dd>드래그로 돌리고, 휠로 확대 · 축소</dd>
         <dt>아래 버튼</dt><dd>1 인사 · 2 밭일 · 3 도리깨질 · 4 씨앗 고르기 · 5 쉬기 · 6 종이배 띄우기 · 7 대나무숲에 소리치기</dd>
+        <dt>승마장</dt><dd>강 쪽 큰길 옆 <b>승마장</b>에서 가운데 마구간 앞 말 가까이 가면 <b>체험 승마</b> 버튼이 떠요. 타면 큰 트랙을 저절로 한 바퀴 돌고, 직접 몰아서 장애물도 넘을 수 있어요</dd>
         <dt>빠른 이동</dt><dd>위쪽 <b>마을 · 농사</b>, <b>종교 · 휴양</b> 목록에서 장소를 누르면 길을 따라 저절로 걸어가요. 빨간 화살표(열기 ▼ · 닫기 ▲)를 누르면 목록이 펴지고 접혀요</dd>
         <dt>화면 비우기</dt><dd>왼쪽 아래 👁 를 누르면 버튼과 목록이 모두 사라져요. 다시 누르면 나타나요</dd>
         <dt>왼쪽 아래</dt><dd>🔊 소리 · ☔ 비 · ☾ 밤</dd>
@@ -294,7 +295,7 @@ body.hideui #top-right{opacity:.75}
     <div class="enter"><button id="btn-enter">마을 들어가기</button>
       <button id="intro-login" style="margin-top:8px;background:#fff;color:#333;border:1px solid #cdbf9c;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer">👤 로그인하고 기록 저장하기</button>
       <div id="intro-login-msg" style="font-size:13px;color:#b3261e;font-weight:700;margin-top:8px">⚠ 로그인하지 않으면 밭·씨드 기록이 초기화될 수 있어요. 로그인하면 서버에 저장돼요.</div></div>
-    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.11-1</div>
+    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.13-1</div>
     <details><summary>소리 · 자료 출처</summary><small>장소마다 이든이의 타임머신 수면 ASMR 2~11편 소리가 흘러나옵니다. 소리는 모두 실제 녹음입니다. 새소리 J. Sardin (CC0) · 시냇물 jackthemurray (CC0) · 물소리 stephan (PD) · 장작불 J. Sardin, BigSoundBank (CC0) · 빗소리 cori (PD) · 싱잉볼 Kevin28710, Wikimedia Commons (CC BY-SA 4.0) · 피아노 사티 짐노페디 1번, Michael Laucke (PD) · 학교 교실 rcrossley (PD) · 분필 Tomproberts (CC0) · 운동장 stephan (PD) · 학교 종 ezwa (PD) · 건물 질감 사진 Poly Haven (CC0) · 불상 모델 Peter Edwards (Cool3DModel), CC BY 4.0 · 콜라텍·체육관 음악은 AI로 만든 곡 (Suno V6)</small></details>
   </div>
 </div>
@@ -302,7 +303,7 @@ body.hideui #top-right{opacity:.75}
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
 // Reload once when a newer page is on the server (browsers keep old copies for a while).
-(function(){ var V='12.11-1';
+(function(){ var V='12.13-1';
   fetch('index.html?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/var V='([^']+)'/); if(m&&m[1]!==V&&!/access_token|error=|code=/.test(location.hash+location.search)&&location.search.indexOf('v='+encodeURIComponent(m[1]))<0) location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
   }).catch(function(){});
@@ -1529,6 +1530,71 @@ function updateFarmUI() {
 }
 
 
+/* ---------- riding ground (승마장): fenced sand arena, stable, three horses, jump bars ---------- */
+const STABLE = { cx: 64, cz: -19, O: [15, 14, 10], I: [8, 7, 5], C: [11.5, 10.5, 7.5], gx: 64, horses: [], jumps: [[64, -29.5, 'z'], [75.5, -19, 'x'], [52.5, -19, 'x']], gate: [], n: 0, laps: 0, ang: 0 };
+function ovalPts([hx, hz, r], step) {   // points round a rounded rectangle, starting mid-south and heading east
+  const R = STABLE, pts = [], seg = (x1, z1, x2, z2) => { const n = Math.max(1, Math.round(Math.hypot(x2 - x1, z2 - z1) / step)); for (let i = 0; i < n; i++) pts.push([x1 + (x2 - x1) * i / n, z1 + (z2 - z1) * i / n]); }, arc = (ox, oz, a0) => { const n = Math.max(2, Math.round(r * Math.PI / 2 / step)); for (let i = 0; i < n; i++) { const a = a0 - Math.PI / 2 * i / n; pts.push([ox + Math.cos(a) * r, oz + Math.sin(a) * r]); } };
+  const E = R.cx + hx, Wx = R.cx - hx, So = R.cz + hz, N = R.cz - hz;
+  seg(R.cx, So, E - r, So); arc(E - r, So - r, Math.PI / 2); seg(E, So - r, E, N + r); arc(E - r, N + r, 0); seg(E - r, N, Wx + r, N); arc(Wx + r, N + r, -Math.PI / 2); seg(Wx, N + r, Wx, So - r); arc(Wx + r, So - r, -Math.PI); seg(Wx + r, So, R.cx, So);
+  return pts;
+}
+function makeHorse(coat, mane, sock) {
+  const g = new THREE.Group(); scene.add(g);
+  const cm = M(coat), mm = M(mane), hoof = M(0x2a211a), S = (r, w = 14, h = 10) => new THREE.SphereGeometry(r, w, h), el = (m, x, y, z, sx, sy, sz, p = g) => { const o = mesh(S(1), m, x, y, z, p); o.scale.set(sx, sy, sz); return o; };
+  el(cm, 0, 1.22, 0, .36, .38, .78); el(cm, 0, 1.26, .42, .37, .42, .4); el(cm, 0, 1.25, -.46, .38, .4, .4);            // barrel, chest, rump
+  const legs = [];
+  for (const [sx, sz] of [[-1, 1], [1, -1], [1, 1], [-1, -1]]) {
+    const pv = new THREE.Group(); pv.position.set(sx * .2, 1.0, sz * .52); g.add(pv);
+    el(cm, 0, -.05, 0, .13, .26, .17, pv); mesh(new THREE.CylinderGeometry(.085, .06, .5, 10), cm, 0, -.3, 0, pv);
+    const kn = new THREE.Group(); kn.position.y = -.55; pv.add(kn); el(cm, 0, 0, 0, .07, .07, .07, kn);
+    mesh(new THREE.CylinderGeometry(.055, .045, .4, 10), M(sock ?? coat), 0, -.2, 0, kn); mesh(new THREE.CylinderGeometry(.065, .075, .1, 10), hoof, 0, -.42, 0, kn);
+    pv.userData = { kn, front: sz > 0 }; legs.push(pv);
+  }
+  const neck = new THREE.Group(); neck.position.set(0, 1.45, .62); neck.rotation.x = .75; g.add(neck);
+  mesh(new THREE.CylinderGeometry(.15, .24, .8, 12), cm, 0, .32, 0, neck);
+  const mn = mesh(new THREE.BoxGeometry(.06, .78, .16), mm, 0, .36, -.2, neck); mn.castShadow = false;
+  const head = new THREE.Group(); head.position.set(0, .74, 0); head.rotation.x = .55; neck.add(head);
+  el(cm, 0, 0, .05, .14, .16, .22, head); el(cm, 0, -.04, .34, .1, .11, .22, head); el(M(0x3a2c24), 0, -.05, .52, .085, .085, .07, head);
+  el(mm, 0, .16, .0, .05, .08, .1, head);
+  for (const sx of [-1, 1]) { el(M(0x1c1612), sx * .115, .05, .14, .03, .035, .03, head); const e = mesh(new THREE.ConeGeometry(.045, .14, 8), cm, sx * .08, .19, -.08, head); e.rotation.z = -sx * .2; }
+  const tail = new THREE.Group(); tail.position.set(0, 1.42, -.82); tail.rotation.x = -2.6; g.add(tail); el(mm, 0, .38, 0, .075, .42, .075, tail);
+  // saddle, blanket, reins
+  el(M(0xb23a2e), 0, 1.585, -.02, .3, .05, .36); el(M(0x4a2c1a), 0, 1.63, -.02, .2, .06, .26); el(M(0x4a2c1a), 0, 1.69, -.24, .17, .07, .07);
+  for (const sx of [-1, 1]) { mesh(new THREE.BoxGeometry(.02, .42, .04), M(0x2c1d12), sx * .37, 1.36, .02, g); mesh(new THREE.TorusGeometry(.06, .014, 6, 10), M(0x9a9a9a), sx * .38, 1.12, .02, g).rotation.y = Math.PI / 2; }
+  return { g, legs, neck, head, tail, phase: rnd(0, 6), ridden: false };
+}
+{
+  const R = STABLE, FW = M(0xf4f1ea), SAND = M(0xdcc79a, { side: THREE.DoubleSide }), TURF = M(0x9fc777, { side: THREE.DoubleSide });
+  const flat = (o, mat, y) => { const sh = new THREE.Shape(ovalPts(o, 1).map(([x, z]) => new THREE.Vector2(x, -z))); const m = mesh(new THREE.ShapeGeometry(sh), mat, 0, y, 0); m.rotation.x = -Math.PI / 2; m.castShadow = false; return m; };
+  flat(R.O, SAND, .035); flat(R.I, TURF, .05);
+  { const sh = new THREE.Shape(ovalPts([R.C[0] + .06, R.C[1] + .06, R.C[2] + .06], 1).map(([x, z]) => new THREE.Vector2(x, -z))); sh.holes.push(new THREE.Path(ovalPts([R.C[0] - .06, R.C[1] - .06, R.C[2] - .06], 1).map(([x, z]) => new THREE.Vector2(x, -z)))); const m = mesh(new THREE.ShapeGeometry(sh), M(0xffffff, { side: THREE.DoubleSide }), 0, .045, 0); m.rotation.x = -Math.PI / 2; m.castShadow = false; }   // lane line
+  const fence = (o, gap, gateList) => {
+    const pts = ovalPts(o, .55), inGap = ([x, z]) => z > R.cz && Math.abs(x - R.gx) < gap;
+    pts.forEach((p, i) => { if (inGap(p)) { if (gateList) { const g = { x: 9999, z: p[1], r: .3, gx: p[0] }; obs.push(g); gateList.push(g); } return; } obs.push({ x: p[0], z: p[1], r: .3 });
+      if (i % 4) return; mesh(new THREE.CylinderGeometry(.08, .09, 1.25, 7), FW, p[0], .62, p[1]);
+      const q = pts[(i + 4) % pts.length]; if (inGap(q) || inGap(pts[(i + 2) % pts.length])) return; const dx = q[0] - p[0], dz = q[1] - p[1], L = Math.hypot(dx, dz);
+      for (const y of [.55, 1.05]) { const m = mesh(new THREE.BoxGeometry(L, .08, .07), FW, (p[0] + q[0]) / 2, y, (p[1] + q[1]) / 2); m.rotation.y = -Math.atan2(dz, dx); m.castShadow = false; } });
+  };
+  fence(R.O, 1.5, R.gate); fence(R.I, 1.7, null);
+  const So = R.cz + R.O[1];
+  R.bar = new THREE.Group(); R.bar.position.set(R.gx - 1.4, 0, So); scene.add(R.bar); for (const y of [.55, 1.05]) mesh(new THREE.BoxGeometry(2.8, .09, .08), M(0xb23a2e), 1.4, y, 0, R.bar).castShadow = false; R.bar.rotation.y = 1.45;
+  for (const sx of [-1, 1]) mesh(new THREE.CylinderGeometry(.13, .15, 3.6, 8), WOOD_D, R.gx + sx * 1.7, 1.8, So + .1); mesh(new THREE.BoxGeometry(4, .5, .16), WOOD, R.gx, 3.5, So + .1);
+  mesh(new THREE.TorusGeometry(.32, .07, 8, 16, Math.PI * 1.4), M(0xe8c24a), R.gx, 3.5, So + .22).rotation.z = Math.PI * .8;
+  // stable in the infield: three stalls under a gable roof
+  const sz = R.cz - 3.6, sx0 = R.cx;
+  mesh(new THREE.BoxGeometry(13.4, 2.6, .16), WOOD, sx0, 1.3, sz - 1.7); for (const dx of [-6.7, -2.23, 2.23, 6.7]) mesh(new THREE.BoxGeometry(.16, 2.6, 3.4), WOOD, sx0 + dx, 1.3, sz);
+  for (const s2 of [-1, 1]) { const rf = mesh(new THREE.BoxGeometry(14.4, .14, 2.7), M(0xb5483a), sx0, 3.15, sz + s2 * 1.12); rf.rotation.x = s2 * .52; }
+  for (const dx of [-4.46, 0, 4.46]) { const h = mesh(new THREE.BoxGeometry(1.8, .5, 1.2), M(0xd9c06a), sx0 + dx, .25, sz - .9); h.castShadow = false; }
+  boxes.push({ x1: sx0 - 6.8, x2: sx0 + 6.8, z1: sz - 1.8, z2: sz + 1.75 });
+  // jump bars on the track (short, so you can also ride round them) and a water trough
+  for (const [jx, jz, ax] of R.jumps) { const g = new THREE.Group(); g.position.set(jx, 0, jz); g.rotation.y = ax === 'x' ? Math.PI / 2 : 0; scene.add(g); for (const s2 of [-1, 1]) mesh(new THREE.CylinderGeometry(.07, .08, 1, 7), FW, 0, .5, s2 * 1.5, g); for (const [y, c] of [[.32, 0xd9342a], [.6, 0x2a6fb0]]) { const b = mesh(new THREE.CylinderGeometry(.05, .05, 3, 8), M(c), 0, y, 0, g); b.rotation.x = Math.PI / 2; } }
+  mesh(new THREE.BoxGeometry(2, .5, .8), WOOD_D, R.cx - 6, .25, R.cz + 5.2); mesh(new THREE.BoxGeometry(1.8, .06, .6), M(0x7fc1dc), R.cx - 6, .5, R.cz + 5.2).castShadow = false;
+  [[0x8a5a32, 0x2a1c12, 0xf2ece0, '밤톨이', -3.6], [0xf1ece2, 0xd9d2c4, null, '흰둥이', 3.6], [0x2c2622, 0x15110f, 0xf2ece0, '까망이', 6.2]].forEach(([c, m2, sk, name, dx]) => { const h = makeHorse(c, m2, sk); h.name = name; h.home = { x: R.cx + dx, z: R.cz + R.I[1] - 2.3 }; h.g.position.set(h.home.x, 0, h.home.z); h.o = { x: h.home.x, z: h.home.z, r: .75 }; obs.push(h.o); R.horses.push(h); });
+  PATHS.push([R.gx, -2.6, 2.4, 5.2]); { const p = mesh(new THREE.BoxGeometry(2.4, .03, 5.2), M(0xe6d6ae), R.gx, .02, -2.6); p.castShadow = false; }
+  placeLabels.push({ text: '🐴 승마장 (체험 승마)', pos: new THREE.Vector3(R.gx, 4.8, So), cls: ' work', far: 130 });
+  for (let x = R.cx - R.O[0]; x <= R.cx + R.O[0]; x += 7.5) for (let z = R.cz - R.O[1]; z <= R.cz + R.O[1]; z += 7) keepClear.push({ x, z, r: 8 });
+}
+
 /* ---------- trees and stones ---------- */
 {
   const trunk = M(0x6b4f35), leaves = [M(0x6f9a52), M(0x5d8a4a), M(0x86ab5e)];
@@ -1676,6 +1742,7 @@ function pose(e, dt) {
     else if (a.type === 'pray') { if (a.stand) { aL = aR = -1.25; lean = .22; } else { y = -.3 + (a.h || 0); sit = -1.45; aL = aR = -1.2; lean = .3; } }
     else if (a.type === 'bow') { const c = (a.t % BOW_T) / BOW_T, d = c < .12 ? 0 : c < .45 ? (c - .12) / .33 : c < .62 ? 1 : c < .92 ? 1 - (c - .62) / .3 : 0, q = d * d * (3 - 2 * d); y = -.36 * q; sit = 1.5 * q || 0; lean = 1.35 * q * q; aL = aR = -1.2 - 1.1 * q; }
   }
+  if (e.ride) { lL = lR = -.95; aL = aR = -.95; lean = e.moving ? .16 : .04; y = e.rideY || 1.02; }
   p.legL.rotation.x = lL ?? (sit || legs); p.legR.rotation.x = lR ?? (sit || -legs); p.armL.scale.y = p.armR.scale.y = aS;
   p.armL.rotation.x = aL; p.armR.rotation.x = aR;
   p.upper.rotation.x += (lean - p.upper.rotation.x) * Math.min(1, dt * 10);
@@ -1739,6 +1806,7 @@ function showPray() {
   else { const t = Math.floor(a.t); el.textContent = `🙏 ${a.label} · ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; }
 }
 function act(k) {
+  if (riding && k !== 'greet') return toast('말에서 내린 뒤에 할 수 있어요 🐴');
   endTravel();
   if (k === 'greet') {
     player.target = null; player.onArrive = null;
@@ -1878,6 +1946,44 @@ function shoutFx(a) {
   el.style.fontStyle = loud ? 'normal' : 'italic';
 }
 const SPOTS = [{ p: { x: CENTRE.x + 1.6, z: CENTRE.z + 1.3 }, r: 9, y0: 2.5, text: '💃 춤추기', fn: () => { startAnim('dance', Infinity); toast('콜라텍에서 신나게 춤춰요. 움직이면 멈춰요'); } }, { p: BAMBOO, r: 5, text: '🎋 대나무숲에 외치기', fn: openBamboo }, { p: { x: -66, z: -2 }, r: 12, text: '📗 헴프 수업 보기', fn: openSchool }, { p: DEPOT_STAND, text: '📦 헴프씨드 납품하기', fn: openDepot }, { p: SHOP_STAND, text: '🛍 헴프 상점 (준비 중)', fn: () => toast('헴프 상점은 아직 준비 중이에요. 곧 문을 열게요') }];
+let riding = null;
+const RIDE_P = { x: STABLE.horses[0].home.x, z: STABLE.horses[0].home.z }, LAP = ovalPts(STABLE.C, 3);
+const nearHorse = () => STABLE.horses.reduce((a, b) => Math.hypot(a.home.x - player.pos.x, a.home.z - player.pos.z) <= Math.hypot(b.home.x - player.pos.x, b.home.z - player.pos.z) ? a : b);
+function autoNext(h) { if (riding !== h || !h.auto) return; const p = h.route.shift(); if (!p) { h.route = LAP.slice(1).concat([LAP[0]]); return autoNext(h); } h.autoT = player.target = new THREE.Vector3(p[0], 0, p[1]); player.onArrive = () => autoNext(h); }
+function mountHorse() {
+  const h = nearHorse(), R = STABLE;
+  endTravel(); stopAnim(); player.target = null; player.onArrive = null;
+  riding = h; h.ridden = true; h.o.x = 9999; player.ride = true; player.pos.set(h.home.x, 0, h.home.z); player.face = player.rot = 0; player.speed = 6.5;
+  for (const g of R.gate) g.x = g.gx; R.n = 0; R.laps = 0; R.ang = 0; R.pa = null;
+  h.auto = true; h.route = [[R.gx, R.cz + R.I[1] - .8], [R.gx, R.cz + R.C[1]], ...LAP.slice(1), LAP[0]]; autoNext(h);
+  toast('🐴 ' + h.name + '에 탔어요! 트랙을 저절로 한 바퀴 돌아요. 바닥을 누르거나 WASD로 직접 몰아도 돼요');
+}
+function dismountHorse(quiet) {
+  const h = riding, R = STABLE; if (!h) return; riding = null; h.ridden = false; h.auto = false; player.ride = false; player.rideY = 0; player.speed = 4.2; player.target = null; player.onArrive = null;
+  h.g.position.set(h.home.x, 0, h.home.z); h.g.rotation.set(0, 0, 0); h.o.x = h.home.x; player.pos.set(h.home.x - 1.3, 0, h.home.z - .6);
+  for (const g of R.gate) g.x = 9999;
+  if (!quiet) toast(h.name + '에서 내렸어요. 수고했어, ' + h.name + '!' + (R.laps || R.n ? ' (' + R.laps + '바퀴 · 장애물 ' + R.n + '번)' : ''));
+}
+function horseTick(dt) {
+  const R = STABLE;
+  R.bar.rotation.y += ((riding ? 0 : 1.45) - R.bar.rotation.y) * Math.min(1, dt * 6);
+  for (const h of R.horses) {
+    const mv = h.ridden && player.moving; if (mv) h.phase += dt * 11;
+    const sw = mv ? Math.sin(h.phase) * .62 : 0;
+    h.legs.forEach((l, i) => { const v = i % 2 ? -sw : sw, u = l.userData; l.rotation.x += (v - l.rotation.x) * Math.min(1, dt * 14); u.kn.rotation.x += (Math.max(0, v) * 1.5 * (u.front ? 1 : -.7) - u.kn.rotation.x) * Math.min(1, dt * 14); });
+    h.tail.rotation.z = Math.sin(time * (mv ? 6 : 1.7) + h.phase) * .3;
+    h.neck.rotation.x += ((mv ? .95 + Math.sin(h.phase * 2) * .06 : .75 + Math.sin(time * .6 + h.home.x) * .05) - h.neck.rotation.x) * Math.min(1, dt * 5);
+    if (!h.ridden) continue;
+    if (h.auto && player.target !== h.autoT) h.auto = false;   // the rider took the reins
+    let hop = 0; for (const j of R.jumps) { const along = j[2] === 'z', d = Math.abs(along ? player.pos.x - j[0] : player.pos.z - j[1]), off = Math.abs(along ? player.pos.z - j[1] : player.pos.x - j[0]); if (off < 1.6 && d < 2.4) { hop = Math.max(hop, 1 - (d / 2.4) ** 2); if (d < .4 && player.moving && time - (j.t || -9) > 2) { j.t = time; R.n++; toast('🏇 장애물 넘기 성공! (' + R.n + '번)'); } } }
+    { const a = Math.atan2(player.pos.z - R.cz, player.pos.x - R.cx), onTrack = Math.abs(player.pos.x - R.cx) > R.I[0] - 1 || Math.abs(player.pos.z - R.cz) > R.I[1] - 1; if (R.pa !== null && onTrack) { let da = a - R.pa; da = Math.atan2(Math.sin(da), Math.cos(da)); R.ang += da; if (Math.abs(R.ang) >= Math.PI * 2) { R.ang = 0; R.laps++; toast('🏁 트랙 한 바퀴 완주! (' + R.laps + '바퀴)'); } } R.pa = a; }
+    player.rideY = 1.02 + hop * .95 + (mv ? Math.abs(Math.sin(h.phase)) * .07 : 0);
+    h.g.position.set(player.pos.x, hop * .95 + (mv ? Math.abs(Math.sin(h.phase)) * .05 : 0), player.pos.z); h.g.rotation.y = player.rot; h.g.rotation.x = hop > .05 && player.moving ? -.18 * Math.sin(hop * Math.PI) : 0;
+    RIDE_P.x = player.pos.x; RIDE_P.z = player.pos.z;
+  }
+  if (!riding) { const h = nearHorse(); RIDE_P.x = h.home.x; RIDE_P.z = h.home.z; RIDE_P.name = h.name; }
+}
+SPOTS.unshift({ p: RIDE_P, r: 3.4, text: () => riding ? '🐴 말에서 내리기' : '🏇 체험 승마 · ' + (RIDE_P.name || '말') + ' 타기', fn: () => riding ? dismountHorse() : mountHorse() });
 let nearSpot = null, nearText = '';
 $('#prompt').addEventListener('click', e => { if (nearSpot && human(e)) nearSpot.fn(); });
 
@@ -1981,7 +2087,7 @@ const PLACES = [
   { label: '🌾 타작마당', node: 'O', end: [14, 11.4] }, { label: '🫘 선별장', node: 'O', end: [12, -5.2] },
   { label: '🏡 마을', node: 'O', end: [0, 5] }, { label: '🛕 절', node: 'S3', end: [0, 74] }, { label: '⛪ 성당', node: 'M', end: [-47.5, -48] }, { label: '✝️ 교회', node: 'CH', end: [25.8, -89.7] },
   { label: '🏯 정자', node: 'E2', end: [57.8, 18] }, { label: '💧 우물가', node: 'WL', end: [16.6, -26] }, { label: '♨️ 찜질방', node: 'N2', end: [0, -68.6] }, { label: '🏫 학교', node: 'W1', end: [-64, 8] }, { label: '🍁 휴양림', node: 'F', end: [-61.4, 56] }, { label: '🧘 명상정원', node: 'C1', end: [37.5, -48] }, { label: '📦 집하장', node: 'D', end: [24, -5.2] }, { label: '🛍 헴프 상점', node: 'SH', end: [-7.4, -22] },  { label: '😴 낮잠 정자', node: 'N1', end: [-24.5, -62] },
-  { label: '🌱 큰밭', node: 'O', end: [-10.2, 0] }, { label: '🌱 윗밭', node: 'N1', end: [-36, -40.5] }, { label: '🌱 냇가밭', node: 'D', end: [40, -4.6] }, { label: '🌱 언덕밭', node: 'HB', end: [-44, 26.6] }, { label: '🌱 학교 윗밭', node: 'SE2', end: [-52.6, -21] }, { label: '🌱 학교 큰밭', node: 'SW', end: [-82.8, 4] }, { label: '🌱 강변밭', node: 'E2', end: [51.5, 25] }, { label: '🌱 남쪽밭', node: 'CC', end: [1.9, 38] }, { label: '🌱 아랫밭', node: 'CC', end: [-3.9, 43] }, { label: '🏢 주민센터', node: 'CC', end: [-2.4, 25] }, { label: '🎋 대나무숲', node: 'BC', end: [49, 58] }, { label: '⛵ 강', node: 'R', end: [BOAT_STAND.x, BOAT_STAND.z] },
+  { label: '🌱 큰밭', node: 'O', end: [-10.2, 0] }, { label: '🌱 윗밭', node: 'N1', end: [-36, -40.5] }, { label: '🌱 냇가밭', node: 'D', end: [40, -4.6] }, { label: '🌱 언덕밭', node: 'HB', end: [-44, 26.6] }, { label: '🌱 학교 윗밭', node: 'SE2', end: [-52.6, -21] }, { label: '🌱 학교 큰밭', node: 'SW', end: [-82.8, 4] }, { label: '🌱 강변밭', node: 'E2', end: [51.5, 25] }, { label: '🌱 남쪽밭', node: 'CC', end: [1.9, 38] }, { label: '🌱 아랫밭', node: 'CC', end: [-3.9, 43] }, { label: '🏢 주민센터', node: 'CC', end: [-2.4, 25] }, { label: '🎋 대나무숲', node: 'BC', end: [49, 58] }, { label: '⛵ 강', node: 'R', end: [BOAT_STAND.x, BOAT_STAND.z] }, { label: '🐴 승마장', node: 'E1', end: [STABLE.gx, -3.4] },
 ];
 let travel = null;
 function endTravel() { if (!travel) return; travel = null; player.speed = 4.2; document.querySelectorAll('.gobody button').forEach(b => b.classList.remove('on')); }
@@ -1992,7 +2098,7 @@ function nextLeg() {
 }
 function goPlace(p, btn, then) {
   if (travel && travel.p === p && !then) { endTravel(); player.target = null; player.onArrive = null; return; }
-  endTravel(); stopAnim();
+  endTravel(); stopAnim(); if (riding) dismountHorse(true);
   const d = q => Math.hypot(q[0] - player.pos.x, q[1] - player.pos.z);
   let pts = [p.end];
   if (d(p.end) > 14) {
@@ -2004,7 +2110,7 @@ function goPlace(p, btn, then) {
   }
   travel = { p, pts, then }; player.speed = 9; btn.classList.add('on'); nextLeg(); toast(p.label + ' 가는 중 · 움직이면 멈춰요');
 }
-for (const [cat, names] of [['마을 · 농사', ['남쪽밭', '타작마당', '선별장', '집하장', '상점', '마을', '주민센터', '학교']], ['종교', ['절', '성당', '교회']], ['휴양', ['찜질방', '휴양림', '명상정원', '대나무숲', '낮잠 정자', '정자', '우물가', '강']]]) { const box = $(cat.startsWith('마을') ? '#go .gobody' : '#go2 .gobody'); if (!cat.startsWith('마을')) { const h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; box.append(h); } for (const n of names) { const p = PLACES.find(q => q.label.endsWith(' ' + n)); if (!p) continue; const b = document.createElement('button'); p.btn = b; b.textContent = p.label; b.title = p.label + ' 가기'; b.addEventListener('click', e => { if (started && e.isTrusted) { goPlace(p, b); if (innerWidth < 900) b.closest('.gopanel').classList.remove('open'); } }); box.append(b); } }
+for (const [cat, names] of [['마을 · 농사', ['남쪽밭', '타작마당', '선별장', '집하장', '상점', '마을', '주민센터', '학교']], ['종교', ['절', '성당', '교회']], ['휴양', ['찜질방', '휴양림', '명상정원', '대나무숲', '낮잠 정자', '정자', '우물가', '강', '승마장']]]) { const box = $(cat.startsWith('마을') ? '#go .gobody' : '#go2 .gobody'); if (!cat.startsWith('마을')) { const h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; box.append(h); } for (const n of names) { const p = PLACES.find(q => q.label.endsWith(' ' + n)); if (!p) continue; const b = document.createElement('button'); p.btn = b; b.textContent = p.label; b.title = p.label + ' 가기'; b.addEventListener('click', e => { if (started && e.isTrusted) { goPlace(p, b); if (innerWidth < 900) b.closest('.gopanel').classList.remove('open'); } }); box.append(b); } }
 document.querySelectorAll('.gopanel').forEach(g => { if (innerWidth >= 900) g.classList.add('open'); g.querySelector('.gohead').addEventListener('click', () => g.classList.toggle('open')); });
 
 /* ---------- input ---------- */
@@ -2248,7 +2354,7 @@ function tick(dt) {
     else if (a.type === 'pray') { showPray(); if (!a.said && a.t > 60) { a.said = true; toast('1분 동안 고요히 머물렀어요. 마음이 차분해졌어요'); } }
     if (player.anim === a && a.t >= a.dur) { stopAnim(); if (a.done) a.done(); }
   }
-  bambooTick(dt); discoTick(dt); gymTick(dt); ppTick(dt); clubTick(dt); pose(player, dt);
+  bambooTick(dt); discoTick(dt); gymTick(dt); ppTick(dt); clubTick(dt); horseTick(dt); pose(player, dt);
 
   miniT += dt; if (miniT > .12) { miniT = 0; drawMini(); const sp = SPOTS.find(q => Math.hypot(q.p.x - player.pos.x, q.p.z - player.pos.z) < (q.r || 3.2) && (q.y0 === undefined || (player.gy || 0) >= q.y0) && (q.y1 === undefined || (player.gy || 0) < q.y1)) || null; const st = sp ? (typeof sp.text === 'function' ? sp.text() : sp.text) : ''; if (sp !== nearSpot || st !== nearText) { nearSpot = sp; nearText = st; $('#prompt').style.display = sp ? 'block' : 'none'; $('#prompt').textContent = st; } }
   $('#rest-label').textContent = inB(jjimB, player.pos) ? '눕기' : '쉬기';
@@ -2339,6 +2445,7 @@ function tick(dt) {
 function frame() { tick(Math.min(clock.getDelta(), .05)); requestAnimationFrame(frame); }
 frame();
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__view = (x, z, yaw = 0, pitch = .42, dist = 10) => { player.pos.set(x, 0, z); player.target = null; camTarget.set(x, 1.1, z); camYaw = yaw; camPitch = pitch; camDist = dist; tick(.05); };  // test hook: jump somewhere
+if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__hv = { obs, boxes, buildings, keepClear, placeLabels, PATHS, FIELDS, player, get stable() { return typeof STABLE === 'undefined' ? null : STABLE; } };
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__tick = (secs) => { for (let t = 0; t < secs; t += .05) tick(.05); };  // test hook: advance time by hand
 </script>
 </body>
