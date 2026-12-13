@@ -303,7 +303,7 @@ body.hideui #top-right{opacity:.75}
     <div class="enter"><button id="btn-enter">마을 들어가기</button>
       <button id="intro-login" style="margin-top:8px;background:#fff;color:#333;border:1px solid #cdbf9c;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer">👤 로그인하고 기록 저장하기</button>
       <div id="intro-login-msg" style="font-size:13px;color:#b3261e;font-weight:700;margin-top:8px">⚠ 로그인하지 않으면 밭·씨드 기록이 초기화될 수 있어요. 로그인하면 서버에 저장돼요.</div></div>
-    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.13-3</div>
+    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.13-4</div>
     <details><summary>소리 · 자료 출처</summary><small>장소마다 이든이의 타임머신 수면 ASMR 2~11편 소리가 흘러나옵니다. 소리는 모두 실제 녹음입니다. 새소리 J. Sardin (CC0) · 시냇물 jackthemurray (CC0) · 물소리 stephan (PD) · 장작불 J. Sardin, BigSoundBank (CC0) · 빗소리 cori (PD) · 싱잉볼 Kevin28710, Wikimedia Commons (CC BY-SA 4.0) · 피아노 사티 짐노페디 1번, Michael Laucke (PD) · 학교 교실 rcrossley (PD) · 분필 Tomproberts (CC0) · 운동장 stephan (PD) · 학교 종 ezwa (PD) · 건물 질감 사진 Poly Haven (CC0) · 불상 모델 Peter Edwards (Cool3DModel), CC BY 4.0 · 콜라텍·체육관 음악은 AI로 만든 곡 (Suno V6)</small></details>
   </div>
 </div>
@@ -311,7 +311,7 @@ body.hideui #top-right{opacity:.75}
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
 // Reload once when a newer page is on the server (browsers keep old copies for a while).
-(function(){ var V='12.13-3';
+(function(){ var V='12.13-4';
   fetch('index.html?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/var V='([^']+)'/); if(m&&m[1]!==V&&!/access_token|error=|code=/.test(location.hash+location.search)&&location.search.indexOf('v='+encodeURIComponent(m[1]))<0) location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
   }).catch(function(){});
@@ -2046,7 +2046,7 @@ function ppEnd(msg) {
 }
 function ppAim(e) { const h = new THREE.Vector3(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera); if (ray.ray.intersectPlane(ppPlane, h)) pp.mz = h.z; }
 function ppHit(dir, aim) {
-  const G = GYM, b = pp.b; pp.rally++; const sp = Math.min(5 + pp.rally * .22, 8.5), land = G.tx + dir * rnd(.6, G.TL - .4), t = Math.abs(land - b.x) / sp;
+  const G = GYM, b = pp.b; pp.rally++; const sp = Math.min(3.3 + pp.rally * .12, 5.2), land = G.tx + dir * rnd(.6, G.TL - .4), t = Math.abs(land - b.x) / sp;
   b.vx = dir * sp; b.vz = (aim - b.z) / t; b.vy = (G.TY + .075 - b.y) / t + .5 * PPG * t; pp.dir = dir; pp.live = true;
   if (dir < 0) pp.aiZ = b.z + b.vz * ((b.x - (G.tx - G.TL - .3)) / sp) + rnd(-1, 1) * (.18 + pp.rally * .05);
 }
@@ -2059,8 +2059,8 @@ function ppTick(dt) {
   const G = GYM, b = pp.b, me = player, op = ppMate, cl = (v, a, c) => Math.max(a, Math.min(c, v)), ex = G.TL + .3;
   if (!op.anim || op.anim.type !== 'pp') op.anim = { type: 'pp', t: 0, dur: Infinity, sw: 0 };
   const kz = (keys.has('ArrowLeft') || keys.has('KeyA') ? 1 : 0) - (keys.has('ArrowRight') || keys.has('KeyD') ? 1 : 0); if (kz) pp.mz = me.pos.z + kz * .8;
-  pp.mz = cl(pp.mz, G.tz - 1.7, G.tz + 1.7); me.pos.z += cl(pp.mz - me.pos.z, -8 * dt, 8 * dt); me.pos.x = G.tx + G.TL + .55; me.face = -Math.PI / 2; me.target = null;
-  op.pos.z += cl((pp.dir < 0 && pp.live ? pp.aiZ : G.tz) - op.pos.z, -2.5 * dt, 2.5 * dt); op.pos.z = cl(op.pos.z, G.tz - 1.7, G.tz + 1.7);
+  pp.mz = cl(pp.mz, G.tz - 1.7, G.tz + 1.7); me.pos.z += cl(pp.mz - me.pos.z, -5.5 * dt, 5.5 * dt); me.pos.x = G.tx + G.TL + .55; me.face = -Math.PI / 2; me.target = null;
+  op.pos.z += cl((pp.dir < 0 && pp.live ? pp.aiZ : G.tz) - op.pos.z, -1.7 * dt, 1.7 * dt); op.pos.z = cl(op.pos.z, G.tz - 1.7, G.tz + 1.7);
   me.anim.sw = Math.max(0, (me.anim.sw || 0) - dt * 4); op.anim.sw = Math.max(0, op.anim.sw - dt * 4);
   if (pp.wait > 0) {
     const sv = pp.server > 0 ? me : op; b.x = G.tx + pp.server * ex; b.z = sv.pos.z; b.y = G.TY + .35; pp.wait -= dt;
