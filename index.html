@@ -267,6 +267,7 @@ body.hideui #top-right{opacity:.75}
         <dt>걷기</dt><dd>바닥을 클릭하거나 WASD · 방향키</dd>
         <dt>둘러보기</dt><dd>드래그로 돌리고, 휠로 확대 · 축소</dd>
         <dt>아래 버튼</dt><dd>1 인사 · 2 밭일 · 3 도리깨질 · 4 씨앗 고르기 · 5 쉬기 · 6 종이배 띄우기 · 7 대나무숲에 소리치기</dd>
+        <dt>뮤지컬 극장</dt><dd>정자 남쪽 <b>어린이 뮤지컬 극장</b> 객석에서 <b>뮤지컬 공연 보기</b>를 누르고 〈소녀와 야수〉, 〈눈꽃 공주와 일곱 친구〉 중에 골라요. 막이 열리고 배우들이 춤추며 이야기를 들려줘요. 소리를 켜면 노래도 나와요</dd>
         <dt>테니스장</dt><dd>승마장 길 건너 <b>테니스장</b> 코트에 들어가 <b>테니스 치기</b>를 누르면 테니스 친구와 시합해요(5점 먼저 = 1게임, 2게임 먼저 따면 승리). 마우스나 방향키로 코트를 뛰어다니며 받고, 네트 앞에서 바로 받으면 <b>발리</b>, 스페이스바(또는 스매시 버튼)는 <b>스매시</b></dd>
         <dt>달리기</dt><dd>오른쪽 아래 <b>달리기</b> 버튼을 누르거나 <b>Shift</b> 키를 누르고 있으면 뛰어서 가요. 말을 탔을 때는 전속력으로 달려요</dd>
         <dt>승마장</dt><dd>강 쪽 큰길 옆 <b>승마장</b>에서 가운데 마구간 앞 말 가까이 가면 <b>체험 승마</b> 버튼이 떠요. 타면 큰 트랙을 저절로 돌아요. 장애물 바로 앞에서 <b>스페이스바</b>(또는 점프 버튼)를 눌러 뛰어넘고, 타이밍을 놓쳐 걸리면 말에서 떨어져요</dd>
@@ -307,7 +308,7 @@ body.hideui #top-right{opacity:.75}
     <div class="enter"><button id="btn-enter">마을 들어가기</button>
       <button id="intro-login" style="margin-top:8px;background:#fff;color:#333;border:1px solid #cdbf9c;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer">👤 로그인하고 기록 저장하기</button>
       <div id="intro-login-msg" style="font-size:13px;color:#b3261e;font-weight:700;margin-top:8px">⚠ 로그인하지 않으면 밭·씨드 기록이 초기화될 수 있어요. 로그인하면 서버에 저장돼요.</div></div>
-    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.13-7</div>
+    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.13-8</div>
     <details><summary>소리 · 자료 출처</summary><small>장소마다 이든이의 타임머신 수면 ASMR 2~11편 소리가 흘러나옵니다. 소리는 모두 실제 녹음입니다. 새소리 J. Sardin (CC0) · 시냇물 jackthemurray (CC0) · 물소리 stephan (PD) · 장작불 J. Sardin, BigSoundBank (CC0) · 빗소리 cori (PD) · 싱잉볼 Kevin28710, Wikimedia Commons (CC BY-SA 4.0) · 피아노 사티 짐노페디 1번, Michael Laucke (PD) · 학교 교실 rcrossley (PD) · 분필 Tomproberts (CC0) · 운동장 stephan (PD) · 학교 종 ezwa (PD) · 건물 질감 사진 Poly Haven (CC0) · 불상 모델 Peter Edwards (Cool3DModel), CC BY 4.0 · 콜라텍·체육관 음악은 AI로 만든 곡 (Suno V6)</small></details>
   </div>
 </div>
@@ -315,7 +316,7 @@ body.hideui #top-right{opacity:.75}
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
 // Reload once when a newer page is on the server (browsers keep old copies for a while).
-(function(){ var V='12.13-7';
+(function(){ var V='12.13-8';
   fetch('index.html?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/var V='([^']+)'/); if(m&&m[1]!==V&&!/access_token|error=|code=/.test(location.hash+location.search)&&location.search.indexOf('v='+encodeURIComponent(m[1]))<0) location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
   }).catch(function(){});
@@ -1632,6 +1633,30 @@ function makeHorse(coat, mane, sock) {
   for (let x = R.cx - R.O[0]; x <= R.cx + R.O[0]; x += 7.5) for (let z = R.cz - R.O[1]; z <= R.cz + R.O[1]; z += 7) keepClear.push({ x, z, r: 8 });
 }
 
+/* ---------- children's musical theatre (어린이 뮤지컬 극장): open-air stage with two live shows ---------- */
+const STAGE = { x: 70, z: 40.5, sx: 70, sz: 32.5 };
+const show = { on: null, t: 0, cur: [], casts: {}, back: null, backs: {}, lights: [], line: -1, timer: null, curt: [], seen: 0 };
+{
+  const sx = STAGE.x, sz = STAGE.z, RED = M(0xb3202a), GOLD = M(0xe8a92c), WOODM = M(0x8a5a2b), PUR = M(0x4a2a5a);
+  mesh(new THREE.BoxGeometry(14, 1, 7), WOODM, sx, .5, sz); mesh(new THREE.BoxGeometry(14.2, .12, 7.2), M(0xd9b98a), sx, 1.02, sz);
+  mesh(new THREE.BoxGeometry(14.6, 7.4, .3), PUR, sx, 3.7, sz + 3.6);
+  for (const k of [-1, 1]) { mesh(new THREE.BoxGeometry(.7, 7.4, .7), GOLD, sx + k * 7.2, 3.7, sz - 3.3); mesh(new THREE.BoxGeometry(.3, 7.4, 6.8), PUR, sx + k * 7.2, 3.7, sz + .2); mesh(new THREE.SphereGeometry(.5, 12, 10), GOLD, sx + k * 7.2, 7.8, sz - 3.3); }
+  mesh(new THREE.BoxGeometry(15.4, 1.3, .8), RED, sx, 7.3, sz - 3.3);
+  for (let i = 0; i < 9; i++) { const b = mesh(new THREE.SphereGeometry(.17, 8, 6), new THREE.MeshBasicMaterial({ color: [0xffe14d, 0xff6b8a, 0x7fd0ff][i % 3] }), sx - 6.4 + i * 1.6, 6.55, sz - 3.75); b.castShadow = false; }
+  const bt = draw => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; draw(c.getContext('2d'), 512, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshBasicMaterial({ map: t }); };
+  show.backs.a = bt((g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a2560'); gr.addColorStop(1, '#8a5aa8'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#fff6c8'; g.beginPath(); g.arc(410, 60, 30, 0, 7); g.fill(); g.fillStyle = '#fff'; for (let i = 0; i < 40; i++) g.fillRect(Math.random() * w, Math.random() * 120, 2, 2); g.fillStyle = '#3a2f55'; for (const [x, bw, bh] of [[150, 60, 130], [220, 80, 100], [310, 60, 150], [180, 190, 70]]) g.fillRect(x, h - 40 - bh, bw, bh); for (const [x, y] of [[180, 86], [340, 66]]) { g.beginPath(); g.moveTo(x - 36, y); g.lineTo(x, y - 50); g.lineTo(x + 36, y); g.fill(); } g.fillStyle = '#ffd96a'; for (const [x, y] of [[170, 120], [330, 110], [250, 150], [200, 180], [300, 180]]) g.fillRect(x, y, 12, 18); g.fillStyle = '#2f5a3a'; g.fillRect(0, h - 40, w, 40); g.fillStyle = '#e0304a'; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(30 + i * 56, h - 22, 9, 0, 7); g.fill(); } });
+  show.backs.b = bt((g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#8fd0f0'); gr.addColorStop(1, '#d8f0c0'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; for (const [x, y] of [[90, 50], [380, 40]]) { g.beginPath(); g.arc(x, y, 22, 0, 7); g.arc(x + 26, y + 6, 18, 0, 7); g.arc(x - 24, y + 8, 16, 0, 7); g.fill(); } for (const [x, s2] of [[50, 1.2], [130, .9], [400, 1.1], [470, 1.3]]) { g.fillStyle = '#7a5a3a'; g.fillRect(x - 6, h - 40 - 50 * s2, 12, 50 * s2); g.fillStyle = '#3f8a42'; g.beginPath(); g.arc(x, h - 40 - 70 * s2, 38 * s2, 0, 7); g.fill(); } g.fillStyle = '#f2e2c0'; g.fillRect(200, 110, 120, 106); g.fillStyle = '#b3401e'; g.beginPath(); g.moveTo(184, 112); g.lineTo(260, 56); g.lineTo(336, 112); g.fill(); g.fillStyle = '#6b4a2b'; g.fillRect(246, 160, 28, 56); g.fillStyle = '#8fd0f0'; g.fillRect(212, 130, 24, 24); g.fillRect(286, 130, 24, 24); g.fillStyle = '#5f9a4a'; g.fillRect(0, h - 40, w, 40); g.fillStyle = '#e0302e'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(40 + i * 90, h - 20, 10, 0, 7); g.fill(); } });
+  show.back = new THREE.Mesh(new THREE.PlaneGeometry(13.6, 5.9), show.backs.a); show.back.position.set(sx, 4.05, sz + 3.4); show.back.rotation.y = Math.PI; scene.add(show.back);
+  show.curt = [-1, 1].map(k => { const c = mesh(new THREE.BoxGeometry(7.05, 5.6, .16), RED, sx + k * 3.52, 3.85, sz - 3.2); c.userData.k = k; return c; });
+  for (const [k, c] of [[-1, 0xffe14d], [0, 0xff6b8a], [1, 0x7fd0ff]]) { const l = new THREE.Mesh(new THREE.ConeGeometry(1.5, 5.6, 16, 1, true), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false })); l.position.set(sx + k * 4, 3.85, sz); l.visible = false; scene.add(l); show.lights.push(l); }
+  boxes.push({ x1: sx - 7.6, x2: sx + 7.6, z1: sz - 3.7, z2: sz + 3.8 });
+  for (const z of [30.3, 34.2]) for (const dx of [-5, 0, 5]) { mesh(new THREE.BoxGeometry(3.8, .14, .7), WOODM, sx + dx, .55, z); for (const q of [-1.6, 1.6]) mesh(new THREE.BoxGeometry(.16, .5, .6), WOODM, sx + dx + q, .26, z); boxes.push({ x1: sx + dx - 1.9, x2: sx + dx + 1.9, z1: z - .35, z2: z + .35 }); }
+  { const m = mesh(new THREE.BoxGeometry(17, .02, 9.5), M(0xe6d6ae), sx, .025, 32.3); m.castShadow = false; }
+  for (const [w, d, x, z] of [[2, 15, 56, 26.5], [6, 2.2, 58.5, 33]]) { PATHS.push([x, z, w, d]); const m = mesh(new THREE.BoxGeometry(w, .03, d), M(0xe6d6ae), x, .02, z); m.castShadow = false; }
+  placeLabels.push({ text: '🎭 어린이 뮤지컬 극장', pos: new THREE.Vector3(sx, 9.6, sz - 3), cls: ' work', far: 130 });
+  for (let x = sx - 9; x <= sx + 9; x += 6) for (const z of [30, 36, 42]) keepClear.push({ x, z, r: 8 }); for (const z of [22, 27, 33]) keepClear.push({ x: 56.5, z, r: 3.5 });
+}
+
 /* ---------- trees and stones ---------- */
 {
   const trunk = M(0x6b4f35), leaves = [M(0x6f9a52), M(0x5d8a4a), M(0x86ab5e)];
@@ -2064,6 +2089,44 @@ const ppBall = mesh(new THREE.SphereGeometry(.075, 12, 8), new THREE.MeshBasicMa
 // tennis friend, rackets and ball
 const tnMate = makeEntity({ robe: 0xffffff, pants: 0x2a6fb0, hat: false, scarf: 0xd9342a }, TENNIS.tx - TENNIS.TL - 1.1, TENNIS.tz, '테니스 친구');
 tnMate.face = tnMate.rot = Math.PI / 2; staff.push({ e: tnMate, face: Math.PI / 2, hi: '테니스 친구: 테니스 한 게임 어때요? 코트에서 🎾 버튼을 눌러요', near: false });
+{   // casts for the two shows
+  const sx = STAGE.x, sz = STAGE.z, GOLD = M(0xe8a92c), SPH = new THREE.SphereGeometry(1, 14, 10), CONE = new THREE.ConeGeometry(1, 1, 14), CYL = new THREE.CylinderGeometry(1, 1, 1, 12), BOX = new THREE.BoxGeometry(1, 1, 1);
+  const P = (geo, mat, parent, [x, y, z], [a, b, c], rot) => { const m = mesh(geo, mat, x, y, z, parent); m.scale.set(a, b, c); if (rot) m.rotation.set(...rot); return m; };
+  const put = (v, x, z, sc = 1) => { v.g.scale.setScalar(sc); v.g.position.set(sx + x, 1.08, sz + z); v.g.rotation.y = Math.PI; v.bx = sx + x; v.g.visible = false; return v; };
+  const girl = makeVillager({ robe: 0xf2c94c, pants: 0xf2c94c, hat: false, scarf: 0x6b3f1d }); P(CONE, M(0xf2c94c), girl.parts.upper, [0, .02, 0], [.46, .8, .46]); P(SPH, M(0x6b3f1d), girl.parts.upper, [0, .72, -.22], [.2, .34, .14]); P(BOX, M(0x8a2a2a), girl.parts.armL, [0, -.46, .08], [.2, .26, .06]);
+  const beast = makeVillager({ robe: 0x2a4fa0, pants: 0x2a2a3a, hat: false, scarf: 0x7a5230 }); P(SPH, M(0x7a5230), beast.parts.upper, [0, .9, -.03], [.34, .33, .31]); P(SPH, M(0x9a6f45), beast.parts.upper, [0, .82, .24], [.15, .12, .12]); for (const k of [-1, 1]) { P(CONE, M(0xe8dcc0), beast.parts.upper, [k * .2, 1.24, 0], [.06, .22, .06], [0, 0, -k * .4]); P(SPH, EYE, beast.parts.upper, [k * .12, .96, .28], [.035, .035, .02]); } P(BOX, GOLD, beast.parts.upper, [0, .42, .24], [.12, .3, .04]);
+  const rose = new THREE.Group(); rose.position.set(sx, 1.08, sz + 1.6); scene.add(rose); P(CYL, M(0x8a8f98), rose, [0, .35, 0], [.3, .7, .3]); P(SPH, new THREE.MeshLambertMaterial({ color: 0xcfe8ff, transparent: true, opacity: .35 }), rose, [0, 1.1, 0], [.34, .5, .34]); P(CYL, M(0x3f8a42), rose, [0, .95, 0], [.02, .5, .02]); P(SPH, M(0xe0304a), rose, [0, 1.22, 0], [.11, .11, .11]); rose.visible = false;
+  show.casts.a = [put(girl, -1.3, -.6), put(beast, 1.3, -.6, 1.25), { g: rose, prop: true }];
+  const snow = makeVillager({ robe: 0x2a5fc0, pants: 0xf2d84c, hat: false, scarf: 0x17130f }); P(CONE, M(0xf2d84c), snow.parts.upper, [0, .02, 0], [.46, .8, .46]); P(SPH, M(0xd9342a), snow.parts.upper, [0, 1.17, .02], [.12, .06, .06]); for (const k of [-1, 1]) P(SPH, M(0xd9342a), snow.parts.upper, [k * .28, .54, 0], [.11, .11, .11]);
+  const dw = [0xd9342a, 0xe8a92c, 0x5f9a4a, 0x2a6fb0, 0x8a4ab0, 0xe86a9a, 0x2aa0a0].map((c, i) => { const d = makeVillager({ robe: c, pants: 0x5a3d22, hat: false, scarf: c }); P(CONE, M(c), d.parts.upper, [0, 1.3, 0], [.22, .42, .22]); P(SPH, M(0xf7f7f7), d.parts.upper, [0, .72, .2], [.17, .2, .1]); return put(d, -5.4 + i * 1.8, i % 2 ? .9 : 1.6, .62); });
+  show.casts.b = [put(snow, 0, -.8), ...dw];
+}
+const SHOWS = { a: { e: '🌹', n: '소녀와 야수', tune: [392, 440, 494, 587, 523, 494, 440, 392, 440, 523, 494, 440, 392, 330, 392, 0], step: .42, lines: ['🌹 옛날 옛적, 마법에 걸린 성에 야수가 살았어요.', '책을 좋아하는 소녀가 성에 찾아왔어요.', '무서운 얼굴 속에 따뜻한 마음이 숨어 있었지요.', '둘은 함께 춤을 추며 친구가 되었어요. 💃', '진짜 아름다움은 마음속에 있답니다.'] }, b: { e: '🍎', n: '눈꽃 공주와 일곱 친구', tune: [523, 523, 659, 784, 659, 523, 587, 0, 587, 587, 698, 880, 698, 587, 523, 0], step: .28, lines: ['🍎 눈처럼 하얀 공주가 숲속 작은 집에 왔어요.', '일곱 친구가 "어서 와요!" 하고 반겨 주었어요.', '모두 함께 청소하고 노래했지요. 🎵', '낯선 사과는 "안 먹어요!" 하고 씩씩하게 말했어요.', '친구들과 함께라면 언제나 행복해요.'] } };
+let showCtx = null;
+const showBox = document.createElement('div'); showBox.style.cssText = 'position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(30,22,14,.45);z-index:30';
+{ const card = document.createElement('div'); card.style.cssText = 'background:#fffaf0;border-radius:20px;padding:22px 26px;text-align:center;max-width:90vw;box-shadow:0 10px 40px rgba(0,0,0,.3)'; const h = document.createElement('h2'); h.textContent = '🎭 어린이 뮤지컬 극장'; h.style.cssText = 'margin:0 0 6px;color:#4a2a5a'; const p = document.createElement('p'); p.textContent = '오늘의 라이브 공연! 어떤 뮤지컬을 볼까요?'; p.style.margin = '0 0 14px';
+  card.append(h, p); for (const k of ['a', 'b']) { const b = document.createElement('button'); b.textContent = SHOWS[k].e + ' ' + SHOWS[k].n; b.style.cssText = 'display:block;width:100%;margin:8px 0;padding:14px 18px;font-size:18px;font-weight:700;border:0;border-radius:14px;background:#b3202a;color:#fff;cursor:pointer'; b.addEventListener('click', () => startShow(k)); card.append(b); }
+  const x = document.createElement('button'); x.textContent = '닫기'; x.style.cssText = 'margin-top:8px;padding:8px 20px;border:0;border-radius:12px;background:#e6dcc6;cursor:pointer'; x.addEventListener('click', () => { showBox.style.display = 'none'; }); card.append(x); showBox.append(card); document.body.append(showBox); }
+function playTune() { const S = SHOWS[show.on]; if (!S) return; if (soundOn) try { showCtx ??= new (window.AudioContext || window.webkitAudioContext)(); const t0 = showCtx.currentTime + .05; S.tune.forEach((fq, i) => { if (!fq) return; for (const [m, v, ty] of [[1, .09, 'triangle'], [.5, .05, 'sine']]) { const o = showCtx.createOscillator(), g = showCtx.createGain(); o.type = ty; o.frequency.value = fq * m; g.gain.setValueAtTime(v, t0 + i * S.step); g.gain.exponentialRampToValueAtTime(.001, t0 + i * S.step + S.step * .95); o.connect(g).connect(showCtx.destination); o.start(t0 + i * S.step); o.stop(t0 + i * S.step + S.step); } }); } catch (e) {} show.timer = setTimeout(playTune, S.tune.length * S.step * 1000); }
+function openShow() { if (show.on) return toast('👏 짝짝짝! 공연 중이에요'); showBox.style.display = 'flex'; }
+function startShow(k) {
+  showBox.style.display = 'none'; for (const c of Object.values(show.casts)) for (const v of c) v.g.visible = false;
+  show.on = k; show.t = 0; show.line = -1; show.cur = show.casts[k]; for (const v of show.cur) v.g.visible = true; show.back.material = show.backs[k]; for (const l of show.lights) l.visible = true;
+  player.target = null; camYaw = Math.PI; camPitch = .26; camDist = 7.5; toast('🎭 뮤지컬 〈' + SHOWS[k].n + '〉 시작합니다!' + (soundOn ? '' : ' (소리 버튼을 켜면 노래가 나와요)')); playTune();
+}
+function endShow(quiet) { if (!show.on) return; clearTimeout(show.timer); const k = show.on; show.on = null; show.t = 0; for (const l of show.lights) l.visible = false; $('#pray').style.display = 'none'; if (quiet) return; show.seen++; camDist = 10; camPitch = .42; toast('👏👏 〈' + SHOWS[k].n + '〉 끝! 멋진 공연이었어요! (본 공연 ' + show.seen + '번)'); }
+SPOTS.unshift({ p: { x: STAGE.sx, z: STAGE.sz }, r: 7.5, text: () => show.on ? '🎭 공연 중 · 박수!' : '🎭 뮤지컬 공연 보기', fn: openShow });
+function showTick(dt) {
+  const open = show.on ? 1 : 0;
+  for (const c of show.curt) { const sc = c.scale.x + ((open ? .14 : 1) - c.scale.x) * Math.min(1, dt * 3); c.scale.x = sc; c.position.x = STAGE.x + c.userData.k * (7.05 - 7.05 * sc / 2); }
+  if (!show.on) { if (show.cur.length && show.curt[0].scale.x > .97) { for (const v of show.cur) v.g.visible = false; show.cur = []; } return; }
+  if (Math.hypot(player.pos.x - STAGE.sx, player.pos.z - STAGE.sz) > 22) return endShow(true);
+  show.t += dt; const t = show.t, S = SHOWS[show.on], li = Math.floor((t - 3) / 6.5);
+  if (li !== show.line && li >= 0 && li < S.lines.length) { show.line = li; const el = $('#pray'); el.style.display = 'block'; el.textContent = S.lines[li]; }
+  show.cur.forEach((v, i) => { if (v.prop) { v.g.rotation.y = t; return; } const ph = t * (show.on === 'b' ? 5 : 3) + i * 1.1; v.g.position.y = 1.08 + Math.abs(Math.sin(ph)) * (show.on === 'b' ? .22 : .1); v.g.position.x = v.bx + Math.sin(t * .9 + i) * (i < 2 && show.on === 'a' ? .9 : .35); v.g.rotation.y = Math.PI + Math.sin(ph * .5) * .6; v.parts.armL.rotation.z = -1.6 - Math.sin(ph) * .7; v.parts.armR.rotation.z = 1.6 + Math.sin(ph + 1) * .7; v.parts.legL.rotation.x = Math.sin(ph) * .5; v.parts.legR.rotation.x = -Math.sin(ph) * .5; });
+  show.lights.forEach((l, i) => { l.position.x = STAGE.x + (i - 1) * 4 + Math.sin(t * 1.3 + i * 2) * 2.2; });
+  if (t > 3 + S.lines.length * 6.5 + 2) endShow();
+}
 const mkRacket = (e, col) => { const g = new THREE.Group(); g.position.set(0, -.5, .03); e.parts.armR.add(g); mesh(BX(.035, .3, .035), SM({ color: 0x2a2a2a }), 0, -.08, 0, g); const r = mesh(new THREE.TorusGeometry(.17, .02, 6, 18), SM({ color: col }), 0, -.4, 0, g); r.rotation.y = Math.PI / 2; r.scale.y = 1.25; const st = mesh(CY(.16, .16, .008, 16), new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: .45 }), 0, -.4, 0, g); st.rotation.z = Math.PI / 2; st.scale.z = 1; st.castShadow = false; return g; };
 const tnPad = mkRacket(player, 0xd0302a); tnPad.visible = false; mkRacket(tnMate, 0x2a4fd0);
 const tnBall = mesh(new THREE.SphereGeometry(.11, 12, 8), new THREE.MeshBasicMaterial({ color: 0xd8f03a }), 0, -5, 0); tnBall.castShadow = false;
@@ -2151,13 +2214,13 @@ const clubMusicTick = jukebox('club', .8, () => (player.gy || 0) > 2.5 && inB(CL
 function clubTick(dt) { clubMusicTick(); gymMusicTick(); const on = CLUB.up.visible; for (const d of clubDancers) { d.g.visible = on; if (on) { d.anim.t += dt; d.face += dt * d.spin; pose(d, dt); } } }
 
 /* ---------- quick travel: walk along the paths to a place by itself ---------- */
-const NODES = { F: [-52, 58], M: [-46, -48], MP: [13.5, 58], D: [24, 0], SH: [0, -22], O: [0, 0], N0: [0, -26], WL: [15.5, -26], N1: [0, -48], N2: [0, -60], C1: [33, -48], E1: [56, 0], E2: [56, 18], R: [82, 0], S1: [0, 10.5], W1: [-57, 10.5], S2: [0, 58], CH: [18, -89.7], S3: [0, 64], CC: [0, 25], HB: [-44, 10.5], SE2: [-50, 10.5], SC: [-53, 3.8], SW: [-81, 3.8], BB: [18, -48], BC: [34, 58] };
-const LINKS = {}; for (const e of 'S2-F N1-M O-SH SH-N0 N0-N1 N1-N2 N0-WL O-D D-E1 E1-E2 E1-R O-S1 S1-HB HB-SE2 SE2-W1 SE2-SC SC-SW S1-CC CC-S2 S2-S3 S2-MP MP-BC N1-BB BB-C1 BB-CH'.split(' ')) { const [a, b] = e.split('-'); (LINKS[a] ||= []).push(b); (LINKS[b] ||= []).push(a); }
+const NODES = { F: [-52, 58], M: [-46, -48], MP: [13.5, 58], D: [24, 0], SH: [0, -22], O: [0, 0], N0: [0, -26], WL: [15.5, -26], N1: [0, -48], N2: [0, -60], C1: [33, -48], E1: [56, 0], E2: [56, 18], R: [82, 0], S1: [0, 10.5], W1: [-57, 10.5], S2: [0, 58], CH: [18, -89.7], S3: [0, 64], CC: [0, 25], HB: [-44, 10.5], SE2: [-50, 10.5], SC: [-53, 3.8], SW: [-81, 3.8], BB: [18, -48], BC: [34, 58], ZI: [56, 33] };
+const LINKS = {}; for (const e of 'S2-F N1-M O-SH SH-N0 N0-N1 N1-N2 N0-WL O-D D-E1 E1-E2 E2-ZI E1-R O-S1 S1-HB HB-SE2 SE2-W1 SE2-SC SC-SW S1-CC CC-S2 S2-S3 S2-MP MP-BC N1-BB BB-C1 BB-CH'.split(' ')) { const [a, b] = e.split('-'); (LINKS[a] ||= []).push(b); (LINKS[b] ||= []).push(a); }
 const PLACES = [
   { label: '🌾 타작마당', node: 'O', end: [14, 11.4] }, { label: '🫘 선별장', node: 'O', end: [12, -5.2] },
   { label: '🏡 마을', node: 'O', end: [0, 5] }, { label: '🛕 절', node: 'S3', end: [0, 74] }, { label: '⛪ 성당', node: 'M', end: [-47.5, -48] }, { label: '✝️ 교회', node: 'CH', end: [25.8, -89.7] },
   { label: '🏯 정자', node: 'E2', end: [57.8, 18] }, { label: '💧 우물가', node: 'WL', end: [16.6, -26] }, { label: '♨️ 찜질방', node: 'N2', end: [0, -68.6] }, { label: '🏫 학교', node: 'W1', end: [-64, 8] }, { label: '🍁 휴양림', node: 'F', end: [-61.4, 56] }, { label: '🧘 명상정원', node: 'C1', end: [37.5, -48] }, { label: '📦 집하장', node: 'D', end: [24, -5.2] }, { label: '🛍 헴프 상점', node: 'SH', end: [-7.4, -22] },  { label: '😴 낮잠 정자', node: 'N1', end: [-24.5, -62] },
-  { label: '🌱 큰밭', node: 'O', end: [-10.2, 0] }, { label: '🌱 윗밭', node: 'N1', end: [-36, -40.5] }, { label: '🌱 냇가밭', node: 'D', end: [40, -4.6] }, { label: '🌱 언덕밭', node: 'HB', end: [-44, 26.6] }, { label: '🌱 학교 윗밭', node: 'SE2', end: [-52.6, -21] }, { label: '🌱 학교 큰밭', node: 'SW', end: [-82.8, 4] }, { label: '🌱 강변밭', node: 'E2', end: [51.5, 25] }, { label: '🌱 남쪽밭', node: 'CC', end: [1.9, 38] }, { label: '🌱 아랫밭', node: 'CC', end: [-3.9, 43] }, { label: '🏢 주민센터', node: 'CC', end: [-2.4, 25] }, { label: '🎋 대나무숲', node: 'BC', end: [49, 58] }, { label: '⛵ 강', node: 'R', end: [BOAT_STAND.x, BOAT_STAND.z] }, { label: '🎾 테니스장', node: 'E1', end: [TENNIS.gx, 1.4] }, { label: '🐴 승마장', node: 'E1', end: [STABLE.gx, -3.4] },
+  { label: '🌱 큰밭', node: 'O', end: [-10.2, 0] }, { label: '🌱 윗밭', node: 'N1', end: [-36, -40.5] }, { label: '🌱 냇가밭', node: 'D', end: [40, -4.6] }, { label: '🌱 언덕밭', node: 'HB', end: [-44, 26.6] }, { label: '🌱 학교 윗밭', node: 'SE2', end: [-52.6, -21] }, { label: '🌱 학교 큰밭', node: 'SW', end: [-82.8, 4] }, { label: '🌱 강변밭', node: 'E2', end: [51.5, 25] }, { label: '🌱 남쪽밭', node: 'CC', end: [1.9, 38] }, { label: '🌱 아랫밭', node: 'CC', end: [-3.9, 43] }, { label: '🏢 주민센터', node: 'CC', end: [-2.4, 25] }, { label: '🎋 대나무숲', node: 'BC', end: [49, 58] }, { label: '⛵ 강', node: 'R', end: [BOAT_STAND.x, BOAT_STAND.z] }, { label: '🎾 테니스장', node: 'E1', end: [TENNIS.gx, 1.4] }, { label: '🎭 뮤지컬 극장', node: 'ZI', end: [STAGE.sx - 2.5, STAGE.sz] }, { label: '🐴 승마장', node: 'E1', end: [STABLE.gx, -3.4] },
 ];
 let travel = null;
 function endTravel() { if (!travel) return; travel = null; player.speed = 4.2; document.querySelectorAll('.gobody button').forEach(b => b.classList.remove('on')); }
@@ -2180,7 +2243,7 @@ function goPlace(p, btn, then) {
   }
   travel = { p, pts, then }; player.speed = 9; btn.classList.add('on'); nextLeg(); toast(p.label + ' 가는 중 · 움직이면 멈춰요');
 }
-for (const [cat, names] of [['마을 · 농사', ['남쪽밭', '타작마당', '선별장', '집하장', '상점', '마을', '주민센터', '학교']], ['종교', ['절', '성당', '교회']], ['휴양', ['찜질방', '휴양림', '명상정원', '대나무숲', '낮잠 정자', '정자', '우물가', '강', '승마장', '테니스장']]]) { const box = $(cat.startsWith('마을') ? '#go .gobody' : '#go2 .gobody'); if (!cat.startsWith('마을')) { const h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; box.append(h); } for (const n of names) { const p = PLACES.find(q => q.label.endsWith(' ' + n)); if (!p) continue; const b = document.createElement('button'); p.btn = b; b.textContent = p.label; b.title = p.label + ' 가기'; b.addEventListener('click', e => { if (started && e.isTrusted) { goPlace(p, b); if (innerWidth < 900) b.closest('.gopanel').classList.remove('open'); } }); box.append(b); } }
+for (const [cat, names] of [['마을 · 농사', ['남쪽밭', '타작마당', '선별장', '집하장', '상점', '마을', '주민센터', '학교']], ['종교', ['절', '성당', '교회']], ['휴양', ['찜질방', '휴양림', '명상정원', '대나무숲', '낮잠 정자', '정자', '우물가', '강', '승마장', '테니스장', '뮤지컬 극장']]]) { const box = $(cat.startsWith('마을') ? '#go .gobody' : '#go2 .gobody'); if (!cat.startsWith('마을')) { const h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; box.append(h); } for (const n of names) { const p = PLACES.find(q => q.label.endsWith(' ' + n)); if (!p) continue; const b = document.createElement('button'); p.btn = b; b.textContent = p.label; b.title = p.label + ' 가기'; b.addEventListener('click', e => { if (started && e.isTrusted) { goPlace(p, b); if (innerWidth < 900) b.closest('.gopanel').classList.remove('open'); } }); box.append(b); } }
 document.querySelectorAll('.gopanel').forEach(g => { if (innerWidth >= 900) g.classList.add('open'); g.querySelector('.gohead').addEventListener('click', () => g.classList.toggle('open')); });
 
 /* ---------- input ---------- */
@@ -2425,7 +2488,7 @@ function tick(dt) {
     else if (a.type === 'pray') { showPray(); if (!a.said && a.t > 60) { a.said = true; toast('1분 동안 고요히 머물렀어요. 마음이 차분해졌어요'); } }
     if (player.anim === a && a.t >= a.dur) { stopAnim(); if (a.done) a.done(); }
   }
-  bambooTick(dt); discoTick(dt); gymTick(dt); ppTick(dt); clubTick(dt); horseTick(dt); pose(player, dt);
+  bambooTick(dt); discoTick(dt); gymTick(dt); ppTick(dt); clubTick(dt); horseTick(dt); showTick(dt); pose(player, dt);
 
   miniT += dt; if (miniT > .12) { miniT = 0; drawMini(); const sp = SPOTS.find(q => Math.hypot(q.p.x - player.pos.x, q.p.z - player.pos.z) < (q.r || 3.2) && (q.y0 === undefined || (player.gy || 0) >= q.y0) && (q.y1 === undefined || (player.gy || 0) < q.y1)) || null; const st = sp ? (typeof sp.text === 'function' ? sp.text() : sp.text) : ''; if (sp !== nearSpot || st !== nearText) { nearSpot = sp; nearText = st; $('#prompt').style.display = sp ? 'block' : 'none'; $('#prompt').textContent = st; } }
   $('#rest-label').textContent = inB(jjimB, player.pos) ? '눕기' : '쉬기';
@@ -2516,7 +2579,7 @@ function tick(dt) {
 function frame() { tick(Math.min(clock.getDelta(), .05)); requestAnimationFrame(frame); }
 frame();
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__view = (x, z, yaw = 0, pitch = .42, dist = 10) => { player.pos.set(x, 0, z); player.target = null; camTarget.set(x, 1.1, z); camYaw = yaw; camPitch = pitch; camDist = dist; tick(.05); };  // test hook: jump somewhere
-if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__hv = { get pp() { return pp; }, obs, boxes, buildings, keepClear, placeLabels, PATHS, FIELDS, player, get stable() { return typeof STABLE === 'undefined' ? null : STABLE; } };
+if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__hv = { get pp() { return pp; }, show, startShow, obs, boxes, buildings, keepClear, placeLabels, PATHS, FIELDS, player, get stable() { return typeof STABLE === 'undefined' ? null : STABLE; } };
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__tick = (secs) => { for (let t = 0; t < secs; t += .05) tick(.05); };  // test hook: advance time by hand
 </script>
 </body>
