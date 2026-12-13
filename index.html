@@ -61,6 +61,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #jump{bottom:258px;left:50%;transform:translateX(-50%);background:#e8a12c;color:#3a2a10;font-size:18px;font-weight:700;padding:13px 30px;border-color:transparent;display:none;white-space:nowrap;z-index:3;touch-action:manipulation}
 #dash{bottom:206px;right:14px;background:var(--paper,#f5ecd9);font-size:14px;font-weight:700;padding:10px 16px;display:none;white-space:nowrap;z-index:3;touch-action:manipulation}
 #dash.on{background:#e8a12c;color:#3a2a10;border-color:transparent}
+#smash{bottom:258px;left:50%;transform:translateX(-50%);background:#d9342a;color:#fff;font-size:17px;font-weight:700;padding:12px 26px;border-color:transparent;display:none;white-space:nowrap;z-index:3;touch-action:manipulation}
+#smash small{font-size:12px;font-weight:400}
 #jump small{font-size:12px;font-weight:400}
 #jump.now{background:#d9342a;color:#fff;box-shadow:0 0 0 6px rgba(217,52,42,.3)}
 #prompt{bottom:206px;left:50%;transform:translateX(-50%);background:var(--leaf);color:#fff;font-size:16px;padding:11px 22px;border-color:transparent;display:none;white-space:nowrap;z-index:3}
@@ -197,6 +199,7 @@ body.hideui #top-right{opacity:.75}
 
 <button id="prompt" class="pill"></button>
 <button id="dash" class="pill"></button>
+<button id="smash" class="pill">💥 스매시 <small>(스페이스바)</small></button>
 <button id="jump" class="pill">⬆ 점프 <small>(스페이스바)</small></button>
 <div id="depot" class="modal"><div class="card">
   <h2>📦 집하장 납품 검수</h2>
@@ -264,6 +267,7 @@ body.hideui #top-right{opacity:.75}
         <dt>걷기</dt><dd>바닥을 클릭하거나 WASD · 방향키</dd>
         <dt>둘러보기</dt><dd>드래그로 돌리고, 휠로 확대 · 축소</dd>
         <dt>아래 버튼</dt><dd>1 인사 · 2 밭일 · 3 도리깨질 · 4 씨앗 고르기 · 5 쉬기 · 6 종이배 띄우기 · 7 대나무숲에 소리치기</dd>
+        <dt>테니스장</dt><dd>승마장 길 건너 <b>테니스장</b> 코트에 들어가 <b>테니스 치기</b>를 누르면 테니스 친구와 시합해요(5점 먼저 = 1게임, 2게임 먼저 따면 승리). 마우스나 방향키로 코트를 뛰어다니며 받고, 네트 앞에서 바로 받으면 <b>발리</b>, 스페이스바(또는 스매시 버튼)는 <b>스매시</b></dd>
         <dt>달리기</dt><dd>오른쪽 아래 <b>달리기</b> 버튼을 누르거나 <b>Shift</b> 키를 누르고 있으면 뛰어서 가요. 말을 탔을 때는 전속력으로 달려요</dd>
         <dt>승마장</dt><dd>강 쪽 큰길 옆 <b>승마장</b>에서 가운데 마구간 앞 말 가까이 가면 <b>체험 승마</b> 버튼이 떠요. 타면 큰 트랙을 저절로 돌아요. 장애물 바로 앞에서 <b>스페이스바</b>(또는 점프 버튼)를 눌러 뛰어넘고, 타이밍을 놓쳐 걸리면 말에서 떨어져요</dd>
         <dt>빠른 이동</dt><dd>위쪽 <b>마을 · 농사</b>, <b>종교 · 휴양</b> 목록에서 장소를 누르면 길을 따라 저절로 걸어가요. 빨간 화살표(열기 ▼ · 닫기 ▲)를 누르면 목록이 펴지고 접혀요</dd>
@@ -303,7 +307,7 @@ body.hideui #top-right{opacity:.75}
     <div class="enter"><button id="btn-enter">마을 들어가기</button>
       <button id="intro-login" style="margin-top:8px;background:#fff;color:#333;border:1px solid #cdbf9c;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer">👤 로그인하고 기록 저장하기</button>
       <div id="intro-login-msg" style="font-size:13px;color:#b3261e;font-weight:700;margin-top:8px">⚠ 로그인하지 않으면 밭·씨드 기록이 초기화될 수 있어요. 로그인하면 서버에 저장돼요.</div></div>
-    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.13-4</div>
+    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.13-5</div>
     <details><summary>소리 · 자료 출처</summary><small>장소마다 이든이의 타임머신 수면 ASMR 2~11편 소리가 흘러나옵니다. 소리는 모두 실제 녹음입니다. 새소리 J. Sardin (CC0) · 시냇물 jackthemurray (CC0) · 물소리 stephan (PD) · 장작불 J. Sardin, BigSoundBank (CC0) · 빗소리 cori (PD) · 싱잉볼 Kevin28710, Wikimedia Commons (CC BY-SA 4.0) · 피아노 사티 짐노페디 1번, Michael Laucke (PD) · 학교 교실 rcrossley (PD) · 분필 Tomproberts (CC0) · 운동장 stephan (PD) · 학교 종 ezwa (PD) · 건물 질감 사진 Poly Haven (CC0) · 불상 모델 Peter Edwards (Cool3DModel), CC BY 4.0 · 콜라텍·체육관 음악은 AI로 만든 곡 (Suno V6)</small></details>
   </div>
 </div>
@@ -311,7 +315,7 @@ body.hideui #top-right{opacity:.75}
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
 // Reload once when a newer page is on the server (browsers keep old copies for a while).
-(function(){ var V='12.13-4';
+(function(){ var V='12.13-5';
   fetch('index.html?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/var V='([^']+)'/); if(m&&m[1]!==V&&!/access_token|error=|code=/.test(location.hash+location.search)&&location.search.indexOf('v='+encodeURIComponent(m[1]))<0) location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
   }).catch(function(){});
@@ -1538,6 +1542,31 @@ function updateFarmUI() {
 }
 
 
+/* ---------- tennis court (테니스장) across the road from the riding ground ---------- */
+const TENNIS = { tx: 42, tz: 8.5, TL: 9, TW: 4, x1: 30, x2: 54, z1: 2.4, z2: 14.6, gx: 47.2 };
+{
+  const T = TENNIS, WH = M(0xffffff), POST = M(0x3d6b4a), flat = (w, d, mat, x, z, y) => { const m = mesh(new THREE.BoxGeometry(w, .02, d), mat, x, y, z); m.castShadow = false; return m; };
+  flat(T.x2 - T.x1, T.z2 - T.z1, M(0x4f8f5a), (T.x1 + T.x2) / 2, (T.z1 + T.z2) / 2, .03); flat(T.TL * 2, T.TW * 2, M(0x3f78b5), T.tx, T.tz, .045);
+  for (const sz of [-1, 1]) { flat(T.TL * 2, .08, WH, T.tx, T.tz + sz * T.TW, .06); flat(T.TL * 2, .06, WH, T.tx, T.tz + sz * (T.TW - .9), .06); }
+  for (const sx of [-1, 1]) { flat(.08, T.TW * 2, WH, T.tx + sx * T.TL, T.tz, .06); flat(.06, (T.TW - .9) * 2, WH, T.tx + sx * 4.6, T.tz, .06); }
+  flat(9.2, .06, WH, T.tx, T.tz, .06);
+  // net
+  for (const sz of [-1, 1]) mesh(new THREE.CylinderGeometry(.05, .05, 1.05, 8), M(0x2a2a2a), T.tx, .52, T.tz + sz * (T.TW + .4));
+  const net = mesh(new THREE.BoxGeometry(.03, .85, T.TW * 2 + .8), new THREE.MeshLambertMaterial({ color: 0x1c1c1c, transparent: true, opacity: .55 }), T.tx, .5, T.tz); net.castShadow = false;
+  mesh(new THREE.BoxGeometry(.05, .07, T.TW * 2 + .8), WH, T.tx, .95, T.tz).castShadow = false;
+  // tall fence with a gate on the road side
+  const wire = new THREE.MeshLambertMaterial({ color: 0x3d6b4a, transparent: true, opacity: .28, side: THREE.DoubleSide });
+  const side = (xa, za, xb, zb) => { const L = Math.hypot(xb - xa, zb - za), m = mesh(new THREE.BoxGeometry(xa === xb ? .04 : L, 2.6, za === zb ? .04 : L), wire, (xa + xb) / 2, 1.3, (za + zb) / 2); m.castShadow = false; for (const y of [.05, 2.6]) mesh(new THREE.BoxGeometry(xa === xb ? .07 : L, .07, za === zb ? .07 : L), POST, (xa + xb) / 2, y, (za + zb) / 2).castShadow = false; const n = Math.round(L / 3); for (let i = 0; i <= n; i++) mesh(new THREE.CylinderGeometry(.06, .06, 2.65, 6), POST, xa + (xb - xa) * i / n, 1.32, za + (zb - za) * i / n); boxes.push({ x1: Math.min(xa, xb) - .08, x2: Math.max(xa, xb) + .08, z1: Math.min(za, zb) - .08, z2: Math.max(za, zb) + .08 }); };
+  side(T.x1, T.z2, T.x2, T.z2); side(T.x1, T.z1, T.x1, T.z2); side(T.x2, T.z1, T.x2, T.z2); side(T.x1, T.z1, T.gx - 1.2, T.z1); side(T.gx + 1.2, T.z1, T.x2, T.z1);
+  mesh(new THREE.BoxGeometry(2.7, .3, .1), M(0xf2c24a), T.gx, 2.85, T.z1);
+  // bench, umpire chair, ball basket
+  mesh(new THREE.BoxGeometry(2.4, .08, .5), WOOD, T.tx - 4, .45, T.z2 - .8); for (const dx of [-1, 1]) mesh(new THREE.BoxGeometry(.1, .45, .45), WOOD_D, T.tx - 4 + dx, .22, T.z2 - .8);
+  for (const [dx, dz] of [[-.3, -.3], [.3, -.3], [-.3, .3], [.3, .3]]) mesh(new THREE.CylinderGeometry(.035, .035, 1.7, 6), WH, T.tx + dx, .85, T.tz + T.TW + 1.3 + dz); mesh(new THREE.BoxGeometry(.7, .08, .7), WOOD, T.tx, 1.7, T.tz + T.TW + 1.3); mesh(new THREE.BoxGeometry(.7, .6, .08), WOOD, T.tx, 2.0, T.tz + T.TW + 1.62);
+  mesh(new THREE.CylinderGeometry(.3, .24, .5, 10), M(0x8a8a8a), T.x2 - 1.2, .25, T.z2 - 1.2); for (let i = 0; i < 6; i++) mesh(new THREE.SphereGeometry(.09, 8, 6), M(0xd8e83a), T.x2 - 1.2 + rnd(-.15, .15), .52 + (i % 2) * .08, T.z2 - 1.2 + rnd(-.15, .15)).castShadow = false;
+  placeLabels.push({ text: '🎾 테니스장', pos: new THREE.Vector3(T.gx, 3.6, T.z1), cls: ' work', far: 130 });
+  for (let x = T.x1; x <= T.x2 + 1; x += 6) for (const z of [5, 12]) keepClear.push({ x, z, r: 7.5 });
+}
+
 /* ---------- riding ground (승마장): fenced sand arena, stable, three horses, jump bars ---------- */
 const STABLE = { jt: -1, cx: 64, cz: -19, O: [15, 14, 10], I: [8, 7, 5], C: [11.5, 10.5, 7.5], gx: 64, horses: [], jumps: [[64, -29.5, 'z'], [75.5, -19, 'x'], [52.5, -19, 'x']], gate: [], n: 0, laps: 0, ang: 0 };
 function ovalPts([hx, hz, r], step) {   // points round a rounded rectangle, starting mid-south and heading east
@@ -2032,51 +2061,69 @@ ppMate.face = ppMate.rot = Math.PI / 2; staff.push({ e: ppMate, face: Math.PI / 
 const mkPaddle = (e, col) => { const g = new THREE.Group(); g.position.set(0, -.5, .03); e.parts.armR.add(g); mesh(BX(.035, .13, .035), SM({ color: 0xc9a06a }), 0, 0, 0, g); mesh(CY(.15, .15, .025, 18), SM({ color: col, roughness: .8 }), 0, -.2, 0, g).rotation.x = Math.PI / 2; return g; };
 const ppPad = mkPaddle(player, 0xd0302a); ppPad.visible = false; mkPaddle(ppMate, 0x2a4fd0);
 const ppBall = mesh(new THREE.SphereGeometry(.075, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffa23a }), 0, -5, 0); ppBall.castShadow = false;
-const PPG = 7, PP_WIN = 7, ppPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -GYM.TY);
-const ppShow = () => { const el = $('#pray'); el.style.display = 'block'; el.textContent = `🏓 나 ${pp.me} : ${pp.op} 탁구 친구 · ${PP_WIN}점 내기 · 마우스나 ←→ 키`; };
-function ppStart() {
-  const G = GYM; hop(G.tx + G.TL + .55, G.tz, -Math.PI / 2); startAnim('pp', Infinity); player.anim.sw = 0;
-  pp = { me: 0, op: 0, b: { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0 }, live: false, wait: 1.2, server: 1, rally: 0, mz: G.tz, dead: 0, aiZ: G.tz, dir: -1, over: false };
-  ppPad.visible = true; camYaw = Math.PI / 2; camPitch = .66; camDist = 8.5; ppShow(); toast('탁구 시작! 마우스나 ←→ 키로 움직여 공을 받아요');
+// tennis friend, rackets and ball
+const tnMate = makeEntity({ robe: 0xffffff, pants: 0x2a6fb0, hat: false, scarf: 0xd9342a }, TENNIS.tx - TENNIS.TL - 1.1, TENNIS.tz, '테니스 친구');
+tnMate.face = tnMate.rot = Math.PI / 2; staff.push({ e: tnMate, face: Math.PI / 2, hi: '테니스 친구: 테니스 한 게임 어때요? 코트에서 🎾 버튼을 눌러요', near: false });
+const mkRacket = (e, col) => { const g = new THREE.Group(); g.position.set(0, -.5, .03); e.parts.armR.add(g); mesh(BX(.035, .3, .035), SM({ color: 0x2a2a2a }), 0, -.08, 0, g); const r = mesh(new THREE.TorusGeometry(.17, .02, 6, 18), SM({ color: col }), 0, -.4, 0, g); r.rotation.y = Math.PI / 2; r.scale.y = 1.25; const st = mesh(CY(.16, .16, .008, 16), new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: .45 }), 0, -.4, 0, g); st.rotation.z = Math.PI / 2; st.scale.z = 1; st.castShadow = false; return g; };
+const tnPad = mkRacket(player, 0xd0302a); tnPad.visible = false; mkRacket(tnMate, 0x2a4fd0);
+const tnBall = mesh(new THREE.SphereGeometry(.11, 12, 8), new THREE.MeshBasicMaterial({ color: 0xd8f03a }), 0, -5, 0); tnBall.castShadow = false;
+const PP_CFG = { ...GYM, ex: .3, stand: .55, zr: 1.7, ms: 5.5, os: 1.7, sp: [3.3, .12, 5.2], land: [.6, .4], reach: [.78, .55], g: 7, sh: .35, bnc: .92, err: 1, aim: 2.6, cam: [.66, 8.5], mate: ppMate, ball: ppBall, pad: ppPad, icon: '🏓', name: '탁구', mateName: '탁구 친구' };
+const TN_CFG = { ...TENNIS, TY: 0, F: 0, ex: .8, stand: 1.1, zr: 4.3, ms: 7, os: 3.4, sp: [8.5, .25, 12.5], land: [2.5, 1.5], reach: [1.55, 1.05], free: true, win: 5, games: 2, g: 9, sh: 1.0, bnc: .8, err: 3.2, aim: 1.5, cam: [.62, 10.5], mate: tnMate, ball: tnBall, pad: tnPad, icon: '🎾', name: '테니스', mateName: '테니스 친구' };
+const PP_WIN = 7, ppPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const ppShow = () => { const el = $('#pray'); el.style.display = 'block'; el.textContent = pp.G.games ? `${pp.G.icon} 게임 ${pp.gm[0]} : ${pp.gm[1]} · 점수 나 ${pp.me} : ${pp.op} ${pp.G.mateName} · ${pp.G.win}점 먼저 = 1게임, ${pp.G.games}게임 먼저 승리` : `${pp.G.icon} 나 ${pp.me} : ${pp.op} ${pp.G.mateName} · ${PP_WIN}점 내기 · 마우스나 ←→ 키`; };
+$('#smash').addEventListener('pointerdown', e => { e.preventDefault(); if (pp) pp.smT = time + .8; });
+addEventListener('keydown', e => { if (e.code === 'Space' && pp && pp.G.free) { e.preventDefault(); pp.smT = time + .8; } });
+function ppStart(G = PP_CFG) {
+  if (riding) dismountHorse(true);
+  hop(G.tx + G.TL + G.stand, G.tz, -Math.PI / 2); startAnim('pp', Infinity); player.anim.sw = 0;
+  pp = { G, me: 0, op: 0, b: { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0 }, live: false, wait: 1.2, server: 1, rally: 0, mz: G.tz, dead: 0, aiZ: G.tz, dir: -1, over: false, gm: [0, 0], bn: 0, shot: '' };
+  ppPlane.constant = -(G.TY + (G === TN_CFG ? .9 : 0));
+  G.pad.visible = true; camYaw = Math.PI / 2; camPitch = G.cam[0]; camDist = G.cam[1]; ppShow(); $('#smash').style.display = G.free ? 'block' : 'none'; toast(G.free ? '테니스 시작! 마우스나 방향키로 코트를 뛰어다니며 공을 받아요. 네트 앞에서 받으면 발리, 스페이스바는 스매시!' : G.name + ' 시작! 마우스나 ←→ 키로 움직여 공을 받아요');
 }
 function ppEnd(msg) {
-  if (!pp) return; pp = null; ppBall.position.y = -5; ppPad.visible = false; ppMate.anim = null; ppMate.pos.z = GYM.tz;
+  if (!pp) return; const G = pp.G; pp = null; $('#smash').style.display = 'none'; G.ball.position.y = -5; G.pad.visible = false; G.mate.anim = null; G.mate.pos.z = G.tz;
   if (player.anim && player.anim.type === 'pp') stopAnim(); else $('#pray').style.display = 'none';
   if (msg) toast(msg);
 }
-function ppAim(e) { const h = new THREE.Vector3(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera); if (ray.ray.intersectPlane(ppPlane, h)) pp.mz = h.z; }
+function ppAim(e) { const h = new THREE.Vector3(); ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera); if (ray.ray.intersectPlane(ppPlane, h)) { pp.mz = h.z; if (pp.G.free) pp.mx = h.x; } }
 function ppHit(dir, aim) {
-  const G = GYM, b = pp.b; pp.rally++; const sp = Math.min(3.3 + pp.rally * .12, 5.2), land = G.tx + dir * rnd(.6, G.TL - .4), t = Math.abs(land - b.x) / sp;
-  b.vx = dir * sp; b.vz = (aim - b.z) / t; b.vy = (G.TY + .075 - b.y) / t + .5 * PPG * t; pp.dir = dir; pp.live = true;
-  if (dir < 0) pp.aiZ = b.z + b.vz * ((b.x - (G.tx - G.TL - .3)) / sp) + rnd(-1, 1) * (.18 + pp.rally * .05);
+  const G = pp.G, b = pp.b; pp.rally++; pp.bn = 0; if (dir > 0) pp.shot = ''; const kk = dir < 0 ? (pp.shot === 'smash' ? 1.7 : pp.shot === 'volley' ? 1.25 : 1) : G.free && Math.random() < .28 ? .7 : 1, sp = Math.min(G.sp[0] + pp.rally * G.sp[1], G.sp[2]) * kk, land = G.tx + dir * rnd(G.land[0], G.TL - G.land[1]), t = Math.abs(land - b.x) / sp;
+  b.vx = dir * sp; b.vz = (aim - b.z) / t; b.vy = (G.TY + .075 - b.y) / t + .5 * G.g * t; pp.dir = dir; pp.live = true;
+  if (dir < 0) pp.aiZ = b.z + b.vz * ((b.x - (G.tx - G.TL - G.ex)) / sp) + rnd(-1, 1) * (.18 + pp.rally * .05) * G.err * (pp.shot === 'smash' ? 2.4 : pp.shot === 'volley' ? 1.5 : 1);
 }
 function ppPoint(mine) {
-  pp.live = false; pp.dead = 1.1; if (mine) pp.me++; else pp.op++; ppShow(); pp.over = Math.max(pp.me, pp.op) >= PP_WIN;
-  pp.server = ((pp.me + pp.op) >> 1) % 2 ? -1 : 1; if (!pp.over) toast(mine ? '득점! 잘 쳤어요' : '아쉬워요, 다음 공!');
+  const G = pp.G; pp.live = false; pp.dead = 1.1; if (mine) pp.me++; else pp.op++; let msg = mine ? '득점! 잘 쳤어요' : '아쉬워요, 다음 공!';
+  if (Math.max(pp.me, pp.op) >= (G.win || PP_WIN)) { if (G.games) { pp.gm[mine ? 0 : 1]++; pp.over = Math.max(pp.gm[0], pp.gm[1]) >= G.games; if (!pp.over) { msg = mine ? '🎉 게임을 땄어요! 다음 게임 시작' : '상대가 게임을 땄어요. 다음 게임에서 만회해요!'; pp.me = pp.op = 0; pp.dead = 2; } } else pp.over = true; }
+  ppShow(); pp.server = ((pp.me + pp.op + pp.gm[0] + pp.gm[1]) >> 1) % 2 ? -1 : 1; if (!pp.over) toast(msg);
 }
 function ppTick(dt) {
   if (!pp) return; if (!player.anim || player.anim.type !== 'pp' || travel) return ppEnd();
-  const G = GYM, b = pp.b, me = player, op = ppMate, cl = (v, a, c) => Math.max(a, Math.min(c, v)), ex = G.TL + .3;
+  const G = pp.G, b = pp.b, me = player, op = G.mate, cl = (v, a, c) => Math.max(a, Math.min(c, v)), ex = G.TL + G.ex;
   if (!op.anim || op.anim.type !== 'pp') op.anim = { type: 'pp', t: 0, dur: Infinity, sw: 0 };
   const kz = (keys.has('ArrowLeft') || keys.has('KeyA') ? 1 : 0) - (keys.has('ArrowRight') || keys.has('KeyD') ? 1 : 0); if (kz) pp.mz = me.pos.z + kz * .8;
-  pp.mz = cl(pp.mz, G.tz - 1.7, G.tz + 1.7); me.pos.z += cl(pp.mz - me.pos.z, -5.5 * dt, 5.5 * dt); me.pos.x = G.tx + G.TL + .55; me.face = -Math.PI / 2; me.target = null;
-  op.pos.z += cl((pp.dir < 0 && pp.live ? pp.aiZ : G.tz) - op.pos.z, -1.7 * dt, 1.7 * dt); op.pos.z = cl(op.pos.z, G.tz - 1.7, G.tz + 1.7);
+  pp.mz = cl(pp.mz, G.tz - G.zr, G.tz + G.zr); me.pos.z += cl(pp.mz - me.pos.z, -G.ms * dt, G.ms * dt); if (G.free) { const kx = (keys.has('ArrowDown') || keys.has('KeyS') ? 1 : 0) - (keys.has('ArrowUp') || keys.has('KeyW') ? 1 : 0); if (kx) pp.mx = me.pos.x + kx * .8; pp.mx = cl(pp.mx ?? me.pos.x, G.tx + 1, G.tx + G.TL + 2.2); me.pos.x += cl(pp.mx - me.pos.x, -G.ms * dt, G.ms * dt); } else me.pos.x = G.tx + G.TL + G.stand; me.face = -Math.PI / 2; me.target = null;
+  op.pos.z += cl((pp.dir < 0 && pp.live ? pp.aiZ : G.tz) - op.pos.z, -G.os * dt, G.os * dt); op.pos.z = cl(op.pos.z, G.tz - G.zr, G.tz + G.zr);
   me.anim.sw = Math.max(0, (me.anim.sw || 0) - dt * 4); op.anim.sw = Math.max(0, op.anim.sw - dt * 4);
   if (pp.wait > 0) {
-    const sv = pp.server > 0 ? me : op; b.x = G.tx + pp.server * ex; b.z = sv.pos.z; b.y = G.TY + .35; pp.wait -= dt;
+    const sv = pp.server > 0 ? me : op; b.x = G.free && pp.server > 0 ? me.pos.x - .2 : G.tx + pp.server * ex; b.z = sv.pos.z; b.y = G.TY + G.sh; pp.wait -= dt;
     if (pp.wait <= 0) { sv.anim.sw = 1; pp.rally = 0; ppHit(-pp.server, G.tz + rnd(-1, 1) * (G.TW - .3)); }
   } else {
-    b.vy -= PPG * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
-    if (b.vy < 0 && b.y < G.TY + .075 && Math.abs(b.x - G.tx) < G.TL && Math.abs(b.z - G.tz) < G.TW) { b.y = G.TY + .075; b.vy *= -.92; }
+    b.vy -= G.g * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
+    if (pp.live && b.vy < 0 && b.y < G.TY + .075 && Math.abs(b.x - G.tx) < G.TL + (G.F === G.TY ? 3 : 0) && Math.abs(b.z - G.tz) < G.TW + (G.F === G.TY ? 3 : 0)) { b.y = G.TY + .075; b.vy *= -G.bnc; if (G.free && ++pp.bn >= 2) ppPoint(pp.dir < 0); }
     if (b.y < G.F + .075) { b.y = G.F + .075; b.vy *= -.5; b.vx *= .6; b.vz *= .6; }
     if (pp.live) {
-      if (pp.dir > 0 && b.x >= G.tx + ex) { if (Math.abs(b.z - me.pos.z) < .78) { me.anim.sw = 1; b.x = G.tx + ex; ppHit(-1, cl(G.tz + (b.z - me.pos.z) * 2.6 + (b.z - G.tz) * .5, G.tz - G.TW + .2, G.tz + G.TW - .2)); } else ppPoint(false); }
-      else if (pp.dir < 0 && b.x <= G.tx - ex) { if (Math.abs(b.z - op.pos.z) < .55) { op.anim.sw = 1; b.x = G.tx - ex; ppHit(1, G.tz + rnd(-1, 1) * (G.TW - .2)); } else ppPoint(true); }
-    } else { pp.dead -= dt; if (pp.dead <= 0) { if (pp.over) return ppEnd(pp.me > pp.op ? `🏓 ${pp.me} : ${pp.op} 이겼어요! 멋진 경기였어요` : `🏓 ${pp.me} : ${pp.op} 졌지만 즐거운 경기였어요. 한 판 더?`); pp.wait = .9; } }
+      if (G.free && pp.dir > 0) {
+        if (b.x > G.tx + .3 && b.x >= me.pos.x - .6 && b.y < 2.9 && Math.hypot(b.x - me.pos.x, b.z - me.pos.z) < G.reach[0]) { const sm = time < (pp.smT || 0), vol = pp.bn === 0; pp.smT = 0; me.anim.sw = 1; pp.shot = sm ? 'smash' : vol ? 'volley' : ''; ppHit(-1, cl(G.tz + (b.z - me.pos.z) * G.aim + (b.z - G.tz) * .3 + (sm ? rnd(-2.6, 2.6) : 0), G.tz - G.TW + .3, G.tz + G.TW - .3)); if (sm) toast('💥 스매시!'); else if (vol) toast('⚡ 발리!'); }
+        else if (b.x > G.tx + G.TL + 3.4) ppPoint(false);
+      }
+      else if (pp.dir > 0 && b.x >= G.tx + ex) { if (Math.abs(b.z - me.pos.z) < G.reach[0]) { me.anim.sw = 1; b.x = G.tx + ex; ppHit(-1, cl(G.tz + (b.z - me.pos.z) * G.aim + (b.z - G.tz) * .5, G.tz - G.TW + .2, G.tz + G.TW - .2)); } else ppPoint(false); }
+      else if (pp.dir < 0 && b.x <= G.tx - ex) { if (Math.abs(b.z - op.pos.z) < G.reach[1]) { op.anim.sw = 1; b.x = G.tx - ex; ppHit(1, G.tz + rnd(-1, 1) * (G.TW - .2)); } else ppPoint(true); }
+    } else { pp.dead -= dt; if (pp.dead <= 0) { if (pp.over) return ppEnd(pp.me > pp.op ? `${G.icon} ${pp.me} : ${pp.op} 이겼어요! 멋진 경기였어요`.replace(/^(\S+) \d+ : \d+/, G.games ? `$1 게임 ${pp.gm[0]} : ${pp.gm[1]}` : '$&') : `${G.icon} ${G.games ? '게임 ' + pp.gm[0] : pp.me} : ${G.games ? pp.gm[1] : pp.op} 졌지만 즐거운 경기였어요. 한 판 더?`); pp.wait = .9; } }
   }
-  ppBall.position.set(b.x, b.y, b.z);
+  G.ball.position.set(b.x, b.y, b.z);
 }
-addEventListener('keydown', e => { if (e.code === 'Escape' && pp) ppEnd('탁구를 마쳤어요'); });
+addEventListener('keydown', e => { if (e.code === 'Escape' && pp) ppEnd(pp.G.name + '를 마쳤어요'); });
+SPOTS.unshift({ p: { x: TENNIS.tx + 4, z: TENNIS.tz }, r: 8.5, text: () => pp ? '🎾 테니스 그만하기' : '🎾 테니스 치기', fn: () => pp ? ppEnd('테니스를 마쳤어요') : ppStart(TN_CFG) });
 {
   const G = GYM, gs = [];
   for (const t of G.tread) gs.push({ p: { x: t.x, z: t.z - .5 }, r: 1.1, y1: 2.5, text: '🏃 러닝머신 타기', fn: () => gymDo('run', t.x, t.z, 0, '러닝머신 위를 달려요. 움직이면 멈춰요', { m: t }) });
@@ -2084,7 +2131,7 @@ addEventListener('keydown', e => { if (e.code === 'Escape' && pp) ppEnd('탁구�
   for (const m of G.mats) gs.push({ p: { x: m.x, z: m.z - .3 }, r: .7, y1: 2.5, text: '🧘 스트레칭 하기', fn: () => gymDo('stretch', m.x, m.z, Math.PI, '매트 위에서 천천히 몸을 풀어요. 움직이면 멈춰요') });
   gs.push({ p: { x: G.bench.x + .4, z: G.bench.z + .8 }, r: 1.6, y1: 2.5, text: '🏋 벤치프레스 하기', fn: () => gymDo('bench', G.bench.x, G.bench.z, Math.PI, '벤치에 누워 바벨을 밀어 올려요. 움직이면 멈춰요') });
   gs.push({ p: G.curl, r: 1.5, y1: 2.5, text: '💪 덤벨 들기', fn: () => gymDo('curl', G.curl.x, G.curl.z, -Math.PI / 2, '거울 앞에서 덤벨을 번갈아 들어요. 움직이면 멈춰요') });
-  gs.push({ p: { x: G.tx, z: G.tz }, r: 3.7, y1: 2.5, text: () => pp ? '🏓 탁구 그만하기' : '🏓 탁구 치기', fn: () => pp ? ppEnd('탁구를 마쳤어요') : ppStart() });
+  gs.push({ p: { x: G.tx, z: G.tz }, r: 3.7, y1: 2.5, text: () => pp ? '🏓 탁구 그만하기' : '🏓 탁구 치기', fn: () => pp ? ppEnd('탁구를 마쳤어요') : ppStart(PP_CFG) });
   SPOTS.unshift(...gs);
 }
 // dancers upstairs in the club
@@ -2110,7 +2157,7 @@ const PLACES = [
   { label: '🌾 타작마당', node: 'O', end: [14, 11.4] }, { label: '🫘 선별장', node: 'O', end: [12, -5.2] },
   { label: '🏡 마을', node: 'O', end: [0, 5] }, { label: '🛕 절', node: 'S3', end: [0, 74] }, { label: '⛪ 성당', node: 'M', end: [-47.5, -48] }, { label: '✝️ 교회', node: 'CH', end: [25.8, -89.7] },
   { label: '🏯 정자', node: 'E2', end: [57.8, 18] }, { label: '💧 우물가', node: 'WL', end: [16.6, -26] }, { label: '♨️ 찜질방', node: 'N2', end: [0, -68.6] }, { label: '🏫 학교', node: 'W1', end: [-64, 8] }, { label: '🍁 휴양림', node: 'F', end: [-61.4, 56] }, { label: '🧘 명상정원', node: 'C1', end: [37.5, -48] }, { label: '📦 집하장', node: 'D', end: [24, -5.2] }, { label: '🛍 헴프 상점', node: 'SH', end: [-7.4, -22] },  { label: '😴 낮잠 정자', node: 'N1', end: [-24.5, -62] },
-  { label: '🌱 큰밭', node: 'O', end: [-10.2, 0] }, { label: '🌱 윗밭', node: 'N1', end: [-36, -40.5] }, { label: '🌱 냇가밭', node: 'D', end: [40, -4.6] }, { label: '🌱 언덕밭', node: 'HB', end: [-44, 26.6] }, { label: '🌱 학교 윗밭', node: 'SE2', end: [-52.6, -21] }, { label: '🌱 학교 큰밭', node: 'SW', end: [-82.8, 4] }, { label: '🌱 강변밭', node: 'E2', end: [51.5, 25] }, { label: '🌱 남쪽밭', node: 'CC', end: [1.9, 38] }, { label: '🌱 아랫밭', node: 'CC', end: [-3.9, 43] }, { label: '🏢 주민센터', node: 'CC', end: [-2.4, 25] }, { label: '🎋 대나무숲', node: 'BC', end: [49, 58] }, { label: '⛵ 강', node: 'R', end: [BOAT_STAND.x, BOAT_STAND.z] }, { label: '🐴 승마장', node: 'E1', end: [STABLE.gx, -3.4] },
+  { label: '🌱 큰밭', node: 'O', end: [-10.2, 0] }, { label: '🌱 윗밭', node: 'N1', end: [-36, -40.5] }, { label: '🌱 냇가밭', node: 'D', end: [40, -4.6] }, { label: '🌱 언덕밭', node: 'HB', end: [-44, 26.6] }, { label: '🌱 학교 윗밭', node: 'SE2', end: [-52.6, -21] }, { label: '🌱 학교 큰밭', node: 'SW', end: [-82.8, 4] }, { label: '🌱 강변밭', node: 'E2', end: [51.5, 25] }, { label: '🌱 남쪽밭', node: 'CC', end: [1.9, 38] }, { label: '🌱 아랫밭', node: 'CC', end: [-3.9, 43] }, { label: '🏢 주민센터', node: 'CC', end: [-2.4, 25] }, { label: '🎋 대나무숲', node: 'BC', end: [49, 58] }, { label: '⛵ 강', node: 'R', end: [BOAT_STAND.x, BOAT_STAND.z] }, { label: '🎾 테니스장', node: 'E1', end: [TENNIS.gx, 1.4] }, { label: '🐴 승마장', node: 'E1', end: [STABLE.gx, -3.4] },
 ];
 let travel = null;
 function endTravel() { if (!travel) return; travel = null; player.speed = 4.2; document.querySelectorAll('.gobody button').forEach(b => b.classList.remove('on')); }
@@ -2133,7 +2180,7 @@ function goPlace(p, btn, then) {
   }
   travel = { p, pts, then }; player.speed = 9; btn.classList.add('on'); nextLeg(); toast(p.label + ' 가는 중 · 움직이면 멈춰요');
 }
-for (const [cat, names] of [['마을 · 농사', ['남쪽밭', '타작마당', '선별장', '집하장', '상점', '마을', '주민센터', '학교']], ['종교', ['절', '성당', '교회']], ['휴양', ['찜질방', '휴양림', '명상정원', '대나무숲', '낮잠 정자', '정자', '우물가', '강', '승마장']]]) { const box = $(cat.startsWith('마을') ? '#go .gobody' : '#go2 .gobody'); if (!cat.startsWith('마을')) { const h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; box.append(h); } for (const n of names) { const p = PLACES.find(q => q.label.endsWith(' ' + n)); if (!p) continue; const b = document.createElement('button'); p.btn = b; b.textContent = p.label; b.title = p.label + ' 가기'; b.addEventListener('click', e => { if (started && e.isTrusted) { goPlace(p, b); if (innerWidth < 900) b.closest('.gopanel').classList.remove('open'); } }); box.append(b); } }
+for (const [cat, names] of [['마을 · 농사', ['남쪽밭', '타작마당', '선별장', '집하장', '상점', '마을', '주민센터', '학교']], ['종교', ['절', '성당', '교회']], ['휴양', ['찜질방', '휴양림', '명상정원', '대나무숲', '낮잠 정자', '정자', '우물가', '강', '승마장', '테니스장']]]) { const box = $(cat.startsWith('마을') ? '#go .gobody' : '#go2 .gobody'); if (!cat.startsWith('마을')) { const h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; box.append(h); } for (const n of names) { const p = PLACES.find(q => q.label.endsWith(' ' + n)); if (!p) continue; const b = document.createElement('button'); p.btn = b; b.textContent = p.label; b.title = p.label + ' 가기'; b.addEventListener('click', e => { if (started && e.isTrusted) { goPlace(p, b); if (innerWidth < 900) b.closest('.gopanel').classList.remove('open'); } }); box.append(b); } }
 document.querySelectorAll('.gopanel').forEach(g => { if (innerWidth >= 900) g.classList.add('open'); g.querySelector('.gohead').addEventListener('click', () => g.classList.toggle('open')); });
 
 /* ---------- input ---------- */
@@ -2469,7 +2516,7 @@ function tick(dt) {
 function frame() { tick(Math.min(clock.getDelta(), .05)); requestAnimationFrame(frame); }
 frame();
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__view = (x, z, yaw = 0, pitch = .42, dist = 10) => { player.pos.set(x, 0, z); player.target = null; camTarget.set(x, 1.1, z); camYaw = yaw; camPitch = pitch; camDist = dist; tick(.05); };  // test hook: jump somewhere
-if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__hv = { obs, boxes, buildings, keepClear, placeLabels, PATHS, FIELDS, player, get stable() { return typeof STABLE === 'undefined' ? null : STABLE; } };
+if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__hv = { get pp() { return pp; }, obs, boxes, buildings, keepClear, placeLabels, PATHS, FIELDS, player, get stable() { return typeof STABLE === 'undefined' ? null : STABLE; } };
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__tick = (secs) => { for (let t = 0; t < secs; t += .05) tick(.05); };  // test hook: advance time by hand
 </script>
 </body>
