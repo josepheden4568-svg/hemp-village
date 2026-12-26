@@ -257,7 +257,8 @@ body.hideui #top-right{opacity:.75}
         <dt>걷기</dt><dd>바닥을 클릭하거나 WASD · 방향키</dd>
         <dt>둘러보기</dt><dd>드래그로 돌리고, 휠로 확대 · 축소</dd>
         <dt>아래 버튼</dt><dd>1 인사 · 2 밭일 · 3 도리깨질 · 4 씨앗 고르기 · 5 쉬기 · 6 종이배 띄우기 · 7 대나무숲에 소리치기</dd>
-        <dt>뮤지컬 극장</dt><dd>위쪽 <b>종교 · 휴양</b> 목록에서 <b>🎭 뮤지컬 극장</b>을 누르면 걸어가요. 객석에서 <b>뮤지컬 공연 보기</b>를 누르고 백설공주, 피터팬, 빨간 모자 등 여덟 편 중에 골라요. 🔊 소리를 켜면 노래도 나와요</dd>
+        <dt>분장실 · 의상실</dt><dd>극장 건물(청소년문화센터) 뒤쪽 분장실에서 메이크업 선생님께 분장을 받고, 옷걸이에서 무대 의상(피터팬·공주·왕자·빨간 망토 등)을 입어 보고, 준비 중인 배우들과 인사할 수 있어요.</dd>
+<dt>뮤지컬 극장</dt><dd>위쪽 <b>종교 · 휴양</b> 목록에서 <b>🎭 뮤지컬 극장</b>을 누르면 걸어가요. 객석에서 <b>뮤지컬 공연 보기</b>를 누르고 백설공주, 피터팬, 빨간 모자 등 여덟 편 중에 골라요. 🔊 소리를 켜면 노래도 나와요</dd>
         <dt>이든이의 집</dt><dd><b>마을 · 농사</b> 목록의 <b>🏠 이든이의 집</b>을 누르면 걸어가요. 마당 있는 2층 집이에요. 옆 계단으로 2층 이든이 방에 올라가고, 수영장에서 첨벙첨벙 수영하고, 마당의 <b>🐶 댕댕이</b>를 쓰다듬고 밥 주고 공놀이를 해요</dd>
         <dt>빠른 이동</dt><dd>위쪽 <b>마을 · 농사</b>, <b>종교 · 휴양</b> 목록에서 장소를 누르면 길을 따라 저절로 걸어가요. 빨간 화살표(열기 ▼ · 닫기 ▲)를 누르면 목록이 펴지고 접혀요</dd>
         <dt>화면 비우기</dt><dd>왼쪽 아래 👁 를 누르면 버튼과 목록이 모두 사라져요. 다시 누르면 나타나요</dd>
@@ -304,7 +305,7 @@ body.hideui #top-right{opacity:.75}
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
 // Reload once when a newer page is on the server (browsers keep old copies for a while).
-(function(){ var V='12.26-5';
+(function(){ var V='12.26-6';
   fetch('index.html?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/var V='([^']+)'/); if(m&&m[1]!==V&&!/access_token|error=|code=/.test(location.hash+location.search)&&location.search.indexOf('v='+encodeURIComponent(m[1]))<0) location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
   }).catch(function(){});
@@ -1538,8 +1539,8 @@ const show = { on: null, t: 0, cur: [], casts: {}, back: null, backs: {}, lights
   const { sx, sz } = THEATRE, RED = M(0xb3202a), GOLD = M(0xe8a92c), WOODM = M(0x8a5a2b), PURP = M(0x4a2a5a);
   keepClear.push({ x: sx, z: 89, r: 15 }, { x: 38, z: 68, r: 4 }, { x: 40, z: 76, r: 4 }, { x: 46, z: 76, r: 4 }, { x: 52, z: 76, r: 4 }, { x: 58, z: 76, r: 4 }, { x: 62, z: 77, r: 4 });
   mesh(new THREE.BoxGeometry(14, 1, 7), WOODM, sx, .5, sz); mesh(new THREE.BoxGeometry(14.2, .12, 7.2), M(0xd9b98a), sx, 1.02, sz);
-  mesh(new THREE.BoxGeometry(14.6, 7.4, .3), PURP, sx, 3.7, sz + 3.6);
-  for (const k of [-1, 1]) { mesh(new THREE.BoxGeometry(.7, 7.4, .7), GOLD, sx + k * 7.2, 3.7, sz - 3.3); mesh(new THREE.BoxGeometry(.3, 7.4, 6.8), PURP, sx + k * 7.2, 3.7, sz + .2); mesh(new THREE.SphereGeometry(.5, 12, 10), GOLD, sx + k * 7.2, 7.8, sz - 3.3); }
+  show.bw = mesh(new THREE.BoxGeometry(14.6, 7.4, .3), PURP, sx, 3.7, sz + 3.6);
+  for (const k of [-1, 1]) { mesh(new THREE.BoxGeometry(.7, 7.4, .7), GOLD, sx + k * 7.2, 3.7, sz - 3.3); (show.wing ||= []).push(mesh(new THREE.BoxGeometry(.3, 7.4, 6.8), PURP, sx + k * 7.2, 3.7, sz + .2)); mesh(new THREE.SphereGeometry(.5, 12, 10), GOLD, sx + k * 7.2, 7.8, sz - 3.3); }
   mesh(new THREE.BoxGeometry(15.4, 1.3, .8), RED, sx, 7.3, sz - 3.3); mesh(new THREE.BoxGeometry(15, .3, 7.6), PURP, sx, 7.55, sz + .3);
   for (let i = 0; i < 9; i++) { const b = mesh(new THREE.SphereGeometry(.17, 8, 6), new THREE.MeshBasicMaterial({ color: [0xffe14d, 0xff6b8a, 0x7fd0ff][i % 3] }), sx - 6.4 + i * 1.6, 6.55, sz - 3.75); b.castShadow = false; }
   const flat = (w, h, draw) => { const t = tex(w, h, draw); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return new THREE.MeshBasicMaterial({ map: t }); };
@@ -1552,7 +1553,54 @@ const show = { on: null, t: 0, cur: [], casts: {}, back: null, backs: {}, lights
   for (const [k, c] of [[-1, 0xffe14d], [0, 0xff6b8a], [1, 0x7fd0ff]]) { const l = new THREE.Mesh(new THREE.ConeGeometry(1.5, 5.6, 16, 1, true), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false })); l.position.set(sx + k * 4, 3.85, sz); l.visible = false; scene.add(l); show.lights.push(l); }
   boxes.push({ x1: sx - 7.6, x2: sx + 7.6, z1: sz - 3.7, z2: sz + 3.8 });
   for (const z of [83.3, 87.7]) for (const dx of [-5, 0, 5]) { mesh(new THREE.BoxGeometry(3.8, .14, .7), WOODM, sx + dx, .55, z); for (const q of [-1.6, 1.6]) mesh(new THREE.BoxGeometry(.16, .5, .6), WOODM, sx + dx + q, .26, z); for (const q of [-1, 0, 1]) restSpots.push({ x: sx + dx + q * 1.1, z: z - .05, fx: sx + dx + q * 1.1, fz: sz, h: .52, seat: true, msg: '객석에 앉았어요. 🎭 버튼을 누르면 공연이 시작돼요. 움직이면 일어나요' }); }
-  placeLabels.push({ text: '🎭 뮤지컬 극장 (공연 보기)', pos: new THREE.Vector3(sx, 10.2, sz - 3), cls: ' work', far: 130 });
+  placeLabels.push({ text: '🎭 청소년문화센터 뮤지컬 극장', pos: new THREE.Vector3(sx, 15.2, 80), cls: ' work', far: 130 });
+}
+
+/* ---------- youth culture centre: granite-and-glass hall around the stage, dressing room behind ---------- */
+const HALL = { x1: 49.5, x2: 74.5, z1: 79, z2: 105, dz: 98.25, sides: [], roof: null };
+{
+  const A = HALL, { x1, x2, z1, z2, dz } = A, cx = (x1 + x2) / 2, W = x2 - x1, HT = 10, T = .5;
+  const GRAN = M(0xcfcac2), BAND = M(0xb9ad98), GLASS = M(0x9fd0e8, { transparent: true, opacity: .42 }), FRAME = M(0x6a7680), INN = M(0xd8c8a8), WOODF = M(0xc9a26a), BLK = M(0x24242a), SEAT = M(0xc8402e), SWOOD = M(0x9a6a3a), LW = M(0xe2cfae);
+  keepClear.push({ x: 54, z: 101, r: 9 }, { x: 70, z: 101, r: 9 }, { x: 53, z: 82, r: 7 }, { x: 71, z: 82, r: 7 }, { x: cx, z: 76, r: 6 });
+  const side = f => { const g = new THREE.Group(); scene.add(g); A.sides.push({ g, f }); return g; };
+  const out = (nx, nz) => (px, pz, cs, cz) => nx * cs + nz * cz > .2;
+  const N = side(out(0, -1)), S = side(out(0, 1)), E = side(out(1, 0)), Wg = side(out(-1, 0)), PT = side((px, pz, cs, cz) => (pz > dz ? -cz : cz) > .2);
+  A.roof = new THREE.Group(); scene.add(A.roof);
+  for (const g of [show.bw, show.back, ...show.curt]) A.sides.push({ g, f: (px, pz, cs, cz) => pz > dz && cz < -.2 }); A.sides.push( { g: show.wing[0], f: (px, pz, cs) => px < 54.8 && pz > 90.5 && pz < dz && cs > .2 }, { g: show.wing[1], f: (px, pz, cs) => px > 69.2 && pz > 90.5 && pz < dz && cs < -.2 });
+  const wl = (g, x, z, w, d, mat = GRAN, h = HT, solid = true) => { const m = mesh(BX(w, h, d), mat, x, h / 2, z, g); if (mat === GLASS) m.castShadow = false; if (solid) boxes.push({ x1: x - w / 2, x2: x + w / 2, z1: z - d / 2, z2: z + d / 2 }); return m; };
+  const sign = (txt, w, h, px, color, bg) => { const t = tex(1024, Math.round(1024 * h / w), (g, cw, ch) => { g.fillStyle = bg; g.fillRect(0, 0, cw, ch); g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 ' + px + 'px "Pretendard","Malgun Gothic",sans-serif'; g.fillText(txt, cw / 2, ch / 2 + 4); }); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t })); };
+  // floors: wood in the hall, grey tile with beige squares in the dressing room
+  { const f = mesh(BX(W - .2, .05, dz - z1), WOODF, cx, .035, (z1 + dz) / 2); f.castShadow = false; }
+  { const t = tex(256, 256, (g, w, h) => { g.fillStyle = '#aeb4b8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#98a0a6'; g.lineWidth = 2; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); } g.fillStyle = '#d9c08a'; g.fillRect(64, 64, 64, 64); g.fillRect(128, 128, 64, 64); }); t.repeat.set(6, 2); const f = mesh(BX(W - .2, .05, z2 - dz), new THREE.MeshLambertMaterial({ map: t }), cx, .035, (dz + z2) / 2); f.castShadow = false; }
+  { const p = mesh(BX(11, .08, 3.4), GRAN, cx, .04, z1 - 1.8); p.castShadow = false; }
+  // granite back and side walls with darker bands
+  wl(S, cx, z2, W, T); wl(E, x2, (z1 + z2) / 2, T, z2 - z1); wl(Wg, x1, (z1 + z2) / 2, T, z2 - z1);
+  for (const y of [3.3, 6.6]) { mesh(BX(W + .1, .35, T + .1), BAND, cx, y, z2, S).castShadow = false; for (const [g, x] of [[E, x2], [Wg, x1]]) mesh(BX(T + .1, .35, z2 - z1 + .1), BAND, x, y, (z1 + z2) / 2, g).castShadow = false; }
+  // glass front with granite columns, canopy and name board
+  for (const [a, b] of [[x1, 59], [65, x2]]) { wl(N, (a + b) / 2, z1, b - a, .16, GLASS, 7); for (let x = a + 2.4; x < b - 1; x += 2.4) mesh(BX(.1, 7, .22), FRAME, x, 3.5, z1, N).castShadow = false; for (const y of [2.4, 4.8]) mesh(BX(b - a, .1, .22), FRAME, (a + b) / 2, y, z1, N).castShadow = false; }
+  for (const x of [x1 + .4, 54.4, 59, 65, 69.6, x2 - .4]) { mesh(BX(.9, HT, .9), GRAN, x, HT / 2, z1, N); mesh(BX(1, .35, 1), BAND, x, 3.3, z1, N); obs.push({ x, z: z1, r: .6 }); }
+  mesh(BX(W, 3, T), GRAN, cx, 8.5, z1, N); mesh(BX(W + .1, .35, T + .1), BAND, cx, 7.1, z1, N);
+  mesh(BX(6, 3.5, .14), GLASS, cx, 5.2, z1, N).castShadow = false; mesh(BX(6, .14, .24), FRAME, cx, 3.45, z1, N);
+  mesh(BX(8, .3, 3), M(0xe8e4dc), cx, 3.6, z1 - 1.6, N); for (const k of [-1, 1]) { mesh(CY(.14, .14, 3.5, 10), FRAME, cx + k * 3.6, 1.75, z1 - 2.8, N); obs.push({ x: cx + k * 3.6, z: z1 - 2.8, r: .3 }); }
+  { const s1 = sign('헴프마을 청소년문화센터', 14, 1.75, 84, '#2a4a6a', '#e8e4dc'); s1.position.set(cx, 8.6, z1 - .5); s1.rotation.y = Math.PI; N.add(s1); const s2 = sign('🎭 뮤지컬 극장 · 대극장', 5.6, .7, 80, '#ffffff', '#2a4a6a'); s2.position.set(cx, 4.25, z1 - 3.16); s2.rotation.y = Math.PI; N.add(s2); mesh(BX(5.8, .9, .1), M(0x2a4a6a), cx, 4.25, z1 - 3.08, N); }
+  // flat roof and the fly tower over the stage
+  mesh(BX(W + .8, .5, z2 - z1 + .8), GRAN, cx, HT + .25, (z1 + z2) / 2, A.roof); mesh(BX(16.4, 3.4, 9), GRAN, 62, HT + 2.2, 94.6, A.roof); mesh(BX(16.6, .35, 9.2), BAND, 62, HT + 3.9, 94.6, A.roof);
+  // inside: beige lining and diamond sound panels on the side walls
+  for (const [g, x, rz] of [[Wg, x1 + .3, -Math.PI / 2], [E, x2 - .3, Math.PI / 2]]) { mesh(BX(.08, 8, dz - z1 - .2), INN, x, 4, (z1 + dz) / 2, g).castShadow = false; for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { const c = mesh(new THREE.ConeGeometry(.82, .4, 4), M(0xe6d8ba), x, 2.6 + j * 1.2, 83 + i * 1.2 + (j % 2) * .6, g); c.rotateZ(rz); c.rotateY(Math.PI / 4); c.castShadow = false; } }
+  // red theatre seats with wooden backs on the benches
+  for (const z of [83.3, 87.7]) for (const dx of [-5, 0, 5]) for (const q of [-1, 0, 1]) { const x = 62 + dx + q * 1.1; mesh(BX(.92, .08, .6), SEAT, x, .64, z).castShadow = false; mesh(BX(.98, .8, .1), SWOOD, x, 1.0, z - .4); mesh(BX(.8, .5, .05), SEAT, x, 1.08, z - .34).castShadow = false; }
+  // wall between the wings and the dressing room, a door on each side
+  for (const [a, b] of [[x1 + .25, 51], [53, 54.65], [69.35, 71], [73, x2 - .25]]) wl(PT, (a + b) / 2, dz, b - a, .3, INN, 7.4);
+  for (const x of [52, 72]) { mesh(BX(2, 4.6, .3), INN, x, 5.1, dz, PT); const sg = sign('💄 분장실', 1.8, .5, 190, '#ffffff', '#b3405a'); sg.position.set(x, 3.25, dz - .17); sg.rotation.y = Math.PI; PT.add(sg); }
+  // dressing room: lit mirrors, counter, stools, lockers, sofa, table, benches, costume rack
+  mesh(BX(14, .1, .9), LW, 62, 1.0, 104.25); mesh(BX(14, .9, .1), LW, 62, .5, 104.6); boxes.push({ x1: 55, x2: 69, z1: 103.8, z2: 104.75 });
+  A.stools = [56, 59, 62, 65, 68];
+  for (const x of A.stools) { mesh(BX(2.3, 2, .1), LW, x, 2.35, 104.66); const mi = mesh(BX(1.5, 1.5, .05), M(0xd6ecf5), x, 2.35, 104.58); mi.castShadow = false; for (const k of [-1, 1]) for (let i = 0; i < 4; i++) { const b = mesh(new THREE.SphereGeometry(.075, 8, 6), new THREE.MeshBasicMaterial({ color: 0xfff2b0 }), x + k * .98, 1.72 + i * .42, 104.58); b.castShadow = false; } mesh(BX(.08, .9, .8), LW, x - 1.4, .5, 104.25); mesh(CY(.27, .27, .1, 14), BLK, x, .6, 103.2); mesh(CY(.04, .04, .55, 8), FRAME, x, .3, 103.2); mesh(CY(.26, .26, .04, 12), FRAME, x, .03, 103.2); obs.push({ x, z: 103.2, r: .3 }); }
+  mesh(BX(.7, 3, 5.4), LW, x2 - .62, 1.5, 101.6); for (let i = 0; i < 5; i++) mesh(BX(.03, 2.9, .03), M(0xa8946e), x2 - .98, 1.5, 99.35 + i * 1.12).castShadow = false; boxes.push({ x1: x2 - 1, x2, z1: 98.9, z2: 104.3 });
+  mesh(BX(.9, .5, 3), BLK, x1 + .85, .32, 102.4); mesh(BX(.25, 1.05, 3), BLK, x1 + .5, .55, 102.4); for (const z of [100.8, 104]) mesh(BX(.9, .75, .22), BLK, x1 + .85, .42, z); boxes.push({ x1, x2: x1 + 1.35, z1: 100.7, z2: 104.1 });
+  mesh(BX(2.6, .08, 1.1), M(0xf4f4f0), 62, .85, 100.4); for (const [a, b] of [[-1.15, -.4], [1.15, -.4], [-1.15, .4], [1.15, .4]]) mesh(BX(.06, .82, .06), FRAME, 62 + a, .42, 100.4 + b); for (const z of [99.45, 101.35]) { mesh(BX(2.3, .16, .55), M(0x9a3a44), 62, .5, z); for (const k of [-1, 1]) mesh(BX(.06, .44, .5), FRAME, 62 + k * 1, .22, z); } boxes.push({ x1: 60.7, x2: 63.3, z1: 99.2, z2: 101.6 });
+  { const rx = 56.6, rz = 99.3; const bar = mesh(CY(.04, .04, 3.2, 8), FRAME, rx, 1.95, rz); bar.rotation.z = Math.PI / 2; for (const k of [-1, 1]) mesh(CY(.04, .04, 1.95, 8), FRAME, rx + k * 1.6, .98, rz); [0xf2c94c, 0x2a5fc0, 0xd9342a, 0x4caf50, 0xe86a9a, 0x8a4ab0, 0xf4f1ea].forEach((c, i) => { mesh(BX(.36, 1.15, .14), M(c), rx - 1.3 + i * .43, 1.3, rz); }); boxes.push({ x1: rx - 1.7, x2: rx + 1.7, z1: rz - .25, z2: rz + .25 }); }
+  placeLabels.push({ text: '💄 분장실', pos: new THREE.Vector3(62, 4.6, 101.6), far: 34 });
 }
 
 /* ---------- Eden's home (이든이의 집): two-storey house, fenced yard, pool and a pet dog ---------- */
@@ -2208,6 +2256,72 @@ const jukebox = (dir, vol, where) => {   // a room's playlist: audio/<dir>/list.
 const clubMusicTick = jukebox('club', .8, () => (player.gy || 0) > 2.5 && inB(CLUB.b, player.pos)), gymMusicTick = jukebox('gym', .55, () => (player.gy || 0) < 2 && inB(CLUB.b, player.pos));
 function clubTick(dt) { clubMusicTick(); gymMusicTick(); const on = CLUB.up.visible; for (const d of clubDancers) { d.g.visible = on; if (on) { d.anim.t += dt; d.face += dt * d.spin; pose(d, dt); } } }
 
+/* ---------- youth culture centre: makeup teacher, actors, face paint, see-through walls ---------- */
+const GREEN = { npcs: [], looks: [null], look: 0, t: 0 };
+{
+  const SPG = new THREE.SphereGeometry(1, 14, 10), CNG = new THREE.ConeGeometry(1, 1, 12), BXG = new THREE.BoxGeometry(1, 1, 1), CLG = new THREE.CylinderGeometry(1, 1, 1, 12), GOLD = 0xe8a92c;
+  const P = (geo, col, par, p, sc, r) => { const m = mesh(geo, typeof col === 'number' ? M(col) : col, p[0], p[1], p[2], par); m.scale.set(sc[0], sc[1], sc[2]); if (r) m.rotation.set(r[0], r[1], r[2]); m.castShadow = false; return m; };
+  const npc = (o, hair, x, z, rot, name, act, say, sc = 1, long = false, y = 0) => { const v = makeVillager({ ...o, hat: false }); P(SPG, hair, v.parts.upper, [0, .95, -.04], [.295, .26, .295]); if (long) P(SPG, hair, v.parts.upper, [0, .7, -.2], [.2, .36, .14]); v.g.scale.setScalar(sc); v.g.position.set(x, y, z); v.g.rotation.y = rot; v.rot = rot; v.by = y; v.act = act; v.ph = GREEN.npcs.length * 1.9; placeLabels.push({ text: name, pos: new THREE.Vector3(x, y + 1.95 * sc + .25, z), far: 20 }); obs.push({ x, z, r: .4 }); GREEN.npcs.push(v);
+    if (say) { let n = 0; SPOTS.unshift({ p: { x, z }, r: 1.7, text: '🎭 배우와 인사하기', fn: () => { startAnim('greet', 1); toast(say[n++ % say.length]); } }); } return v; };
+  const U = v => v.parts.upper;
+  // makeup teacher with apron, hair bun and brush
+  const tc = npc({ robe: 0xf7a8c0, pants: 0x3a3a48 }, 0x3a2a1a, 60.25, 102.95, -Math.PI / 2, '💄 메이크업 선생님', 'brush');
+  P(BXG, 0xffffff, U(tc), [0, .3, .2], [.34, .5, .06]); P(SPG, 0x3a2a1a, U(tc), [0, 1.24, -.08], [.13, .13, .13]); P(CLG, 0x8a5a2b, tc.parts.armR, [0, -.52, .05], [.015, .22, .015]); P(SPG, 0xff6b9a, tc.parts.armR, [0, -.65, .05], [.035, .05, .035]);
+  // actors getting ready
+  const a1 = npc({ robe: 0xf2c94c, pants: 0xf2c94c }, 0x6b3f1d, 59, 103.2, 0, '🎭 배우 (공주 역)', 'sit', ['"분장 받는 중이에요. 예쁘게 해 주세요!"', '"오늘 공연 꼭 보러 오세요! 🌹"'], 1, true, .32);
+  P(CNG, 0xf2c94c, U(a1), [0, -.02, 0], [.48, .82, .48]); P(CLG, GOLD, U(a1), [0, 1.22, 0], [.13, .08, .13]); a1.parts.legL.rotation.x = a1.parts.legR.rotation.x = -1.45;
+  const a2 = npc({ robe: 0x2a4fa0, pants: 0xf4f1ea }, 0x17130f, 66.2, 100.4, -Math.PI / 2, '🎭 배우 (왕자 역)', 'warm', ['"아~ 에~ 이~ 오~ 우~ 🎵 발성 연습 중이에요."', '"무대에 서면 가슴이 두근두근해요!"']);
+  P(BXG, GOLD, U(a2), [0, .42, .23], [.07, .34, .03]); P(CLG, GOLD, U(a2), [0, 1.22, 0], [.14, .09, .14]); for (const k of [-1, 1]) P(SPG, GOLD, U(a2), [k * .3, .6, 0], [.09, .06, .09]);
+  const a3 = npc({ robe: 0x8a8a92, pants: 0x6a6a72 }, 0x8a8a92, 69.6, 102.4, -Math.PI / 2, '🎭 배우 (늑대 역)', 'read', ['"어흥! …은 연기예요. 사실은 순한 배우랍니다. 🐺"', '"대사를 외우는 중이에요. 쉿!"'], 1.08);
+  for (const k of [-1, 1]) P(CNG, 0x8a8a92, U(a3), [k * .17, 1.24, 0], [.09, .2, .06]); P(SPG, 0xf0ece4, U(a3), [0, .3, .2], [.16, .24, .08]); P(BXG, 0xf4f1ea, a3.parts.armR, [0, -.5, .12], [.24, .02, .3]); P(SPG, 0x8a8a92, U(a3), [0, .12, -.3], [.09, .09, .26]);
+  const a4 = npc({ robe: 0x5f9a4a, pants: 0x5a3d22 }, 0x3a2a1a, 56.4, 101.4, Math.PI / 2, '🎭 아역 배우 (난쟁이 역)', 'dance', ['"하나 둘 셋, 빙글! 춤 연습 중이에요. 💃"', '"나도 이든이처럼 멋진 배우가 될 거예요!"'], .68);
+  P(CNG, 0xd9342a, U(a4), [0, 1.34, 0], [.22, .46, .22]);
+  const a5 = npc({ robe: 0xcfe8ff, pants: 0xcfe8ff }, 0xf2d84c, 65, 103.2, 0, '🎭 배우 (요정 역)', 'sit', ['"반짝반짝 요정 가루를 뿌릴 거예요. ✨"', '"거울 보면서 표정 연습을 해요."'], .95, true, .32);
+  P(CNG, 0xcfe8ff, U(a5), [0, -.02, 0], [.46, .8, .46]); for (const k of [-1, 1]) P(SPG, M(0xffffff, { transparent: true, opacity: .6 }), U(a5), [k * .3, .5, -.24], [.26, .36, .03], [0, k * .5, k * .3]); a5.parts.legL.rotation.x = a5.parts.legR.rotation.x = -1.45;
+  // one more waiting in front of the dressing-room door
+  const a6 = npc({ robe: 0x4caf50, pants: 0x2e7d32 }, 0xb5651d, 50.7, 96.6, Math.PI / 2, '🎭 배우 (피터팬 역)', 'read', ['"곧 내 차례예요. 분장실은 바로 이 문 뒤에 있어요!"', '"믿으면 날 수 있어요! 🧚"']);
+  P(CNG, 0x2e7d32, U(a6), [0, 1.26, -.02], [.22, .3, .26], [-.3, 0, 0]); P(BXG, 0xf4f1ea, a6.parts.armR, [0, -.5, .12], [.24, .02, .3]);
+  // face paint on the player
+  const PU = player.parts.upper, lk = () => { const g = new THREE.Group(); PU.add(g); g.visible = false; GREEN.looks.push(g); return g; };
+  { const g = lk(); P(SPG, 0xff8fb0, g, [0, .85, .28], [.04, .03, .03]); for (const k of [-1, 1]) { for (const a of [-.28, 0, .28]) P(BXG, 0x2a2a2a, g, [k * .2, .82, .2], [.18, .01, .01], [0, -k * .6, a]); P(CNG, 0xf2a03a, g, [k * .2, 1.38, 0], [.1, .22, .07]); P(CNG, 0xffc8d8, g, [k * .2, 1.37, .03], [.06, .15, .05]); } }
+  { const g = lk(); P(SPG, 0xe0202a, g, [0, .86, .29], [.06, .06, .06]); for (const k of [-1, 1]) P(SPG, 0xff5a6a, g, [k * .15, .8, .235], [.05, .05, .02]); P(CNG, 0x2a8fd0, g, [0, 1.52, 0], [.15, .46, .15]); P(SPG, 0xffe14d, g, [0, 1.76, 0], [.06, .06, .06]); for (const y of [1.38, 1.5]) P(CLG, 0xffe14d, g, [0, y, 0], [.13 - (y - 1.38) * .3, .03, .13 - (y - 1.38) * .3]); }
+  { const g = lk(); P(CLG, GOLD, g, [0, 1.34, 0], [.2, .1, .2]); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; P(CNG, GOLD, g, [Math.cos(a) * .18, 1.46, Math.sin(a) * .18], [.05, .14, .05]); } P(SPG, 0xd9342a, g, [0, 1.36, .2], [.04, .04, .03]); for (const k of [-1, 1]) P(SPG, 0xff9ab0, g, [k * .15, .8, .235], [.045, .04, .02]); }
+  { const g = lk(); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; if (Math.sin(a) > .55) continue; P(SPG, i % 2 ? 0xd98a2a : 0xb5651d, g, [Math.cos(a) * .3, .86 + Math.sin(a) * .3, .04], [.12, .12, .1]); } P(SPG, 0x5a3a22, g, [0, .85, .28], [.045, .035, .03]); for (const k of [-1, 1]) for (const a of [-.2, .2]) P(BXG, 0x2a2a2a, g, [k * .2, .82, .2], [.18, .01, .01], [0, -k * .6, a]); }
+  { const g = lk(); for (const k of [-1, 1]) { P(SPG, M(0xd8f0ff, { transparent: true, opacity: .65 }), g, [k * .34, .52, -.26], [.3, .42, .03], [0, k * .5, k * .3]); P(SPG, 0xffe14d, g, [k * .15, .8, .235], [.03, .03, .02]); } P(SPG, 0xffe14d, g, [0, 1.02, .27], [.035, .035, .02]); }
+  const NAMES = ['🧼 분장을 깨끗이 지웠어요.', '🐱 고양이 분장 완성! 야옹~', '🤡 삐에로 분장 완성! 빨간 코가 귀여워요.', '👑 왕관을 쓰고 볼터치까지! 주인공 같아요.', '🦁 사자 분장 완성! 어흥~', '🧚 요정 분장 완성! 날개가 반짝반짝 ✨'];
+  const setLook = n => { GREEN.look = n % GREEN.looks.length; GREEN.looks.forEach((g, i) => { if (g) g.visible = i === GREEN.look; }); };
+  try { setLook(+(localStorage.getItem('hv-makeup') || 0) || 0); } catch (e) {}
+  GREEN.makeup = () => { setLook(GREEN.look + 1); try { localStorage.setItem('hv-makeup', GREEN.look); } catch (e) {} startAnim('greet', 1); toast('💄 메이크업 선생님: ' + NAMES[GREEN.look] + ' (또 누르면 다른 분장)'); };
+  SPOTS.unshift({ p: { x: 60.6, z: 102.3 }, r: 2, text: '💄 분장 받기 (메이크업 선생님)', fn: GREEN.makeup });
+  // costume room beside the dressing room: a second rack, and stage costumes the player can try on
+  { const rx = 67.4, rz = 99.3, FR = M(0x6a7680); const bar = mesh(CY(.04, .04, 3.2, 8), FR, rx, 1.95, rz); bar.rotation.z = Math.PI / 2; for (const k of [-1, 1]) mesh(CY(.04, .04, 1.95, 8), FR, rx + k * 1.6, .98, rz); [0x4caf50, 0xd9342a, 0x8a8a92, 0x7a1f2a, 0xf4f1ea, 0xcfe8ff, 0xe8a92c].forEach((c, i) => { mesh(BX(.36, 1.15, .14), M(c), rx - 1.3 + i * .43, 1.3, rz); }); boxes.push({ x1: rx - 1.7, x2: rx + 1.7, z1: rz - .25, z2: rz + .25 }); placeLabels.push({ text: '👗 의상실 (무대 의상 입어 보기)', pos: new THREE.Vector3(62, 3.3, 99.3), far: 26 }); }
+  const robeMat = PU.children[0].material, pantsMat = player.parts.legL.children[0].material, robe0 = robeMat.color.getHex(), pants0 = pantsMat.color.getHex();
+  const COS = [{ n: '🧺 원래 옷으로 갈아입었어요.', r: robe0, p: pants0, g: null }];
+  const cos = (n, r, p, build) => { const g = new THREE.Group(); PU.add(g); g.visible = false; if (build) build(g); COS.push({ n, r, p, g }); };
+  cos('🧚 피터팬 옷을 입었어요! 하늘을 날 것 같아요.', 0x4caf50, 0x2e7d32, g => { P(BXG, 0x5a3d22, g, [0, .2, 0], [.56, .06, .5]); P(CNG, 0x2e7d32, g, [0, .02, 0], [.36, .1, .36], [Math.PI, 0, 0]); });
+  cos('👸 공주님 드레스를 입었어요! 빙그르르~', 0xf2c94c, 0xf2c94c, g => { P(CNG, 0xf2c94c, g, [0, -.02, 0], [.5, .84, .5]); for (const k of [-1, 1]) P(SPG, 0xfff2b0, g, [k * .29, .54, 0], [.12, .12, .12]); P(BXG, 0xe86a9a, g, [0, .3, .25], [.3, .05, .04]); });
+  cos('🤴 왕자님 옷을 입었어요! 멋져요.', 0x2a4fa0, 0xf4f1ea, g => { P(BXG, 0xb3202a, g, [0, .1, -.27], [.56, .95, .04], [.12, 0, 0]); P(BXG, GOLD, g, [0, .34, .24], [.07, .4, .03]); for (const k of [-1, 1]) P(SPG, GOLD, g, [k * .3, .6, 0], [.09, .06, .09]); });
+  cos('🧣 빨간 망토를 둘렀어요! 숲길 조심~', 0xd9342a, 0x3a5a8a, g => { P(BXG, 0xb3202a, g, [0, .12, -.28], [.6, .95, .04], [.14, 0, 0]); P(SPG, 0xb3202a, g, [0, .62, 0], [.3, .1, .28]); P(SPG, GOLD, g, [0, .6, .24], [.035, .035, .03]); });
+  cos('🐺 늑대 옷을 입었어요! 어흥~ (연기예요)', 0x8a8a92, 0x6a6a72, g => { P(SPG, 0xf0ece4, g, [0, .3, .2], [.16, .24, .08]); P(SPG, 0x8a8a92, g, [0, .12, -.32], [.09, .09, .28], [-.5, 0, 0]); P(SPG, 0xf0ece4, g, [0, .2, -.56], [.06, .06, .08]); });
+  cos('🏴‍☠️ 선장님 옷을 입었어요! 출항이다~', 0x7a1f2a, 0x1c1c20, g => { P(BXG, GOLD, g, [0, .2, .26], [.5, .06, .03]); for (const y of [.3, .42, .54]) P(SPG, GOLD, g, [0, y, .26], [.03, .03, .03]); P(BXG, 0x1c1c20, g, [0, .2, 0], [.58, .07, .52]); });
+  cos('🎋 하얀 한복을 입었어요! 흥부처럼 착해 보여요.', 0xf4f1ea, 0xe6e0d0, g => { P(BXG, 0x8fc4f0, g, [.05, .42, .23], [.06, .34, .03], [0, 0, -.2]); P(BXG, 0x8fc4f0, g, [-.08, .5, .22], [.2, .05, .03]); });
+  const setCos = n => { GREEN.cos = n % COS.length; COS.forEach((c, i) => { if (c.g) c.g.visible = i === GREEN.cos; }); const c = COS[GREEN.cos]; robeMat.color.setHex(c.r); pantsMat.color.setHex(c.p); };
+  try { setCos(+(localStorage.getItem('hv-costume') || 0) || 0); } catch (e) { GREEN.cos = 0; }
+  GREEN.costume = () => { setCos(GREEN.cos + 1); try { localStorage.setItem('hv-costume', GREEN.cos); } catch (e) {} startAnim('greet', 1); toast(COS[GREEN.cos].n + ' (또 누르면 다른 옷)'); };
+  for (const x of [56.6, 67.4]) SPOTS.unshift({ p: { x, z: 100.1 }, r: 1.8, text: '👗 무대 의상 입어 보기', fn: GREEN.costume });
+}
+function hallTick(dt) {
+  const A = HALL, px = player.pos.x, pz = player.pos.z, inside = px > A.x1 && px < A.x2 && pz > A.z1 && pz < A.z2, cs = Math.sin(camYaw), cz = Math.cos(camYaw);
+  A.roof.visible = !inside; for (const s of A.sides) s.g.visible = !(inside && s.f(px, pz, cs, cz));
+  GREEN.t += dt; const t = GREEN.t; if (Math.hypot(px - 62, pz - 95) > 70) return;
+  for (const v of GREEN.npcs) { const p = v.parts, ph = t * 3 + v.ph;
+    if (v.act === 'brush') { p.armR.rotation.x = -1.25 + Math.sin(t * 7) * .22; p.armR.rotation.z = .15 + Math.sin(t * 3.5) * .12; v.g.rotation.y = v.rot + Math.sin(t * .8) * .08; }
+    else if (v.act === 'warm') { p.armL.rotation.z = -1.3 - Math.sin(ph) * .9; p.armR.rotation.z = 1.3 + Math.sin(ph) * .9; v.g.position.y = v.by + Math.abs(Math.sin(ph)) * .05; }
+    else if (v.act === 'dance') { v.g.position.y = v.by + Math.abs(Math.sin(ph * 1.6)) * .2; v.g.rotation.y = v.rot + Math.sin(ph * .6) * 1.3; p.armL.rotation.z = -1.6 - Math.sin(ph) * .7; p.armR.rotation.z = 1.6 + Math.sin(ph + 1) * .7; p.legL.rotation.x = Math.sin(ph * 1.6) * .5; p.legR.rotation.x = -Math.sin(ph * 1.6) * .5; }
+    else if (v.act === 'read') { p.armR.rotation.x = -1.1; p.armL.rotation.x = -.5 + Math.sin(ph) * .25; v.g.rotation.y = v.rot + Math.sin(t * .5 + v.ph) * .3; }
+    else { v.g.rotation.y = v.rot + Math.sin(t * .6 + v.ph) * .12; } }
+}
+
 /* ---------- quick travel: walk along the paths to a place by itself ---------- */
 /* ---------- Eden's home: pet dog, swimming, see-through walls ---------- */
 const DOG = { pos: { x: HOME.dogHome.x + 2, z: HOME.dogHome.z + 1.6 }, rot: 0, ph: 0, mode: 'idle', t: 0, hungry: 40, ball: null, jump: 0, label: new THREE.Vector3(), love: +(localStorage.getItem('hv-dog-love') || 0) };
@@ -2265,13 +2379,13 @@ function homeTick(dt) {
   if (D.ball && D.ball.got) D.ballM.position.set(D.pos.x + Math.sin(D.g.rotation.y) * .75, .62, D.pos.z + Math.cos(D.g.rotation.y) * .75);
   D.label.set(D.pos.x, 1.5, D.pos.z);
 }
-const NODES = { F: [-52, 58], M: [-46, -48], MP: [13.5, 58], D: [24, 0], SH: [0, -22], O: [0, 0], N0: [0, -26], WL: [15.5, -26], N1: [0, -48], N2: [0, -60], C1: [33, -48], E1: [56, 0], E2: [56, 18], R: [82, 0], S1: [0, 10.5], W1: [-57, 10.5], S2: [0, 58], CH: [18, -89.7], S3: [0, 64], CC: [0, 25], HB: [-44, 10.5], SE2: [-50, 10.5], SC: [-53, 3.8], SW: [-81, 3.8], BB: [18, -48], BC: [34, 58], TA: [38, 76], TB: [62, 76], EH: [64, 0] };
-const LINKS = {}; for (const e of 'S2-F N1-M O-SH SH-N0 N0-N1 N1-N2 N0-WL O-D D-E1 E1-E2 E1-EH EH-R O-S1 S1-HB HB-SE2 SE2-W1 SE2-SC SC-SW S1-CC CC-S2 S2-S3 S2-MP MP-BC N1-BB BB-C1 BB-CH BC-TA TA-TB'.split(' ')) { const [a, b] = e.split('-'); (LINKS[a] ||= []).push(b); (LINKS[b] ||= []).push(a); }
+const NODES = { F: [-52, 58], M: [-46, -48], MP: [13.5, 58], D: [24, 0], SH: [0, -22], O: [0, 0], N0: [0, -26], WL: [15.5, -26], N1: [0, -48], N2: [0, -60], C1: [33, -48], E1: [56, 0], E2: [56, 18], R: [82, 0], S1: [0, 10.5], W1: [-57, 10.5], S2: [0, 58], CH: [18, -89.7], S3: [0, 64], CC: [0, 25], HB: [-44, 10.5], SE2: [-50, 10.5], SC: [-53, 3.8], SW: [-81, 3.8], BB: [18, -48], BC: [34, 58], TA: [38, 76], TB: [62, 76], TC: [62, 81], TD: [52, 81], TE: [52, 99.8], EH: [64, 0] };
+const LINKS = {}; for (const e of 'S2-F N1-M O-SH SH-N0 N0-N1 N1-N2 N0-WL O-D D-E1 E1-E2 E1-EH EH-R O-S1 S1-HB HB-SE2 SE2-W1 SE2-SC SC-SW S1-CC CC-S2 S2-S3 S2-MP MP-BC N1-BB BB-C1 BB-CH BC-TA TA-TB TB-TC TC-TD TD-TE'.split(' ')) { const [a, b] = e.split('-'); (LINKS[a] ||= []).push(b); (LINKS[b] ||= []).push(a); }
 const PLACES = [
   { label: '🌾 타작마당', node: 'O', end: [14, 11.4] }, { label: '🫘 선별장', node: 'O', end: [12, -5.2] },
   { label: '🏡 마을', node: 'O', end: [0, 5] }, { label: '🛕 절', node: 'S3', end: [0, 74] }, { label: '⛪ 성당', node: 'M', end: [-47.5, -48] }, { label: '✝️ 교회', node: 'CH', end: [25.8, -89.7] },
   { label: '🏯 정자', node: 'E2', end: [57.8, 18] }, { label: '💧 우물가', node: 'WL', end: [16.6, -26] }, { label: '♨️ 찜질방', node: 'N2', end: [0, -68.6] }, { label: '🏫 학교', node: 'W1', end: [-64, 8] }, { label: '🍁 휴양림', node: 'F', end: [-61.4, 56] }, { label: '🧘 명상정원', node: 'C1', end: [37.5, -48] }, { label: '📦 집하장', node: 'D', end: [24, -5.2] }, { label: '🛍 헴프 상점', node: 'SH', end: [-7.4, -22] },  { label: '😴 낮잠 정자', node: 'N1', end: [-24.5, -62] },
-  { label: '🌱 큰밭', node: 'O', end: [-10.2, 0] }, { label: '🌱 윗밭', node: 'N1', end: [-36, -40.5] }, { label: '🌱 냇가밭', node: 'D', end: [40, -4.6] }, { label: '🌱 언덕밭', node: 'HB', end: [-44, 26.6] }, { label: '🌱 학교 윗밭', node: 'SE2', end: [-52.6, -21] }, { label: '🌱 학교 큰밭', node: 'SW', end: [-82.8, 4] }, { label: '🌱 강변밭', node: 'E2', end: [51.5, 25] }, { label: '🌱 남쪽밭', node: 'CC', end: [1.9, 38] }, { label: '🌱 아랫밭', node: 'CC', end: [-3.9, 43] }, { label: '🏢 주민센터', node: 'CC', end: [-2.4, 25] }, { label: '🎋 대나무숲', node: 'BC', end: [49, 58] }, { label: '🎭 뮤지컬 극장', node: 'TB', end: [62, 85.5] }, { label: '⛵ 강', node: 'R', end: [BOAT_STAND.x, BOAT_STAND.z] }, { label: '🏠 이든이의 집', node: 'EH', end: [HOME.gx, -7] },
+  { label: '🌱 큰밭', node: 'O', end: [-10.2, 0] }, { label: '🌱 윗밭', node: 'N1', end: [-36, -40.5] }, { label: '🌱 냇가밭', node: 'D', end: [40, -4.6] }, { label: '🌱 언덕밭', node: 'HB', end: [-44, 26.6] }, { label: '🌱 학교 윗밭', node: 'SE2', end: [-52.6, -21] }, { label: '🌱 학교 큰밭', node: 'SW', end: [-82.8, 4] }, { label: '🌱 강변밭', node: 'E2', end: [51.5, 25] }, { label: '🌱 남쪽밭', node: 'CC', end: [1.9, 38] }, { label: '🌱 아랫밭', node: 'CC', end: [-3.9, 43] }, { label: '🏢 주민센터', node: 'CC', end: [-2.4, 25] }, { label: '🎋 대나무숲', node: 'BC', end: [49, 58] }, { label: '🎭 뮤지컬 극장', node: 'TB', end: [62, 85.5] }, { label: '💄 분장실', node: 'TE', end: [58, 101.9] }, { label: '⛵ 강', node: 'R', end: [BOAT_STAND.x, BOAT_STAND.z] }, { label: '🏠 이든이의 집', node: 'EH', end: [HOME.gx, -7] },
 ];
 let travel = null;
 function endTravel() { if (!travel) return; travel = null; player.speed = 4.2; document.querySelectorAll('.gobody button').forEach(b => b.classList.remove('on')); }
@@ -2294,7 +2408,7 @@ function goPlace(p, btn, then) {
   }
   travel = { p, pts, then }; player.speed = 9; btn.classList.add('on'); nextLeg(); toast(p.label + ' 가는 중 · 움직이면 멈춰요');
 }
-for (const [cat, names] of [['마을 · 농사', ['남쪽밭', '타작마당', '선별장', '집하장', '상점', '마을', '주민센터', '학교', '이든이의 집']], ['종교', ['절', '성당', '교회']], ['휴양', ['찜질방', '휴양림', '명상정원', '대나무숲', '뮤지컬 극장', '낮잠 정자', '정자', '우물가', '강']]]) { const box = $(cat.startsWith('마을') ? '#go .gobody' : '#go2 .gobody'); if (!cat.startsWith('마을')) { const h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; box.append(h); } for (const n of names) { const p = PLACES.find(q => q.label.endsWith(' ' + n)); if (!p) continue; const b = document.createElement('button'); p.btn = b; b.textContent = p.label; b.title = p.label + ' 가기'; b.addEventListener('click', e => { if (started && e.isTrusted) { goPlace(p, b); if (innerWidth < 900) b.closest('.gopanel').classList.remove('open'); } }); box.append(b); } }
+for (const [cat, names] of [['마을 · 농사', ['남쪽밭', '타작마당', '선별장', '집하장', '상점', '마을', '주민센터', '학교', '이든이의 집']], ['종교', ['절', '성당', '교회']], ['휴양', ['찜질방', '휴양림', '명상정원', '대나무숲', '뮤지컬 극장', '분장실', '낮잠 정자', '정자', '우물가', '강']]]) { const box = $(cat.startsWith('마을') ? '#go .gobody' : '#go2 .gobody'); if (!cat.startsWith('마을')) { const h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; box.append(h); } for (const n of names) { const p = PLACES.find(q => q.label.endsWith(' ' + n)); if (!p) continue; const b = document.createElement('button'); p.btn = b; b.textContent = p.label; b.title = p.label + ' 가기'; b.addEventListener('click', e => { if (started && e.isTrusted) { goPlace(p, b); if (innerWidth < 900) b.closest('.gopanel').classList.remove('open'); } }); box.append(b); } }
 document.querySelectorAll('.gopanel').forEach(g => { if (innerWidth >= 900) g.classList.add('open'); g.querySelector('.gohead').addEventListener('click', () => g.classList.toggle('open')); });
 
 /* ---------- input ---------- */
@@ -2538,7 +2652,7 @@ function tick(dt) {
     else if (a.type === 'pray') { showPray(); if (!a.said && a.t > 60) { a.said = true; toast('1분 동안 고요히 머물렀어요. 마음이 차분해졌어요'); } }
     if (player.anim === a && a.t >= a.dur) { stopAnim(); if (a.done) a.done(); }
   }
-  bambooTick(dt); discoTick(dt); gymTick(dt); ppTick(dt); clubTick(dt); pose(player, dt); homeTick(dt);
+  bambooTick(dt); discoTick(dt); gymTick(dt); ppTick(dt); clubTick(dt); pose(player, dt); homeTick(dt); hallTick(dt);
 
   miniT += dt; if (miniT > .12) { miniT = 0; drawMini(); const sp = SPOTS.find(q => Math.hypot(q.p.x - player.pos.x, q.p.z - player.pos.z) < (q.r || 3.2) && (q.y0 === undefined || (player.gy || 0) >= q.y0) && (q.y1 === undefined || (player.gy || 0) < q.y1)) || null; const st = sp ? (typeof sp.text === 'function' ? sp.text() : sp.text) : ''; if (sp !== nearSpot || st !== nearText) { nearSpot = sp; nearText = st; $('#prompt').style.display = sp ? 'block' : 'none'; $('#prompt').textContent = st; } }
   $('#rest-label').textContent = inB(jjimB, player.pos) ? '눕기' : '쉬기';
@@ -2628,7 +2742,7 @@ function tick(dt) {
 }
 function frame() { tick(Math.min(clock.getDelta(), .05)); requestAnimationFrame(frame); }
 frame();
-if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__show = { startShow, show, SHOWS, clap, player, endShow }; window.__hv = { HOME, DOG, dogDo, player, obs, boxes, buildings, keepClear, PATHS, FIELDS, placeLabels, restSpots };
+if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__show = { startShow, show, SHOWS, clap, player, endShow }; window.__hv = { HALL, GREEN, HOME, DOG, dogDo, player, obs, boxes, buildings, keepClear, PATHS, FIELDS, placeLabels, restSpots };
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__view = (x, z, yaw = 0, pitch = .42, dist = 10) => { player.pos.set(x, 0, z); player.target = null; camTarget.set(x, 1.1, z); camYaw = yaw; camPitch = pitch; camDist = dist; tick(.05); };  // test hook: jump somewhere
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__tick = (secs) => { for (let t = 0; t < secs; t += .05) tick(.05); };  // test hook: advance time by hand
 </script>
