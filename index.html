@@ -295,7 +295,7 @@ body.hideui #top-right{opacity:.75}
     <div class="enter"><button id="btn-enter">마을 들어가기</button>
       <button id="intro-login" style="margin-top:8px;background:#fff;color:#333;border:1px solid #cdbf9c;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer">👤 로그인하고 기록 저장하기</button>
       <div id="intro-login-msg" style="font-size:13px;color:#b3261e;font-weight:700;margin-top:8px">⚠ 로그인하지 않으면 밭·씨드 기록이 초기화될 수 있어요. 로그인하면 서버에 저장돼요.</div></div>
-    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.26-3</div>
+    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.26-4</div>
     <details><summary>소리 · 자료 출처</summary><small>장소마다 이든이의 타임머신 수면 ASMR 2~11편 소리가 흘러나옵니다. 소리는 모두 실제 녹음입니다. 새소리 J. Sardin (CC0) · 시냇물 jackthemurray (CC0) · 물소리 stephan (PD) · 장작불 J. Sardin, BigSoundBank (CC0) · 빗소리 cori (PD) · 싱잉볼 Kevin28710, Wikimedia Commons (CC BY-SA 4.0) · 피아노 사티 짐노페디 1번, Michael Laucke (PD) · 학교 교실 rcrossley (PD) · 분필 Tomproberts (CC0) · 운동장 stephan (PD) · 학교 종 ezwa (PD) · 건물 질감 사진 Poly Haven (CC0) · 불상 모델 Peter Edwards (Cool3DModel), CC BY 4.0 · 콜라텍·체육관 음악은 AI로 만든 곡 (Suno V6)</small></details>
   </div>
 </div>
@@ -303,7 +303,7 @@ body.hideui #top-right{opacity:.75}
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
 // Reload once when a newer page is on the server (browsers keep old copies for a while).
-(function(){ var V='12.26-3';
+(function(){ var V='12.26-4';
   fetch('index.html?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/var V='([^']+)'/); if(m&&m[1]!==V&&!/access_token|error=|code=/.test(location.hash+location.search)&&location.search.indexOf('v='+encodeURIComponent(m[1]))<0) location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
   }).catch(function(){});
@@ -1702,7 +1702,8 @@ function pose(e, dt) {
     else if (a.type === 'bow') { const c = (a.t % BOW_T) / BOW_T, d = c < .12 ? 0 : c < .45 ? (c - .12) / .33 : c < .62 ? 1 : c < .92 ? 1 - (c - .62) / .3 : 0, q = d * d * (3 - 2 * d); y = -.36 * q; sit = 1.5 * q || 0; lean = 1.35 * q * q; aL = aR = -1.2 - 1.1 * q; }
   }
   p.legL.rotation.x = lL ?? (sit || legs); p.legR.rotation.x = lR ?? (sit || -legs); p.armL.scale.y = p.armR.scale.y = aS;
-  p.armL.rotation.x = aL; p.armR.rotation.x = aR;
+  let cz = 0; if (e.clapT > 0) { e.clapT -= dt; const q = Math.abs(Math.sin(e.clapT * 13)); aL = aR = -1.3; cz = .3 + q * .5; }
+  p.armL.rotation.x = aL; p.armR.rotation.x = aR; p.armL.rotation.z = cz; p.armR.rotation.z = -cz;
   p.upper.rotation.x += (lean - p.upper.rotation.x) * Math.min(1, dt * 10);
   let dr = e.face - e.rot; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); e.rot += dr * Math.min(1, dt * 10);
   e.gy = (e.gy || 0) + (floorAt(e.pos.x, e.pos.z, e.gy || 0) - (e.gy || 0)) * Math.min(1, dt * 10);
@@ -2080,14 +2081,22 @@ const showBox = document.createElement('div'); showBox.style.cssText = 'position
   for (const k of Object.keys(SHOWS)) { const b = document.createElement('button'); b.style.cssText = 'background:#fffdf6;border:1px solid #d9cba8;border-radius:14px;padding:8px 4px;font-size:14px;font-weight:700;cursor:pointer;color:#3a2e20'; const em = document.createElement('div'); em.textContent = SHOWS[k].e; em.style.cssText = 'font-size:28px;line-height:1.2'; b.append(em, SHOWS[k].n); b.addEventListener('click', () => startShow(k)); row.append(b); }
   const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'margin-top:14px;padding:10px 20px;border-radius:999px;font-size:14px;background:rgba(74,58,40,.1);border:0;cursor:pointer;color:#3a2e20'; c.addEventListener('click', () => { showBox.style.display = 'none'; });
   card.append(h, p, row, c); showBox.append(card); document.body.append(showBox); }
-function openShow() { if (show.on) return toast('🎭 지금 공연 중이에요. 박수 준비!'); showBox.style.display = 'flex'; }
+const clapBtn = document.createElement('button'); clapBtn.textContent = '👏 박수 치기'; clapBtn.style.cssText = 'position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:20;display:none;padding:12px 26px;font-size:18px;font-weight:700;border:0;border-radius:999px;background:#e8a92c;color:#3a2e20;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit'; document.body.append(clapBtn);
+function clap() {
+  if (!show.on) return; player.clapT = 1.7;
+  for (let i = 0; i < 5; i++) { const e = document.createElement('div'); e.textContent = '👏'; e.style.cssText = 'position:fixed;z-index:21;pointer-events:none;font-size:' + (26 + Math.random() * 18) + 'px;left:' + (30 + Math.random() * 40) + '%;top:' + (48 + Math.random() * 14) + '%;transition:transform 1.2s ease-out,opacity 1.2s'; document.body.append(e); setTimeout(() => { e.style.transform = 'translateY(-' + (90 + Math.random() * 70) + 'px) rotate(' + (Math.random() * 40 - 20) + 'deg)'; e.style.opacity = '0'; }, 30 + i * 90); setTimeout(() => e.remove(), 1500 + i * 90); }
+  if (soundOn) try { showCtx ??= new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(showCtx.sampleRate * .06), buf = showCtx.createBuffer(1, n, showCtx.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    for (let i = 0; i < 6; i++) { const src = showCtx.createBufferSource(), g = showCtx.createGain(), bp = showCtx.createBiquadFilter(); src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 1100 + Math.random() * 500; g.gain.value = .35; src.connect(bp).connect(g).connect(showCtx.destination); src.start(showCtx.currentTime + .03 + i * .24); } } catch (e) {}
+}
+clapBtn.addEventListener('click', clap);
+function openShow() { if (show.on) return clap(); showBox.style.display = 'flex'; }
 function playTune() { const S = SHOWS[show.on]; if (!S) return; if (soundOn) try { showCtx ??= new (window.AudioContext || window.webkitAudioContext)(); const t0 = showCtx.currentTime + .05; S.tune.forEach((fq, i) => { if (!fq) return; for (const [m, v, ty] of [[1, .09, 'triangle'], [.5, .05, 'sine']]) { const o = showCtx.createOscillator(), g = showCtx.createGain(); o.type = ty; o.frequency.value = fq * m; g.gain.setValueAtTime(v, t0 + i * S.step); g.gain.exponentialRampToValueAtTime(.001, t0 + i * S.step + S.step * .95); o.connect(g).connect(showCtx.destination); o.start(t0 + i * S.step); o.stop(t0 + i * S.step + S.step); } }); } catch (e) {} show.timer = setTimeout(playTune, S.tune.length * S.step * 1000); }
 function startShow(k) {
   showBox.style.display = 'none'; for (const c of Object.values(show.casts)) for (const v of c) v.g.visible = false;
-  show.on = k; show.t = 0; show.line = -1; show.cur = show.casts[k]; for (const v of show.cur) v.g.visible = true; show.back.material = show.backs[k]; for (const l of show.lights) l.visible = true;
+  show.on = k; show.t = 0; show.line = -1; show.cur = show.casts[k]; for (const v of show.cur) v.g.visible = true; show.back.material = show.backs[k]; for (const l of show.lights) l.visible = true; clapBtn.style.display = 'block';
   endTravel(); player.target = null; camYaw = Math.PI; camPitch = .3; camDist = 12.5; toast('🎭 뮤지컬 〈' + SHOWS[k].n + '〉 시작합니다!' + (soundOn ? '' : ' (🔊 소리를 켜면 음악이 나와요)')); playTune();
 }
-function endShow() { clearTimeout(show.timer); const k = show.on; show.on = null; show.t = 0; for (const l of show.lights) l.visible = false; camDist = 10; camPitch = .42; toast('👏👏 〈' + SHOWS[k].n + '〉 끝! 멋진 공연이었어요!'); }
+function endShow() { clearTimeout(show.timer); clapBtn.style.display = 'none'; player.clapT = 2.5; const k = show.on; show.on = null; show.t = 0; for (const l of show.lights) l.visible = false; camDist = 10; camPitch = .42; toast('👏👏 〈' + SHOWS[k].n + '〉 끝! 멋진 공연이었어요!'); }
 (function stageLoop() { requestAnimationFrame(stageLoop); const dt = .016, sx = THEATRE.sx;
   for (const c of show.curt) { const sc = c.scale.x + ((show.on ? .14 : 1) - c.scale.x) * .05; c.scale.x = sc; c.position.x = sx + c.userData.k * (7.05 - 7.05 * sc / 2); }
   if (!show.on) { if (show.curt[0].scale.x > .97) for (const v of show.cur) v.g.visible = false; return; }
@@ -2472,7 +2481,7 @@ function tick(dt) {
 }
 function frame() { tick(Math.min(clock.getDelta(), .05)); requestAnimationFrame(frame); }
 frame();
-if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__show = { startShow, show, SHOWS };
+if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__show = { startShow, show, SHOWS, clap, player };
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__view = (x, z, yaw = 0, pitch = .42, dist = 10) => { player.pos.set(x, 0, z); player.target = null; camTarget.set(x, 1.1, z); camYaw = yaw; camPitch = pitch; camDist = dist; tick(.05); };  // test hook: jump somewhere
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__tick = (secs) => { for (let t = 0; t < secs; t += .05) tick(.05); };  // test hook: advance time by hand
 </script>
