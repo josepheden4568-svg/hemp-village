@@ -295,7 +295,7 @@ body.hideui #top-right{opacity:.75}
     <div class="enter"><button id="btn-enter">마을 들어가기</button>
       <button id="intro-login" style="margin-top:8px;background:#fff;color:#333;border:1px solid #cdbf9c;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer">👤 로그인하고 기록 저장하기</button>
       <div id="intro-login-msg" style="font-size:13px;color:#b3261e;font-weight:700;margin-top:8px">⚠ 로그인하지 않으면 밭·씨드 기록이 초기화될 수 있어요. 로그인하면 서버에 저장돼요.</div></div>
-    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.26-2</div>
+    <div id="ver" style="text-align:center;font-size:11px;color:#a89c82;margin:2px 0 6px">버전 12.26-3</div>
     <details><summary>소리 · 자료 출처</summary><small>장소마다 이든이의 타임머신 수면 ASMR 2~11편 소리가 흘러나옵니다. 소리는 모두 실제 녹음입니다. 새소리 J. Sardin (CC0) · 시냇물 jackthemurray (CC0) · 물소리 stephan (PD) · 장작불 J. Sardin, BigSoundBank (CC0) · 빗소리 cori (PD) · 싱잉볼 Kevin28710, Wikimedia Commons (CC BY-SA 4.0) · 피아노 사티 짐노페디 1번, Michael Laucke (PD) · 학교 교실 rcrossley (PD) · 분필 Tomproberts (CC0) · 운동장 stephan (PD) · 학교 종 ezwa (PD) · 건물 질감 사진 Poly Haven (CC0) · 불상 모델 Peter Edwards (Cool3DModel), CC BY 4.0 · 콜라텍·체육관 음악은 AI로 만든 곡 (Suno V6)</small></details>
   </div>
 </div>
@@ -303,7 +303,7 @@ body.hideui #top-right{opacity:.75}
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
 // Reload once when a newer page is on the server (browsers keep old copies for a while).
-(function(){ var V='12.26-2';
+(function(){ var V='12.26-3';
   fetch('index.html?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/var V='([^']+)'/); if(m&&m[1]!==V&&!/access_token|error=|code=/.test(location.hash+location.search)&&location.search.indexOf('v='+encodeURIComponent(m[1]))<0) location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
   }).catch(function(){});
@@ -2025,7 +2025,12 @@ for (const d of clubDancers) pose(d, .016);
   const ears = (v, c, hgt, wd) => { for (const k of [-1, 1]) P(CONE, M(c), v.parts.upper, [k * .16, 1.1 + hgt / 2, 0], [wd, hgt, wd * .6], [0, 0, -k * .15]); };
   const snout = (v, c, n) => { P(SPH, M(c), v.parts.upper, [0, .83, .25], [.12, .09, .1]); P(SPH, M(n), v.parts.upper, [0, .85, .35], [.04, .035, .03]); };
   const hat = (v, c, hgt, brim) => { if (brim) P(CYL, M(c), v.parts.upper, [0, 1.13, 0], [brim, .03, brim]); P(CYL, M(c), v.parts.upper, [0, 1.13 + hgt / 2, 0], [.2, hgt, .2]); };
-  const mkWolf = () => { const w = mk(0x7a7f88, 0x5a5f68, 0x7a7f88, 1.2); ears(w, 0x5a5f68, .24, .1); snout(w, 0x9a9fa8, 0x15120f); P(CONE, M(0x7a7f88), w.parts.upper, [0, .1, -.3], [.09, .5, .09], [-2.2, 0, 0]); return w; };
+  const fur = (v, c) => { const m = M(c); v.parts.upper.children[3].material = m; for (const a of [v.parts.armL, v.parts.armR]) a.children[1].material = m; };
+  const mkWolf = () => { const G = 0x7a7f88, D = 0x4f545c, W = 0xe8e4dc, w = mk(G, D, G, 1.2), u = w.parts.upper; fur(w, G);
+    for (const k of [-1, 1]) { P(CONE, M(D), u, [k * .19, 1.26, -.02], [.11, .32, .07], [0, 0, -k * .25]); P(CONE, M(0xf0a8b8), u, [k * .19, 1.24, .02], [.055, .2, .03], [0, 0, -k * .25]); P(CONE, M(G), u, [k * .29, .8, .04], [.08, .22, .06], [0, 0, k * 1.95]); P(CONE, M(D), u, [k * .27, .92, .02], [.06, .16, .05], [0, 0, k * 1.6]); P(SPH, new THREE.MeshBasicMaterial({ color: 0xf2d84c }), u, [k * .1, .9, .235], [.06, .05, .03]); P(CONE, M(0xffffff), u, [k * .06, .735, .44], [.02, .06, .02], [Math.PI, 0, 0]); }
+    P(SPH, M(W), u, [0, .8, .3], [.15, .12, .23]); P(SPH, M(G), u, [0, .86, .3], [.13, .08, .22]); P(SPH, M(0x15120f), u, [0, .86, .52], [.055, .045, .04]); P(SPH, M(W), u, [0, .36, .2], [.17, .26, .09]);
+    for (let n = 0; n < 4; n++) P(CONE, M(D), u, [0, 1.12 - n * .2, -.24 - (n ? .03 : 0)], [.07, .18, .07], [-1.2, 0, 0]);
+    P(SPH, M(G), u, [0, .16, -.42], [.11, .11, .3], [.7, 0, 0]); P(SPH, M(W), u, [0, .3, -.62], [.08, .08, .12], [.7, 0, 0]); return w; };
   // show C: the boy who can fly
   const peter = mk(0x3f9a4a, 0x2f7a3a, 0xb5651d, .9); P(CONE, M(0x3f9a4a), peter.parts.upper, [0, 1.26, -.02], [.2, .36, .2], [-.25, 0, 0]); P(BOX, M(0xd9342a), peter.parts.upper, [.14, 1.3, 0], [.03, .22, .06], [0, 0, -.5]);
   const wendy = mk(0x8fc4f0, 0x8fc4f0, 0x8a5a2b, .95); dress(wendy, 0x8fc4f0, false); P(SPH, M(0x2a6fb0), wendy.parts.upper, [.2, 1.1, 0], [.08, .06, .05]);
@@ -2039,7 +2044,7 @@ for (const d of clubDancers) pose(d, .016);
   const hunter = mk(0x4a6a3a, 0x6b4a2b, 0x5a3d22, 1.1); hat(hunter, 0x6b4a2b, .16, .36); P(BOX, M(0xd9342a), hunter.parts.upper, [.2, 1.28, 0], [.03, .18, .05], [0, 0, -.4]);
   show.casts.d = [put2(hood, -1.5, -.8), put2(wolfD, 1.6, -.5), put2(gran, 4.3, .9), put2(hunter, -4.3, .9)];
   // show E: three little pigs
-  const pigs = [0x3a8ad0, 0xe8a92c, 0x5f9a4a].map((c, i) => { const p = mk(c, c, 0xf7a8b8, .72); for (const m of [p.parts.upper.children[3]]) if (m) m.material = M(0xf7a8b8); ears(p, 0xf07a98, .14, .1); P(CYL, M(0xf07a98), p.parts.upper, [0, .84, .27], [.09, .06, .09], [Math.PI / 2, 0, 0]); return put2(p, -3.2 + i * 2, i === 1 ? -.9 : -.3); });
+  const pigs = [0x3a8ad0, 0xe8a92c, 0x5f9a4a].map((c, i) => { const p = mk(c, c, 0xf7a8b8, .72); fur(p, 0xf7a8b8); ears(p, 0xf07a98, .14, .1); P(CYL, M(0xf07a98), p.parts.upper, [0, .84, .27], [.09, .06, .09], [Math.PI / 2, 0, 0]); return put2(p, -3.2 + i * 2, i === 1 ? -.9 : -.3); });
   show.casts.e = [...pigs, put2(mkWolf(), 4, .6)];
   // show F: the glass-shoe girl
   const cindy = mk(0xa8d8f8, 0xa8d8f8, 0xf2d84c, 1); dress(cindy, 0xa8d8f8, false); P(SPH, M(0xf2d84c), cindy.parts.upper, [0, 1.18, -.04], [.14, .12, .14]); P(CYL, M(0x2a2a3a), cindy.parts.upper, [0, .68, 0], [.16, .03, .16]);
@@ -2048,8 +2053,8 @@ for (const d of clubDancers) pose(d, .016);
   const pump = new THREE.Group(); pump.position.set(sx + 4.6, 1.08, sz + 1.4); scene.add(pump); P(SPH, M(0xf08a2a), pump, [0, .5, 0], [.62, .5, .62]); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; P(SPH, M(0xd9741a), pump, [Math.cos(a) * .36, .5, Math.sin(a) * .36], [.3, .47, .3]); } P(CYL, M(0x3f8a42), pump, [0, 1.06, 0], [.05, .2, .05]); pump.visible = false;
   show.casts.f = [put2(cindy, -1.3, -.6), put2(prince, 1.3, -.6), put2(godm, -4.4, .8), { g: pump, prop: true }];
   // show G: the hare and the tortoise
-  const hare = mk(0xf4f1ea, 0xf4f1ea, 0xf4f1ea, .9); ears(hare, 0xf4f1ea, .5, .08); snout(hare, 0xf4f1ea, 0xf07a98); P(SPH, M(0xf4f1ea), hare.parts.upper, [0, .08, -.28], [.1, .1, .1]); P(BOX, M(0xd9342a), hare.parts.upper, [0, .34, .22], [.4, .07, .03], [0, 0, .7]);
-  const tort = mk(0x7fbf5a, 0x5f9a4a, 0x7fbf5a, .7); P(SPH, M(0x4a7a3a), tort.parts.upper, [0, .34, -.2], [.34, .4, .22]); for (const [x, y] of [[0, .46], [-.14, .26], [.14, .26]]) P(SPH, M(0x8ab85a), tort.parts.upper, [x, y, -.4], [.08, .08, .04]); P(BOX, M(0x2a6fb0), tort.parts.upper, [0, .34, .22], [.4, .07, .03], [0, 0, -.7]);
+  const hare = mk(0xf4f1ea, 0xf4f1ea, 0xf4f1ea, .9); fur(hare, 0xf4f1ea); ears(hare, 0xf4f1ea, .5, .08); for (const k of [-1, 1]) P(CONE, M(0xf7a8b8), hare.parts.upper, [k * .16, 1.36, .03], [.04, .36, .02], [0, 0, -k * .15]); snout(hare, 0xf4f1ea, 0xf07a98); P(SPH, M(0xf4f1ea), hare.parts.upper, [0, .08, -.28], [.1, .1, .1]); P(BOX, M(0xd9342a), hare.parts.upper, [0, .34, .22], [.4, .07, .03], [0, 0, .7]);
+  const tort = mk(0x7fbf5a, 0x5f9a4a, 0x7fbf5a, .7); fur(tort, 0x7fbf5a); P(SPH, M(0x4a7a3a), tort.parts.upper, [0, .34, -.2], [.34, .4, .22]); for (const [x, y] of [[0, .46], [-.14, .26], [.14, .26]]) P(SPH, M(0x8ab85a), tort.parts.upper, [x, y, -.4], [.08, .08, .04]); P(BOX, M(0x2a6fb0), tort.parts.upper, [0, .34, .22], [.4, .07, .03], [0, 0, -.7]);
   const fans = [0xe86a9a, 0xe8a92c, 0x8a4ab0].map((c, i) => { const k = mk(c, 0x3a5a8a, 0x3a2a1a, .6); P(BOX, M(0xffe14d), k.parts.armR, [0, -.6, 0], [.22, .14, .02]); return put2(k, 2.6 + i * 1.5, 1.6); });
   show.casts.g = [put2(hare, -3.4, -.7), put2(tort, -.6, -.7), ...fans]; hare.fastK = 1.8; tort.fastK = .45;
   // show H: two brothers and the swallow's gourd
