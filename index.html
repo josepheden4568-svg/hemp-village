@@ -305,7 +305,7 @@ body.hideui #top-right{opacity:.75}
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
 // Reload once when a newer page is on the server (browsers keep old copies for a while).
-(function(){ var V='12.26-8';
+(function(){ var V='12.26-9';
   fetch('index.html?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/var V='([^']+)'/); if(m&&m[1]!==V&&!/access_token|error=|code=/.test(location.hash+location.search)&&location.search.indexOf('v='+encodeURIComponent(m[1]))<0) location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
   }).catch(function(){});
@@ -810,13 +810,13 @@ function chapel(o) {
   mesh(BX(.8, 1, .8), DARKM, x1 + 1.7, F + .5, cz + 3); mesh(BX(.9, .08, .9), GOLDM, x1 + 1.7, F + 1.04, cz + 3); mesh(BX(.4, .02, .08), SM({ color: 0x111111 }), x1 + 1.7, F + 1.09, cz + 3); boxes.push({ x1: x1 + 1.3, x2: x1 + 2.1, z1: cz + 2.6, z2: cz + 3.4 });
   offerSpots.push({ x: x1 + 1.7, z: cz + 1.9, fx: x1 + 1.7, fz: cz + 3, b, via, name: catholic ? '성당 봉헌함' : '교회 헌금함' });
   const light = new THREE.PointLight(0xffd9a0, 2, 26, 1.4); light.position.set(mx, F + 4.6, cz); scene.add(light);
-  soundSpots.push({ k: o.track, x: mx, z: cz, r: 20 });
+  if (o.track) soundSpots.push({ k: o.track, x: mx, z: cz, r: 20 });
   placeLabels.push({ text: o.name, pos: new THREE.Vector3(tx1 - 1, F + 6.2, cz), far: 100 });
   for (let x = tx1; x <= x2; x += 5) keepClear.push({ x, z: cz, r: hw + 7 }); keepClear.push({ x: tx1 - 5, z: cz, r: 6 });
   const c = { b, light, o, x1, x2, z1, z2, cz, tx1 }; chapels.push(c); return c;
 }
 function standCross(x, z, k) { mesh(BX(1.6 * k, .3 * k, 1.6 * k), STONEM, x, .15 * k, z); mesh(BX(1.1 * k, .3 * k, 1.1 * k), STONEM, x, .45 * k, z); mesh(BX(.34 * k, 4.6 * k, .34 * k), MARBLE, x, .6 * k + 2.3 * k, z); mesh(BX(2.1 * k, .34 * k, .34 * k), MARBLE, x, 4 * k, z); obs.push({ x, z, r: .9 * k }); }
-const church = shifted(CHS.dx, CHS.dz, () => chapel({ gate: { x: 9.5, z: 28, skip: p => p.x > 20 && p.x < 74 && p.z > -105 && p.z < -74.4 }, name: '시골 교회', x1: 21, x2: 39, cz: 28, hw: 5.5, H: 6.4, wallT: TX.clap, ws: 1, roofT: TX.shingle, trim: 0xffffff, carpet: 0x8f2f2a, track: 'a9', sitMsg: '교회 의자에 앉았어요. 🙏 버튼으로 기도할 수 있어요',
+const church = shifted(CHS.dx, CHS.dz, () => chapel({ gate: { x: 9.5, z: 28, skip: p => p.x > 20 && p.x < 74 && p.z > -105 && p.z < -74.4 }, name: '시골 교회', x1: 21, x2: 39, cz: 28, hw: 5.5, H: 6.4, wallT: TX.clap, ws: 1, roofT: TX.shingle, trim: 0xffffff, carpet: 0x8f2f2a, sitMsg: '교회 의자에 앉았어요. 🙏 버튼으로 기도할 수 있어요',
   glass: [glassTex(['#3f6fd0', '#7fb2f0', '#f6d667', '#e9f0ff'], 'cross'), glassTex(['#d0503f', '#f0a05f', '#f6d667', '#fff2d0'], 'dove'), glassTex(['#3f9f6f', '#9fd18b', '#f6d667', '#e9ffe9'], 'lily')] }), CHS.k, CHS.piv);
 churchLight = church.light;
 shifted(CHS.dx, CHS.dz, () => { // picket fence, flowers, old tree and bench in the churchyard
@@ -834,7 +834,7 @@ shifted(CHS.dx, CHS.dz, () => { // picket fence, flowers, old tree and bench in 
   standCross(14.5, 23.6, 1);
   keepClear.push({ x: 14, z: 28, r: 10 });
 }, CHS.k, CHS.piv);
-const cathedral = shifted(-92, 0, () => chapel({ name: '성당', x1: 44, x2: 68, cz: -48, hw: 7.5, H: 9.5, catholic: true, wallT: TX.brick, ws: 1.1, roofT: TX.slate, trim: 0xd9d4c8, carpet: 0x5b1f4a, track: 'a9', sitMsg: '성당 의자에 앉았어요. 🙏 버튼으로 기도할 수 있어요',
+const cathedral = shifted(-92, 0, () => chapel({ name: '성당', x1: 44, x2: 68, cz: -48, hw: 7.5, H: 9.5, catholic: true, wallT: TX.brick, ws: 1.1, roofT: TX.slate, trim: 0xd9d4c8, carpet: 0x5b1f4a, sitMsg: '성당 의자에 앉았어요. 🙏 버튼으로 기도할 수 있어요',
   rose: roseTex(['#3f6fd0', '#d0503f', '#f6d667', '#3f9f6f', '#9a5fd0']), glass: [glassTex(['#3f4fb0', '#6f8fe0', '#b04f9f', '#f6d667'], 'lily'), glassTex(['#b03f3f', '#e07f4f', '#f6d667', '#6f3fb0'], 'cross'), glassTex(['#2f8f8f', '#6fc0c0', '#f6d667', '#3f4fb0'], 'dove')] }), 1.5, { x: 40, z: -48 }, true);
 // Lourdes-style grotto with Mary, candle rack, and a Sacred Heart statue by the path
 const GROTTO = { x: -60, z: -78 }, candles = [];
