@@ -305,7 +305,7 @@ body.hideui #top-right{opacity:.75}
 <script>
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
 // Reload once when a newer page is on the server (browsers keep old copies for a while).
-(function(){ var V='12.26-7';
+(function(){ var V='12.26-8';
   fetch('index.html?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/var V='([^']+)'/); if(m&&m[1]!==V&&!/access_token|error=|code=/.test(location.hash+location.search)&&location.search.indexOf('v='+encodeURIComponent(m[1]))<0) location.replace(location.pathname+'?v='+encodeURIComponent(m[1]));
   }).catch(function(){});
@@ -2267,6 +2267,28 @@ const jukebox = (dir, vol, where) => {   // a room's playlist: audio/<dir>/list.
 const clubMusicTick = jukebox('club', .8, () => (player.gy || 0) > 2.5 && inB(CLUB.b, player.pos)), gymMusicTick = jukebox('gym', .55, () => (player.gy || 0) < 2 && inB(CLUB.b, player.pos));
 function clubTick(dt) { clubMusicTick(); gymMusicTick(); const on = CLUB.up.visible; for (const d of clubDancers) { d.g.visible = on; if (on) { d.anim.t += dt; d.face += dt * d.spin; pose(d, dt); } } }
 
+/* ---------- music at the temple, the cathedral and the church (own tunes and a public-domain hymn) ---------- */
+const HOLY = { cur: null, mg: null, timer: null, at: { t: [0, 74, 20], c: [-47.5, -48, 16], h: [25.8, -89.7, 16] }, songs: {"t":{"name":"🛕 절 음악 (목탁과 범종)","beat":4,"bpm":60,"mel":"D4 . E4 G4 | A4 . . . | B4 A4 G4 E4 | D4 . . . | G4 . A4 B4 | D5 . B4 . | A4 G4 E4 G4 | D4 . . .","ch":"D D D D D D D D"},"c":{"name":"⛪ 성당 음악 (오르간 성가)","beat":4,"bpm":66,"mel":"D4 . F4 G4 | A4 . . . | Bb4 A4 G4 F4 | E4 . . . | F4 . G4 A4 | D5 . C5 . | Bb4 A4 G4 E4 | D4 . . .","ch":"Dm Dm Gm A Dm F Gm Dm"},"h":{"name":"✝️ 교회 음악 (찬송가 Amazing Grace)","beat":3,"bpm":84,"mel":". . D4 | G4 . B4 | B4 . A4 | G4 . E4 | D4 . D4 | G4 . B4 | B4 . A4 | D5 . . | D5 . B4 | D5 . B4 | B4 . A4 | G4 . E4 | D4 . D4 | G4 . B4 | B4 . A4 | G4 . .","ch":"G G G C G G D D G G G C G Em D G"}} };
+function holyPlay() {
+  const k = HOLY.cur, G = HOLY.songs[k]; if (!G || !soundOn) return; const per = G.beat, step = 60 / G.bpm, mel = G.mel.split(/[\s|]+/).filter(Boolean), chs = G.ch.split(' ');
+  try { showCtx ??= new (window.AudioContext || window.webkitAudioContext)(); const ctx = showCtx, t0 = ctx.currentTime + .1;
+    if (!HOLY.mg) { HOLY.mg = ctx.createGain(); HOLY.mg.gain.setValueAtTime(.0001, t0); HOLY.mg.gain.linearRampToValueAtTime(1, t0 + 1.5); HOLY.mg.connect(ctx.destination); } const mg = HOLY.mg;
+    const pluck = (f, t, d, v, ty = 'sine') => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = ty; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(mg); o.start(t); o.stop(t + d + .05); };
+    const organ = (f, t, d, v) => { for (const [m, a] of [[1, 1], [2, .45], [3, .2], [4, .1]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * m; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v * a, t + .08); g.gain.setValueAtTime(v * a, t + Math.max(.1, d - .18)); g.gain.linearRampToValueAtTime(.0001, t + d); o.connect(g).connect(mg); o.start(t); o.stop(t + d + .05); } };
+    mel.forEach((n, i) => { if (n === '.') return; let h = 1; while (mel[i + h] === '.' && h < per * 2) h++; const m = /^([A-G][#b]?)(\d)$/.exec(n), f = 440 * Math.pow(2, (NOTE[m[1]] + (m[2] - 4) * 12 - 9) / 12), t = t0 + i * step, d = step * h;
+      if (k === 'c') organ(f, t, d, .07); else if (k === 'h') { pluck(f, t, d * 1.5 + .6, .13, 'triangle'); organ(f, t, d, .025); } else { organ(f, t, d * 1.1, .06); pluck(f * 2, t, d, .012); } });
+    chs.forEach((c, b) => { const m = /^([A-G][#b]?)(m?)$/.exec(c), r = 130.81 * Math.pow(2, NOTE[m[1]] / 12), lo = r > 185 ? r / 2 : r, tb = t0 + b * per * step, bd = per * step;
+      if (k === 't') { organ(lo / 2, tb, bd, .05); organ(lo * .749, tb, bd, .03); for (let q = 0; q < per; q++) { pluck(920, tb + q * step, .07, .05, 'square'); pluck(1380, tb + q * step, .05, .02); } if (b % 4 === 0) for (const [f, v] of [[98, .16], [196.5, .1], [247, .06], [293, .05], [415, .03]]) pluck(f, tb, 6.5, v); }
+      else { organ(lo, tb, bd, k === 'c' ? .06 : .045); for (const st of [0, m[2] ? 3 : 4, 7]) organ(r * Math.pow(2, st / 12), tb, bd, k === 'c' ? .03 : .02); } });
+  } catch (e) { console.warn('holy', e); }
+  HOLY.timer = setTimeout(holyPlay, mel.length * step * 1000);
+}
+function holyTick() {
+  let k = null; if (soundOn && started) for (const n in HOLY.at) { const a = HOLY.at[n]; if (Math.hypot(player.pos.x - a[0], player.pos.z - a[1]) < a[2]) k = n; }
+  if (k === HOLY.cur) return; clearTimeout(HOLY.timer); if (HOLY.mg) { try { HOLY.mg.gain.cancelScheduledValues(showCtx.currentTime); HOLY.mg.gain.setTargetAtTime(0, showCtx.currentTime, .3); } catch (e) {} HOLY.mg = null; }
+  HOLY.cur = k; if (k) { holyPlay(); toast('🎵 ' + HOLY.songs[k].name); }
+}
+
 /* ---------- youth culture centre: makeup teacher, actors, face paint, see-through walls ---------- */
 const GREEN = { npcs: [], looks: [null], look: 0, t: 0 };
 {
@@ -2663,7 +2685,7 @@ function tick(dt) {
     else if (a.type === 'pray') { showPray(); if (!a.said && a.t > 60) { a.said = true; toast('1분 동안 고요히 머물렀어요. 마음이 차분해졌어요'); } }
     if (player.anim === a && a.t >= a.dur) { stopAnim(); if (a.done) a.done(); }
   }
-  bambooTick(dt); discoTick(dt); gymTick(dt); ppTick(dt); clubTick(dt); pose(player, dt); homeTick(dt); hallTick(dt);
+  bambooTick(dt); discoTick(dt); gymTick(dt); ppTick(dt); clubTick(dt); pose(player, dt); homeTick(dt); hallTick(dt); holyTick();
 
   miniT += dt; if (miniT > .12) { miniT = 0; drawMini(); const sp = SPOTS.find(q => Math.hypot(q.p.x - player.pos.x, q.p.z - player.pos.z) < (q.r || 3.2) && (q.y0 === undefined || (player.gy || 0) >= q.y0) && (q.y1 === undefined || (player.gy || 0) < q.y1)) || null; const st = sp ? (typeof sp.text === 'function' ? sp.text() : sp.text) : ''; if (sp !== nearSpot || st !== nearText) { nearSpot = sp; nearText = st; $('#prompt').style.display = sp ? 'block' : 'none'; $('#prompt').textContent = st; } }
   $('#rest-label').textContent = inB(jjimB, player.pos) ? '눕기' : '쉬기';
@@ -2753,7 +2775,7 @@ function tick(dt) {
 }
 function frame() { tick(Math.min(clock.getDelta(), .05)); requestAnimationFrame(frame); }
 frame();
-if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__show = { startShow, show, SHOWS, clap, player, endShow }; window.__hv = { HALL, GREEN, HOME, DOG, dogDo, player, obs, boxes, buildings, keepClear, PATHS, FIELDS, placeLabels, restSpots };
+if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__show = { startShow, show, SHOWS, clap, player, endShow }; window.__hv = { HOLY, HALL, GREEN, HOME, DOG, dogDo, player, obs, boxes, buildings, keepClear, PATHS, FIELDS, placeLabels, restSpots };
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__view = (x, z, yaw = 0, pitch = .42, dist = 10) => { player.pos.set(x, 0, z); player.target = null; camTarget.set(x, 1.1, z); camYaw = yaw; camPitch = pitch; camDist = dist; tick(.05); };  // test hook: jump somewhere
 if (['localhost', '127.0.0.1'].includes(location.hostname)) window.__tick = (secs) => { for (let t = 0; t < secs; t += .05) tick(.05); };  // test hook: advance time by hand
 </script>
